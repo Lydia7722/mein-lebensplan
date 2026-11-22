@@ -1,8 +1,8 @@
 # Erkenntnislogik des Lebenskompasses
 
-**Stand:** 2026-11-22 · **Status:** Entwurf. Festlegungen **[F]**, Vorschläge **[V]**, offene Punkte **[O]**, fachlich zu prüfen **[FP]**.
+**Stand:** 2026-11-22 · **Version:** v0.2 (angepasst an `NUTZERFUEHRUNG.md` v0.2) · **Status:** inhaltlich freigegeben (2026-11-22); offene Punkte siehe §12 und `NUTZERFUEHRUNG.md` §19. Festlegungen **[F]**, Vorschläge **[V]**, vorläufige Produktannahmen **[A]**, offene Punkte **[O]**, fachlich zu prüfen **[FP]**.
 **Grundlagen:** `MASTER_SPEC.md` §6.3 und §29 [F]; TXT §14 (Erkenntnisarten, Formulierungsregeln, Nutzerkontrolle); `PSYCHOLOGICAL_FOUNDATION.md` §2.6 (Reflexion ≠ Einsicht), §2.11 (Barnum-Effekt, Fragen formen Antworten), §3.5.
-**Zusammenspiel:** Die Nutzerführung (`NUTZERFUEHRUNG.md` R8) entscheidet, *wann* eine Erkenntnis angeboten wird; dieses Dokument regelt, *ob* ein Kandidat dafür reif ist und *wie* er formuliert und behandelt wird.
+**Zusammenspiel:** Die Nutzerführung entscheidet, *wann* eine Erkenntnis angeboten wird: nur an Wegpunkten, als Baustein R6 (`NUTZERFUEHRUNG.md` §9, §10). Dieses Dokument regelt, *ob* ein Kandidat reif ist und *wie* er formuliert und behandelt wird. Offene Punkte: zentrale Liste in `NUTZERFUEHRUNG.md` §19.
 
 ---
 
@@ -28,22 +28,22 @@
 | **Eigene Erkenntnis** | vom Nutzer selbst formulierte Einsicht | Free/Plus | „Mir ist klar geworden, dass …“ |
 | **Erkenntnis (bestätigt)** | Muster, Hypothese oder eigene Erkenntnis, die der Nutzer bestätigt oder verändert hat | – | – |
 
-Spiegelungen sind **keine** Erkenntnisse. Sie dienen dem Gefühl, verstanden zu werden, und der Zusammenfassung (`NUTZERFUEHRUNG.md` §10.1).
+Spiegelungen sind **keine** Erkenntnisse. Sie dienen dem Gefühl, verstanden zu werden, und der Zusammenfassung (`NUTZERFUEHRUNG.md` §14).
 
 ---
 
 ## 3. Erkenntnistypen in Free [V]
 
-Alle Typen arbeiten ausschließlich mit **gewählten Optionen und deren Metadaten** (`REFLEXIONSMODELL.md` §6). Freitexte werden nicht ausgewertet, können aber wörtlich als Grundlage angezeigt werden, wenn der Nutzer sie selbst einer Kategorie zugeordnet hat.
+Alle Typen arbeiten ausschließlich mit **gewählten Optionen und deren Metadaten** (`REFLEXIONSMODELL.md` §6). Freitexte werden in Free **nicht interpretiert.** Sie dürfen wörtlich als Grundlage angezeigt werden („Du hast geschrieben: …“), begründen aber kein Muster vom Typ B–E.
 
 | Typ | Name | Grundlage (Mindestanforderung) | Formulierungsvorlage | Rückfrage |
 |---|---|---|---|---|
 | **A** | Ressource | eine Option mit `ressource: ja` | „Du hast *{X}* genannt. Möchtest du das zu ‚Was ich mitbringe‘ hinzufügen?“ (TXT 14.2) | ist selbst die Frage |
 | **B** | Wiederkehrendes Thema | dieselbe Bedürfnis- oder Wertekategorie in **mindestens zwei Bereichen** oder in **zwei Sitzungen** benannt | „*{Kategorie}* hast du in {n} Bereichen genannt: {Bereich 1}, {Bereich 2}. Möglicherweise ist dir das gerade allgemein wichtig. Passt das?“ | ja |
-| **C** | Spannung | **beide Pole** eines Spannungspaars (`REFLEXIONSMODELL.md` §9) ausdrücklich gewählt, **oder** eine Spannungsoption selbst gewählt | „Du hast sowohl *{Pol A}* als auch *{Pol B}* genannt. Beides kann wichtig sein. Möchtest du diese Spannung genauer anschauen?“ (TXT 14.2) | ja |
-| **D** | Zusammenhang | eine Option mit `querverbindung` **vom Nutzer gewählt** (er hat den Zusammenhang selbst benannt), **oder** ein vom Nutzer bestätigter Verknüpfungsvorschlag (`NUTZERFUEHRUNG.md` §5.5) | „Du hast genannt: {Angabe 1}, {Angabe 2}. Möglicherweise hängen diese Dinge für dich zusammen. Möchtest du festhalten, was dir daran klar geworden ist?“ | ja; Formulierung durch den Nutzer |
+| **C** | Spannung | **beide Pole** eines Spannungspaars (`REFLEXIONSMODELL.md` §9) vom Nutzer ausdrücklich benannt oder bestätigt, **oder** eine Spannungsoption selbst gewählt. Nie unterstellt [F]. | „Du hast sowohl *{Pol A}* als auch *{Pol B}* genannt. Beides kann wichtig sein. Möchtest du diese Spannung genauer anschauen?“ (TXT 14.2) | ja |
+| **D** | Zusammenhang | eine Option mit `querverbindung` **vom Nutzer gewählt** (er hat den Zusammenhang selbst benannt), **oder** ein vom Nutzer angenommenes Verknüpfungsangebot (`NUTZERFUEHRUNG.md` §9.4). Eine Lebenssituation allein begründet keinen Zusammenhang. | „Du hast genannt: {Angabe 1}, {Angabe 2}. Möglicherweise hängen diese Dinge für dich zusammen. Möchtest du festhalten, was dir daran klar geworden ist?“ | ja; Formulierung durch den Nutzer |
 | **E** | Richtung | eine Option aus „Wünsche & Richtung“ (außer `beobachten`) | „Eine mögliche Richtung für dich: *{X}*. Möchtest du sie festhalten?“ | ja |
-| **F** | Eigene Erkenntnis | Freitext des Nutzers an einem Endpunkt | Satzanfang „Mir ist klar geworden, dass …“ | – |
+| **F** | Eigene Erkenntnis | Freitext des Nutzers an einem Wegpunkt | Satzanfang „Mir ist klar geworden, dass …“ | – |
 
 ### 3.1 Was Free nie tut
 
@@ -52,7 +52,8 @@ Alle Typen arbeiten ausschließlich mit **gewählten Optionen und deren Metadate
 - ein Muster über ein **Erleben** bilden, das nicht aus der Perspektive Erleben stammt,
 - Aussagen über Persönlichkeit, Ursachen oder Hintergründe treffen („weil“, „eigentlich“, „der wahre Grund“),
 - **Wertungen** vergeben („gesund“, „ungesund“, „zu viel“),
-- deutende Formulierungen vorschlagen (siehe Korrektur in `NUTZERFUEHRUNG.md` §11.1).
+- deutende Formulierungen vorschlagen (siehe `NUTZERFUEHRUNG.md` §16.1, Schritt 10),
+- Freitext interpretieren oder daraus Kategorien, Bereiche oder Belastung ableiten.
 
 ### 3.2 Zusammenführen mehrerer Antworten
 
@@ -83,18 +84,22 @@ Angaben mit `schutz: sensibel` oder `schutzsignal` (`REFLEXIONSMODELL.md` §6, �
 
 ---
 
-## 4. Wann eine Erkenntnis angeboten wird [V]
+## 4. Wann eine Erkenntnis angeboten wird [F/A]
 
-Ein Kandidat ist **reif**, wenn die Grundlage nach §3.3 erfüllt ist. Angeboten wird er nur, wenn zusätzlich gilt:
+Ein Kandidat ist **reif**, wenn die Grundlage nach §3.3 erfüllt ist. Als Option angeboten wird er nur, wenn zusätzlich gilt:
 
 | Bedingung | Begründung |
 |---|---|
-| ein **natürlicher Endpunkt** ist erreicht (Ende eines Vertiefungspfads, Fadenbudget, Abschluss) | keine Unterbrechung laufender Reflexion |
-| **kein Schutzmodus** und keine Belastungsfolge ≥ 2 | Schutz vor Überforderung |
-| der gleiche oder ein inhaltsgleicher Kandidat wurde **nicht** abgelehnt | keine Wiederholung |
-| in dieser Sitzung wurde **höchstens eine** Erkenntnis von sich aus angeboten | eine gute statt vieler; weitere nur auf Wunsch („Weitere Zusammenhänge anzeigen“) |
+| ein **Wegpunkt** ist erreicht (`NUTZERFUEHRUNG.md` §9.1) | keine Unterbrechung laufender Reflexion |
+| **kein Schutzmodus;** bei Belastungsstufe **B3** keine Muster (Typ B–E) [F] | keine automatischen Deutungen oder Musterbehauptungen unter hoher Belastung |
+| der gleiche oder ein inhaltsgleicher Kandidat wurde **nicht abgelehnt** (verworfen); ein *nicht gewählter* Kandidat darf höchstens einmal erneut erscheinen (`NUTZERFUEHRUNG.md` §9.6) | keine Wiederholung |
+| pro Sitzung wird höchstens **ein neuer Musterkandidat** (Typ B–E) von sich aus angeboten [A]; seine einmalige Wiederholung nach „nicht gewählt“ zählt nicht als neuer Kandidat | eine gute statt vieler; weitere nur auf Wunsch („Weitere Zusammenhänge anzeigen“) |
 
-Bei mehreren reifen Kandidaten: Vorrang hat der, der sich auf den **aktuellen Faden** bezieht, dann Typ D vor C vor B vor E vor A.
+Typ A (Ressource) und Typ F (eigene Erkenntnis) sind keine Musterbehauptungen und fallen nicht unter die Begrenzung.
+
+Bei mehreren reifen Kandidaten hat der Vorrang, der sich auf den **aktuellen Faden** bezieht. Danach gilt die Reihenfolge Typ D vor C vor B vor E vor A.
+
+**Gemeinsam mit einer Verknüpfung [F]:** Betrifft ein Typ-D-Kandidat einen Bereich, für den zugleich eine Verknüpfung angeboten werden kann, erscheinen beide als Optionen. Der Nutzer entscheidet die Reihenfolge (`NUTZERFUEHRUNG.md` §9.4).
 
 ---
 
@@ -104,7 +109,8 @@ Plus darf über die Free-Typen hinaus **deutende Hypothesen** anbieten (`MASTER_
 
 | Regel | Inhalt |
 |---|---|
-| **Stützung** | mindestens **zwei** stützende Angaben (ausdrückliche Optionen, bestätigte Freitext-Zuordnungen oder bestätigte Erkenntnisse) |
+| **Stützung** | mindestens **zwei** stützende Angaben (ausdrückliche Optionen, bestätigte Freitext-Zuordnungen nach `NUTZERFUEHRUNG.md` §15, oder bestätigte Erkenntnisse) |
+| **Zeitpunkt** | wie in Free nur an Wegpunkten; nicht bei B3 |
 | **Quellen** | jede Hypothese zeigt ihre Grundlage („Du hast im Oktober … und heute … gesagt“) |
 | **Unsicherheit** | Formulierungsstufen nach §10; nie „Der wahre Grund ist …“ |
 | **Verbotene Inhalte** | Diagnosen, klinische Begriffe, Persönlichkeitstypen, Ursachenbehauptungen über Psyche oder Vergangenheit, Prognosen, Bewertungen (deterministisch geprüft, `ARCHITECTURE.md` §7.5) |
@@ -125,7 +131,9 @@ Plus darf über die Free-Typen hinaus **deutende Hypothesen** anbieten (`MASTER_
 | bestätigt | der Nutzer stimmt zu | [F] |
 | verändert | der Nutzer hat präzisiert oder umformuliert (TXT 14.3) | [F] |
 | verworfen | der Nutzer lehnt ab; wertvolles Ergebnis, kein Fehler | [F] |
-| **zurückgestellt** | „später erneut prüfen“ (TXT 14.3) | **[V]** |
+| ~~zurückgestellt~~ | „später erneut prüfen“ (TXT 14.3) | **nicht im aktuellen Umfang [O]** |
+
+**Aktueller Umfang:** die vier Status aus `MASTER_SPEC.md` §6.3 (vorgeschlagen, bestätigt, verändert, verworfen). Der Status „zurückgestellt“ wird für die aktuelle Implementierung **nicht benötigt** und ist **auf eine spätere Ausbaustufe verschoben** (offener Punkt O8, `NUTZERFUEHRUNG.md` §19). Bis dahin gilt: Ein nicht beantwortetes Erkenntnisangebot ist „nicht gewählt“ (§6.3). Der Nutzer kann eine Erkenntnis jederzeit später selbst formulieren (Typ F).
 
 ### 6.2 Aktionen (TXT 14.3)
 
@@ -134,14 +142,14 @@ Plus darf über die Free-Typen hinaus **deutende Hypothesen** anbieten (`MASTER_
 | Bestätigen | Status „bestätigt“ |
 | Präzisieren / Umformulieren | Status „verändert“; der neue Wortlaut des Nutzers ersetzt den Vorschlag, der Vorschlag bleibt in der Historie |
 | Verwerfen | Status „verworfen“; nicht erneut vorgeschlagen (§9) |
-| Später erneut prüfen | Status „zurückgestellt“ |
+| Später erneut prüfen | **nicht im aktuellen Umfang** (siehe §6.1) |
 | Kontext hinzufügen | Freitext-Notiz an der Erkenntnis |
 | Löschen | vollständig entfernen, inkl. Historie |
 | Als privat markieren | **[O]** In Free ist ohnehin alles lokal. Vorschlag für Plus: wird nie an die KI übergeben und nie synchronisiert. |
 
 ### 6.3 Unbeantwortete Vorschläge [V]
 
-Ein Vorschlag, auf den der Nutzer nicht reagiert, wird **nicht** als Erkenntnis gespeichert und verfällt am Sitzungsende. Ausnahme: Der Nutzer wählt „später prüfen“.
+Ein Erkenntnisangebot, das der Nutzer **nicht wählt** (er wählt eine andere Option oder beendet), wird **nicht** als Erkenntnis gespeichert. Es darf nach `NUTZERFUEHRUNG.md` §9.6 höchstens einmal erneut erscheinen und verfällt danach bzw. am Sitzungsende.
 
 ---
 
@@ -159,10 +167,10 @@ Ein Vorschlag, auf den der Nutzer nicht reagiert, wird **nicht** als Erkenntnis 
 |---|---|
 | widersprüchliche Angaben | „Du hast einmal … und einmal … gesagt. Wie passt das für dich zusammen?“ |
 | Angabe älter als die Aktualitätsgrenze [O] | „Gilt das für dich noch?“ |
-| Plus: Zuordnung aus Freitext mit inhaltlicher Wirkung | „Habe ich dich richtig verstanden, dass …?“ |
+| Plus: Zuordnung aus Freitext mit inhaltlicher Wirkung | „Ich habe verstanden: … Stimmt das?“ – mehrere Zuordnungen werden **gemeinsam und transparent** in einem Schritt vorgelegt (`NUTZERFUEHRUNG.md` §15) |
 | uneindeutige Option (z. B. „Ambivalent“, „Etwas anderes“) | „Magst du kurz sagen, was du damit meinst?“ (optional) |
 | sensible Angabe als Grundlage | keine automatische Erkenntnis; höchstens Angebot, selbst zu formulieren |
-| Zusammenhang über Bereiche, den der Nutzer nicht selbst benannt hat | immer als Frage (`NUTZERFUEHRUNG.md` §5.5) |
+| Zusammenhang über Bereiche, den der Nutzer nicht selbst benannt hat | immer als Frage (`NUTZERFUEHRUNG.md` §9.4) |
 
 ---
 
@@ -171,7 +179,7 @@ Ein Vorschlag, auf den der Nutzer nicht reagiert, wird **nicht** als Erkenntnis 
 | Status | Darf erneut aufgegriffen werden … | Nie … |
 |---|---|---|
 | bestätigt / verändert | im Rückblick (Entwicklung); wenn eine neue Angabe sie stützt oder ihr widerspricht („Das passt zu deiner Erkenntnis von …“ / „Hat sich daran etwas verändert?“); auf Wunsch | als wiederkehrende Erinnerung |
-| zurückgestellt | **einmal** über „Heute“ (`NUTZERFUEHRUNG.md` §10.3) oder im Rückblick | mehrfach ohne Reaktion |
+| ~~zurückgestellt~~ | nicht im aktuellen Umfang (§6.1) | – |
 | verworfen | **Free:** nicht. **Plus:** nur, wenn mindestens zwei *neue* stützende Angaben hinzukommen, höchstens einmal, mit Hinweis „Du hattest das früher verworfen …“ [V] | ohne neue Grundlage |
 | vorgeschlagen, unbeantwortet | nicht (§6.3) | – |
 
@@ -218,12 +226,14 @@ Vorschläge und bestätigte Erkenntnisse müssen **sichtbar unterscheidbar** sei
 
 ## 12. Offene Punkte
 
+Konsolidierte Liste: `NUTZERFUEHRUNG.md` §19. Dieses Dokument betrifft:
+
 | # | Punkt | Art |
 |---|---|---|
-| 1 | Status „zurückgestellt“ einführen (§6.1) | Methodik-/Produktentscheidung |
+| 1 | Status „zurückgestellt“: aus dem aktuellen Umfang verschoben; ob er in einer späteren Ausbaustufe eingeführt wird, ist offen (§6.1, O8) | Produktentscheidung (später) |
 | 2 | Bedeutung von „als privat markieren“ (§6.2) | Produktentscheidung |
 | 3 | Aktualitätsgrenze (§7) | Methodikentscheidung |
-| 4 | Höchstens eine proaktive Erkenntnis pro Sitzung (§4) | Methodikentscheidung |
+| 4 | Ein neuer Musterkandidat pro Sitzung (§4) | vorläufige Produktannahme [A], nach Nutzertests bestätigen |
 | 5 | Sensible Muster in Free (§3.4) | fachliche Prüfung |
 | 6 | Wiederaufgreifen verworfener Erkenntnisse in Plus (§9) | Produktentscheidung |
 | 7 | Visuelle Unterscheidung Vorschlag/Erkenntnis (§10.2) | UX-Entscheidung |

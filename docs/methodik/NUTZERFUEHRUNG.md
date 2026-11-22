@@ -1,449 +1,756 @@
 # Dynamische Nutzerführung des Lebenskompasses
 
-**Stand:** 2026-11-22 · **Status:** Entwurf, **Vorschlag [V]** zur Freigabe. Festlegungen des Product Owners sind mit **[F]** markiert, offene Punkte mit **[O]**, fachlich zu prüfende Inhalte mit **[FP]**.
-**Grundlagen:** [`REFLEXIONSMODELL.md`](./REFLEXIONSMODELL.md) (Struktur, Metadaten, Vertiefungspfade, Schutzlogik), [`lebenskompass_methodik_recherche.txt`](./lebenskompass_methodik_recherche.txt) (Inhaltskatalog, TXT), [`MASTER_SPEC.md`](../../MASTER_SPEC.md) §5–6, [`PSYCHOLOGICAL_FOUNDATION.md`](../../PSYCHOLOGICAL_FOUNDATION.md).
-**Anschlussdokumente:** [`ERKENNTNISLOGIK.md`](./ERKENNTNISLOGIK.md), [`MOEGLICHKEITEN.md`](./MOEGLICHKEITEN.md).
+**Stand:** 2026-11-22 · **Version:** v0.2 (überarbeitet nach Prüfbericht; v0.1 vom selben Tag)
+**Status:** Methodik v0.2 inhaltlich freigegeben (2026-11-22). Die offenen Produktentscheidungen und fachlichen Prüfpunkte (§19) bestehen weiter. Startwerte [A] sind vorläufig.
+**Grundlagen:** [`REFLEXIONSMODELL.md`](./REFLEXIONSMODELL.md) (Struktur, Verständniskern, Metadaten, Vertiefungspfade, Schutzlogik, Spannungspaare), [`lebenskompass_methodik_recherche.txt`](./lebenskompass_methodik_recherche.txt) (Inhaltskatalog, „TXT“), [`MASTER_SPEC.md`](../../MASTER_SPEC.md) §5–6, [`PSYCHOLOGICAL_FOUNDATION.md`](../../PSYCHOLOGICAL_FOUNDATION.md).
+**Anschlussdokumente:** [`ERKENNTNISLOGIK.md`](./ERKENNTNISLOGIK.md) (wann eine Erkenntnis reif ist), [`MOEGLICHKEITEN.md`](./MOEGLICHKEITEN.md) (wie Möglichkeiten entwickelt werden).
+
+**Kennzeichnung:**
+
+| Marke | Bedeutung |
+|---|---|
+| **[F]** | Produktentscheidung (getroffen, u. a. Freigaben zum Prüfbericht vom 2026-11-22) |
+| **[A]** | vorläufige Produktannahme: nachvollziehbar gesetzt, später zu validieren oder zu ändern |
+| **[T]** | theoretische Grundlage (`PSYCHOLOGICAL_FOUNDATION.md`) |
+| **[O]** | offene Entscheidung |
+| **[FP]** | fachlich zu prüfen |
+
+Alle Zahlenwerte (Budgets, Schwellen, Anzahl Optionen) sind **konfigurierbare Startwerte [A]** ohne wissenschaftliche Absicherung. Sie werden mit Nutzern validiert.
 
 ---
 
 ## 1. Grundidee
 
-Die drei Ebenen des Reflexionsmodells beschreiben, **was** verfügbar ist. Die Nutzerführung entscheidet, **was für diesen Menschen in diesem Moment der sinnvollste nächste Schritt ist.**
+Das Reflexionsmodell beschreibt, **was** verfügbar ist. Die Nutzerführung entscheidet, **was für diesen Menschen jetzt der sinnvollste nächste Schritt ist.**
 
-Dazu führt die App einen **Gesprächsstand** (§2): Was wurde bereits gesagt, was fehlt noch, welche Signale gibt es? Aus diesem Stand wählt sie eine von **sechs Bewegungen** (§3) nach einer festen, nachvollziehbaren **Entscheidungsreihenfolge** (§5).
+Sie unterscheidet zwei Arten von Schritten [F]:
 
-Ziel ist, dass sich der Nutzer **verstanden** fühlt. Das gelingt, wenn die App
-- nicht nach etwas fragt, das schon gesagt wurde,
-- aufgreift, was der Nutzer gesagt hat (in seinen Worten oder den gewählten Optionen),
-- erkennt, wann genug gefragt ist,
-- ihm die Richtung überlässt, wenn mehrere Wege sinnvoll sind.
+| | **Frage** | **Angebot** |
+|---|---|---|
+| Was | eine Reflexionsfrage aus dem Katalog | eine Auswahl von bis zu drei Richtungen |
+| Bewegungen | Vertiefen, Erweitern | Erkenntnis, Verknüpfen, Möglichkeiten, Perspektivwechsel, Weiterverstehen, Abschließen |
+| Wann | zwischen Wegpunkten, automatisch nach Regeln | an einem **Wegpunkt** (§9) |
+| Budget | verbraucht das Fragenbudget (§6) | verbraucht kein Budget |
+
+Ein **Wegpunkt** ist ein **Prüfmoment, keine Pflichtstation** [F]. Die App hält dort an, statt still weiterzufragen, und überlässt dem Nutzer die Richtung.
 
 **Leitsätze:**
-1. **Eine gute Erkenntnis ist wichtiger als viele Fragen** [F].
-2. **Die Perspektiven sind Zugänge, keine Checkliste** [F]. Das Ziel ist der Verständniskern (`REFLEXIONSMODELL.md` §3.2), nicht Vollständigkeit.
-3. **Der Nutzer hat immer Vorrang:** Überspringen, Pausieren, Richtung wechseln, Beenden sind jederzeit möglich [F].
-4. **Schutz vor Tiefe:** Bei Belastung wird nicht tiefer ins Problem gefragt, sondern geöffnet, gestärkt oder abgeschlossen.
-5. **Dieselbe Logik für Free und Plus.** In Free entsteht der Gesprächsstand aus gewählten Optionen und deren Metadaten. In Plus kann die KI zusätzlich Freitexte in denselben Stand übersetzen, aber die Regeln nicht aushebeln (§9).
+1. Eine gute Erkenntnis ist wichtiger als viele Fragen [F].
+2. Die Perspektiven sind Zugänge, keine Checkliste [F].
+3. Schutz und Nutzerwunsch haben Vorrang vor jeder anderen Regel [F].
+4. Bei Belastung wird nicht ungefragt tiefer ins Problem gefragt. Belastung verändert Ansprache, Reihenfolge und Art der Angebote, schränkt aber die Selbstbestimmung nicht ein [F].
+5. Free interpretiert keine Freitexte. Plus darf Zuordnungen vorschlagen, nur mit Bestätigung [F].
+6. Nach einem Angebot wird nur weitergefragt, wenn der Nutzer das wählt [F].
 
 ---
 
-## 2. Der Gesprächsstand
+## 2. Begriffe
 
-Der Gesprächsstand ist das „Gedächtnis“ einer Reflexion. Er wird lokal geführt (Free) und enthält **nur ausdrücklich gegebene Informationen.**
+| Begriff | Bedeutung |
+|---|---|
+| **Sitzung** | eine zusammenhängende Nutzung der Reflexion, bis zu Abschluss oder Pause |
+| **Faden** | die Reflexion zu einem Lebensbereich innerhalb einer Sitzung |
+| **Ausgangsfrage** | die **erste Frage innerhalb eines Bereichs.** Einstiegsfragen vor der Bereichswahl (z. B. „Was beschäftigt dich?“) gehören zum Einstieg und zählen nicht zum Budget. Ist die erste Frage eines Fadens eine **Bestätigungsfrage zur Werte-Übernahme** (§7), **gilt sie als Ausgangsfrage dieses Fadens.** Sie zählt wie jede Ausgangsfrage nicht zum Budget, und die nächste Frage ist Frage 1 des Budgets. |
+| **Frage** | eine Reflexionsfrage (Vertiefen oder Erweitern) |
+| **Angebot** | bis zu 3 Optionen und die ständigen Bedienelemente (§2.1) |
+| **Ablauf** | ein abgeschlossener Unterprozess mit eigenem Ende: **Erkenntnisablauf** (`ERKENNTNISLOGIK.md`, Ende W4), **Möglichkeitenablauf** einschließlich Experiment-Auswertung (`MOEGLICHKEITEN.md` §2–§6, Ende W5), **Hilfeführung** (§13, Ende W9) |
+| **Problemvertiefung** | Vertiefen einer Antwort, die ein Belastungssignal trägt (§8.1) |
+
+### 2.1 Ständige Bedienelemente [F]
+
+Sie sind bei jeder Frage und jedem Angebot verfügbar:
+
+| Element | Wirkung |
+|---|---|
+| **Ich weiß es noch nicht** (bei jeder Frage) | Auswahl: *offen lassen* (Feld wird „offen gelassen“) oder *Hilfe zur Orientierung* (passende Hilfeführung, §13) |
+| **Überspringen** | Frage bleibt unbeantwortet, kein Eintrag |
+| **Andere Richtung wählen** | Nutzer wählt selbst eine Perspektive oder einen anderen Bereich |
+| **Weiter anschauen** (bei Angeboten, wenn eine weitere Frage möglich ist) | bewusste Fortsetzung (§6) |
+| **Ich komme nicht weiter** | Auswahl der Hilfeführungen §13.1–13.6 |
+| **Das ist mir gerade zu viel** | sofortiger ruhiger Abschluss (R1) |
+| **Pause** | Gesprächsstand wird gespeichert |
+| **Für heute abschließen** | Abschluss (§14) |
+| **Hilfe und Unterstützung** | Hilfehinweise, immer erreichbar, offline |
+
+---
+
+## 3. Der Gesprächsstand
+
+Der Gesprächsstand enthält **nur ausdrücklich gegebene Informationen** und wird in Free lokal geführt.
 
 | Element | Inhalt | Dauer |
 |---|---|---|
-| **Anliegen** | eines der Anliegen aus §4.3 oder „unbekannt“ | Sitzung |
-| **Faden** | das aktuelle Thema: Lebensbereich, Ausgangsfrage, aktuelle Perspektive, Anzahl Vertiefungen, letzte Bewegung | Sitzung |
-| **Wissensstand** | pro Bereich × Perspektive: `leer` / `offen gelassen` („weiß ich noch nicht“) / `benannt` / `vertieft`, mit den gewählten Antworten und deren Metadaten | dauerhaft (lokal), datiert |
-| **Signale** | Belastungsfolge (aufeinanderfolgende Antworten mit `belastung`), Unklarheitsfolge (`unklar`, „weiß nicht“), Überspringfolge, Schutzstufe, zuletzt gewählte Richtung, aktive Lebenssituationen | Sitzung (Lebenssituationen dauerhaft) |
-| **Verlauf** | bereits gestellte Fragen, angebotene und abgelehnte Verknüpfungen, angebotene Erkenntnisse | Sitzung; abgelehnte Angebote dauerhaft |
-| **Erkenntniskandidaten** | mögliche Muster, Spannungen, Zusammenhänge (`ERKENNTNISLOGIK.md`) | bis angeboten oder verworfen |
-| **Sitzungsbilanz** | abgeschlossene Fäden in dieser Sitzung | Sitzung |
+| **Wissensstand** | pro Bereich × Perspektive: `leer` / `offen gelassen` / `benannt` / `vertieft`, mit Antworten und Metadaten (`REFLEXIONSMODELL.md` §6) | dauerhaft (lokal), datiert |
+| **Anliegen** | A1–A8 oder „unbekannt“ (§5.4) | Sitzung |
+| **Faden** | Bereich, Kernstatus, gestellte Fragen, Budget, aktiver Vertiefungspfad | Sitzung |
+| **Kernstatus** | `unvollständig` / `vorläufig` / `vollständig` (`REFLEXIONSMODELL.md` §3.2) | pro Faden |
+| **Belastungsstufe** | B0–B3 (§8) | pro Faden; B3 auch sitzungsweit |
+| **Schutzstatus** | normal / `sensibel` / Schutzmodus (§8.4) | Sitzung |
+| **Lebenssituationen** | ausdrücklich angegebene Situationen (`REFLEXIONSMODELL.md` §4) | dauerhaft, bis „nicht mehr aktuell“ |
+| **Verlauf** | gestellte Fragen (IDs), Angebote mit Status *nicht gewählt* / *abgelehnt* (§9.6) | Sitzung; Ablehnungen dauerhaft |
+| **Sitzungsorientierung** | Anzahl der Fäden und Hilfeführungen in der Sitzung | Sitzung |
 
-Grundsätze:
-- **Nicht doppelt fragen:** Ist ein Feld `benannt`, wird es nicht erneut erfragt, sondern aufgegriffen („Du hattest *Zeit für Familie* genannt …“). Ausnahme: Der Nutzer will es ändern, oder die Angabe ist älter als die Aktualitätsgrenze [O] und wird als Frage „Gilt das noch?“ geprüft.
-- **„Offen gelassen“ ist ein gültiger Zustand,** kein Mangel. Ein offen gelassenes Feld wird in derselben Sitzung nicht erneut erfragt.
-- **Situation ist nicht Erleben:** Felder werden nur aus der passenden Perspektive befüllt (`REFLEXIONSMODELL.md` §3.1).
+**Grundsätze:**
+- **Nicht doppelt fragen:** Ein Feld, das `benannt` oder `offen gelassen` ist, wird in der Sitzung nicht erneut erfragt. Benanntes wird aufgegriffen („Du hattest … genannt“). Ältere Angaben werden ggf. als „Gilt das noch?“ geprüft; die Aktualitätsgrenze ist offen [O].
+- **Situation ist nicht Erleben:** Ein Feld wird nur durch eine Frage seiner Perspektive befüllt (`REFLEXIONSMODELL.md` §3.1).
+- **Freitext:**
+  - **Free:** Ein Freitext zählt für die Perspektive der Frage, auf die er antwortet. Er wird wörtlich gespeichert und **nicht interpretiert.** Free leitet daraus keine Bedürfnisse, Werte, Lebensbereiche oder Belastungssignale ab [F]. Der Nutzer kann einen Freitext selbst einem Bereich oder Anliegen zuordnen (Selbstzuordnung, §5.2).
+  - **Plus:** Die KI darf Zuordnungen vorschlagen. Sie wirken erst nach Bestätigung (§15) [F].
 
 ---
 
-## 3. Die sechs Reflexionsbewegungen
+## 4. Die sechs Reflexionsbewegungen
 
-| Bewegung | Was sie tut | Sinnvoll, wenn … | Nicht, wenn … | Formulierungsbeispiele |
+| Bewegung | Art | Was sie tut | Nicht, wenn … |
+|---|---|---|---|
+| **Vertiefen** | Frage | eine ergiebige Aussage genauer verstehen | Problemvertiefung über die Grenze der Belastungsstufe (§8.3) hinaus; Budget erschöpft |
+| **Erweitern** | Frage | eine andere Perspektive auf dieselbe Situation öffnen | Perspektive schon benannt oder offen gelassen |
+| **Verknüpfen** | Angebot | einen Zusammenhang mit einem anderen Bereich anschauen | ohne Auslöser (§9.4); abgelehnt; B3 |
+| **Perspektivwechsel** | Angebot (oder Frage nach Wahl) | eine andere Sichtweise öffnen (Selbstdistanz, Ausnahmen, Zeitperspektive) | der Nutzer vertieft gerade produktiv |
+| **Möglichkeiten öffnen** | Angebot | Möglichkeiten sichtbar machen; das schließt Beibehalten, Loslassen, Erkunden, Unterstützung und eine neue Sichtweise ein (`MOEGLICHKEITEN.md` §3) | Bereitschaft fehlt (§9.3) |
+| **Abschließen / Pausieren** | immer verfügbar | Erkanntes würdigen und Raum lassen | – |
+
+---
+
+## 5. Einstieg
+
+### 5.1 Zwei gleichwertige Einstiege [F]
+
+- **Offener Einstieg:** „Was beschäftigt dich gerade?“
+- **Direkter Einstieg:** „Welchen Bereich deines Lebens möchtest du näher betrachten?“
+
+Beide führen in denselben Gesprächsstand.
+
+### 5.2 Offener Einstieg [F]
+
+Drei gleichwertige Zugänge (`MASTER_SPEC.md` §6.6):
+1. **Anliegen wählen** (§5.4).
+2. **Frei beschreiben,** danach freiwillig **Selbstzuordnung:** „Wozu passt das am ehesten?“ (Lebensbereiche, Anliegen, „Weiß ich nicht“). Der Freitext wird in Free nicht ausgewertet.
+3. **Ich weiß es noch nicht** → *offen lassen* oder *Hilfe zur Orientierung* (Hilfeführung §13.1).
+
+Optional davor: „Wie geht es dir derzeit insgesamt?“ (TXT §17). Ob diese Frage Teil des Einstiegs wird, ist offen [O].
+
+### 5.3 Direkter Einstieg [F]
+
+Die **Ausgangsfrage** ist die **Situations-Frage des Bereichs** (TXT x.2). Ausnahme: Das Anliegen legt eine andere Startperspektive fest (§5.4).
+
+### 5.4 Anliegen
+
+Anliegen bestimmen **Präferenzen,** keine feste Abfolge. Grundlage sind die Orientierungspfade der TXT (§13).
+
+| Anliegen | TXT | Startperspektive | Bevorzugt | Hinweis |
 |---|---|---|---|---|
-| **1 Vertiefen** | eine relevante Aussage genauer verstehen | die letzte Antwort ergiebig ist (Vertiefungspfad vorhanden, Ambivalenz, Spannung, konkrete Richtung) und das Fadenbudget nicht erschöpft ist | Belastungsfolge, Grübelgefahr, Budget erschöpft, Thema sensibel und bereits eine Stufe vertieft | „Was genau erschöpft dich am meisten?“ (TXT 3.3) |
-| **2 Erweitern** | eine andere Perspektive auf dieselbe Situation öffnen | der Verständniskern unvollständig ist oder eine Perspektive fehlt, die zum Anliegen passt | die Perspektive schon benannt oder offen gelassen wurde | „Und wie geht es dir damit?“ · „Was würdest du hier brauchen?“ |
-| **3 Verknüpfen** | einen möglichen Zusammenhang mit einem anderen Bereich ansprechen | eine Antwort eine Querverbindung trägt oder dasselbe Bedürfnis/derselbe Wert in einem anderen Bereich bereits genannt wurde | die Verknüpfung in dieser Sitzung abgelehnt wurde; bereits eine Verknüpfung im Faden | „Du hast *Zeit für Familie* genannt. Möchtest du kurz schauen, wie das mit deiner Arbeit zusammenhängt?“ |
-| **4 Perspektivwechsel** | eine andere Sichtweise oder Deutung ermöglichen | der Nutzer feststeckt (Unklarheit, Wiederholung), negativ kreist oder eine Spannung festgefahren wirkt | der Nutzer gerade produktiv vertieft | „Was würde eine Freundin, die dich gut kennt, dazu sagen?“ · „Wie wirst du in einem Jahr darauf schauen?“ · „Gibt es Momente, in denen es anders ist?“ |
-| **5 Möglichkeiten öffnen** | Alternativen, Wege und kleine Versuche sichtbar machen | Bereitschaft vorliegt (§5.4) | Belastungsfolge, Schutzmodus, Trauer (außer auf Wunsch), Kern unvollständig | „Möchtest du schauen, welche Möglichkeiten es gäbe, ganz ohne dich festzulegen?“ |
-| **6 Abschließen / Pausieren** | Erkanntes zusammenfassen und Raum lassen | Budget erreicht, Erkenntnis entstanden, Müdigkeitssignale, Nutzerwunsch | – (immer erlaubt) | „Für heute hast du schon einiges sichtbar gemacht. Möchtest du etwas davon festhalten?“ |
+| **A1 Orientierung** | 13.3 | Bereichswahl „Was fühlt sich am unruhigsten an?“ oder Hilfeführung §13.1 | Erweitern, Perspektivwechsel | verstehensorientiert |
+| **A2 Überforderung** („Ich bin überfordert“) | 13.4 | Situation („Was belastet am meisten?“) | Bedürfnisse, Ressourcen | setzt den Faden auf mindestens **B2** [A][FP]: Es ist eine Selbstaussage des Nutzers, **keine** Diagnose |
+| **A3 Wendepunkt / Entscheidung** | 13.5 | Situation („Was verändert sich oder steht an?“) | Werte, Spannungen | Möglichkeiten erst nach geklärten Kriterien (nicht vorrangig) |
+| **A4 Selbstkenntnis** | 13.6 | Erleben (Energiequellen und -räuber) | Werte, Bedürfnisse | verstehensorientiert |
+| **A5 Zusammenhänge verstehen** | 13.7 | Spannungen & Zusammenhänge | Verknüpfen | verstehensorientiert |
+| **A6 Veränderung** („Ich will etwas ändern, weiß aber nicht wie“) | 13.8 | Hilfeführung §13.6 | Möglichkeiten | Möglichkeiten vorrangig |
+| **A7 Möglichkeiten entdecken** | – | Wünsche & Richtung | Möglichkeiten | **[O]** (nicht in der TXT) |
+| **A8 Rückblick** | – | Erkenntnisse, Experimente | Auswertung | **[O]** (nicht in der TXT) |
 
-Die Bewegungen können in jeder Reihenfolge auftreten und sich wiederholen. Ein typischer Faden sieht z. B. so aus:
+Bei A1, A3 und A2 sind die Einstiegsfragen („Was verändert sich …?“) Teil des Einstiegs. Die Ausgangsfrage folgt nach der Bereichswahl.
 
-> Ausgangsfrage → Vertiefen → Erweitern → (Erkenntnis anbieten) → Möglichkeiten öffnen *oder* Abschließen.
+### 5.5 Bereichswahl und Lebenssituationen [F]
 
-Es ist aber auch möglich:
-
-> Ausgangsfrage → Erweitern → Verknüpfen → Perspektivwechsel → Abschließen.
-
----
-
-## 4. Einstieg und Anliegenserkennung
-
-### 4.1 Zwei gleichwertige Einstiege [F]
-
-**Offener Einstieg:** „Was beschäftigt dich gerade?“
-**Direkter Einstieg:** „Welchen Bereich deines Lebens möchtest du näher betrachten?“
-
-Beide Einstiege führen in **denselben Gesprächsstand** und gehen ineinander über:
-- Aus dem offenen Einstieg entsteht ein Bereich (§4.2).
-- Aus dem direkten Einstieg kann ein Anliegen entstehen („Worum geht es dir in diesem Bereich gerade am ehesten?“, §4.3).
-
-### 4.2 Offener Einstieg in Free (ohne KI) [V]
-
-Free interpretiert keine Freitexte. Der offene Einstieg arbeitet deshalb mit **drei gleichwertigen Zugängen** (`MASTER_SPEC.md` §6.6):
-
-1. **Anliegen wählen** (§4.3), z. B. „Ich bin überfordert“, „Ich stehe an einem Wendepunkt“, „Ich möchte mich besser kennenlernen“.
-2. **Frei beschreiben** – anschließend eine **Selbstzuordnung** in einem Schritt, freiwillig: „Wozu passt das am ehesten?“ mit Lebensbereichen und Anliegen als Auswahl, plus „Weiß ich nicht“. Der Freitext bleibt in den eigenen Worten gespeichert und wird später wörtlich aufgegriffen, aber **nicht ausgewertet.**
-3. **„Ich weiß es noch nicht“** → Hilfefluss §8.1.
-
-Optional davor (TXT §17, Frage 1): „Wie geht es dir derzeit insgesamt?“ als Auswahl von Gefühlswörtern, **ohne** Skalenwert (`BESTANDSAUFNAHME.md` §4.4).
-
-### 4.3 Anliegen
-
-Die Anliegen bauen auf den Orientierungspfaden der TXT (§13) auf. Sie bestimmen **Präferenzen**, keine feste Abfolge.
-
-| Anliegen | TXT | Bevorzugte Startperspektive | Bevorzugte Bewegungen | Ziel der Reflexion |
-|---|---|---|---|---|
-| **A1 Orientierung** („Ich weiß nicht, was mich beschäftigt“) | 13.3 | Erleben oder Bereichsauswahl „Was fühlt sich am unruhigsten an?“ | Erweitern, Perspektivwechsel | ein Thema finden; oft schon genug |
-| **A2 Belastung** („Ich bin überfordert“) | 13.4 | Situation („Was belastet am meisten?“) | Erweitern zu Bedürfnissen und Ressourcen; **kaum Vertiefen ins Problem** | Entlastung, kleinster Schritt oder Abschluss |
-| **A3 Wendepunkt / Entscheidung** | 13.5 | Situation („Was verändert sich oder steht an?“) | Werte, Spannungen, Möglichkeiten | Klarheit über Kriterien, reversibler Schritt |
-| **A4 Selbstkenntnis** („Ich möchte mich besser kennenlernen“) | 13.6 | Erleben (Energiequellen/-räuber) | Werte, Bedürfnisse, Verknüpfen | Erkenntnis über Bedürfnisse und Werte |
-| **A5 Zusammenhänge verstehen** | 13.7 | Spannungen & Zusammenhänge (zwei Bereiche) | Verknüpfen, Perspektivwechsel | ein bestätigter Zusammenhang |
-| **A6 Veränderung** („Ich möchte handeln, aber weiß nicht wie“) | 13.8 | Wünsche & Richtung | kurz Bedürfnisse/Ressourcen, dann Möglichkeiten | Experiment |
-| **A7 Möglichkeiten entdecken** („Ich möchte sehen, was möglich ist“) | – [V] | Wünsche & Richtung oder Ressourcen | Möglichkeiten öffnen, Erweitern | Möglichkeitsraum |
-| **A8 Rückblick** („Ich möchte auf etwas zurückschauen“) | – [V] | Erkenntnisse, Experimente | Integrieren (Auswertung) | Erkenntnis aktualisieren |
-| **unbekannt** | – | Bereichsauswahl oder Hilfefluss §8.1 | – | – |
-
-### 4.4 Auswahl des Lebensbereichs
-
-- **Direkter Einstieg:** Der Nutzer wählt. Bei mehreren Bereichen beginnt die App mit dem zuerst gewählten und merkt sich die anderen als mögliche Verknüpfung.
-- **Offener Einstieg:** aus der Selbstzuordnung (Free) oder vorgeschlagen und bestätigt (Plus, §9).
-- **Lebenssituation angegeben:** Die betroffenen Bereiche (`REFLEXIONSMODELL.md` §4) werden vorgeschlagen, nicht vorausgewählt.
-- **Bereich unklar:** „Welcher Bereich fühlt sich am unruhigsten an?“ (TXT 13.3) – mit „Ich weiß es noch nicht“ → Einstieg über ein Gefühl, ein Ereignis oder eine Alltagsbeobachtung (TXT 13.3).
+- Der Nutzer wählt den Bereich. Bei mehreren beginnt die App mit dem ersten. Die übrigen erscheinen später als Bereichsvorschläge.
+- Eine **Lebenssituation** (`REFLEXIONSMODELL.md` §4) **schlägt** mögliche Bereiche vor. Sie wählt keinen aus und löst **keine Verknüpfung** aus.
+- Wählt der Nutzer einen Bereich, der ihm **ausdrücklich im Zusammenhang mit der Lebenssituation** angeboten wurde (z. B. „*Arbeit & Beruf* – im Zusammenhang mit deinem Übergang in den Ruhestand“), gilt der Bezug als bestätigt. Die Lebenssituation zählt dann als **Lage** dieses Bereichs (`REFLEXIONSMODELL.md` §3.2).
 
 ---
 
-## 5. Entscheidungslogik für den nächsten Schritt
+## 6. Fragenbudget und Tiefe
 
-### 5.1 Entscheidungsreihenfolge
+**Leitplanke [F]:** eine Ausgangsfrage, danach etwa zwei bis drei gezielte Fragen, sofern sie Erkenntnisgewinn versprechen. Danach prüfen, ob Perspektive, Zusammenhang, Möglichkeit oder Abschluss hilfreicher ist. Das ist eine Orientierung, kein Erkenntnismaß.
 
-Nach jeder Antwort prüft die App die folgenden Regeln **in dieser Reihenfolge.** Die erste zutreffende Regel bestimmt die Bewegung. Liegen zwei Bewegungen nahezu gleichauf, **bietet die App die Wahl an** (§5.6).
+| Regel | Startwert / Festlegung |
+|---|---|
+| **Fragenbudget pro Faden** | **3 Fragen nach der Ausgangsfrage** [F][A] |
+| zählt | jede von der App gestellte Vertiefungs- oder Erweiterungsfrage, auch wenn sie mit „offen lassen“ beantwortet wird |
+| zählt nicht | Einstieg, Bereichswahl, Ausgangsfrage selbst (auch wenn sie eine Werte-Übernahme ist, §2), Angebote, weitere Bestätigungsfragen (Werte-Übernahme, Plus-Zuordnungen), Fragen in Abläufen (eigene Grenzen) |
+| **Bewusste Fortsetzung** | nur auf ausdrückliche Wahl („Weiter anschauen“ oder eine Weiterverstehen-Option bei erschöpftem Budget): **2 weitere Fragen** bis zum nächsten Wegpunkt [F][A]. Beliebig oft möglich, aber **jedes Mal nur durch Nutzerwahl.** |
+| **Vertiefungspfad vor dem Kern** | Vor vollständigem oder vorläufigem Kern wird von einem Vertiefungspfad **nur die erste Frage** gestellt [A]. |
+| **Warum-Fragen** | höchstens 2 in Folge, danach ein Wechsel ins Konkrete [A] [T: Grübeln, `PSYCHOLOGICAL_FOUNDATION.md` §2.6] |
+| **Sitzungsorientierung** | Ab dem **2. Faden** (oder einer abgeschlossenen Hilfeführung und einem Faden) steht „Für heute abschließen“ an erster Stelle jedes Angebots [F][A]. Es gibt **keine** automatische Beendigung. |
+| **Angebote** | höchstens **3 Optionen** als Richtwert; weniger, wenn weniger sinnvoll sind [F] |
 
-| Regel | Prüfung | Ergebnis |
+So entstehen typischerweise 2–4 Fragen bis zum ersten Wegpunkt.
+
+---
+
+## 7. Der Verständniskern in der Führung
+
+Definition und Status: `REFLEXIONSMODELL.md` §3.2. In der Führung gilt:
+
+1. **Kernlücke schließen (R11):** Fehlt *Lage oder Resonanz*, fragt die App **Situation** (bei A4 Erleben). Fehlt *Bedarf oder Bedeutung*, fragt sie **Bedürfnisse** (bei A3, A4 oder im Bereich Sinn: Werte & Motive).
+2. **Werte-Übernahme [F]:** Wurde in dieser Sitzung in einem anderen Bereich bereits ein Wert genannt und wird jetzt *Bedeutung* gesucht, fragt die App zuerst: „Du hast *{Wert}* genannt. Gilt das auch hier?“ (*ja* / *anders* / *weiß nicht*). Nur bei *ja* zählt der Wert für diesen Bereich. Bei *anders* folgt die normale Werte-Frage.
+3. **Ausweichperspektive:** Ist die Hauptperspektive `offen gelassen`, fragt die App einmal die andere Perspektive derselben Hälfte (Situation ↔ Erleben; Bedürfnisse ↔ Werte).
+4. Sind beide `offen gelassen`, wird der Kern **vorläufig.** Das ist ein **legitimer Reflexionsstand,** kein schlechteres Ergebnis. Er führt zu W1.
+5. Der Kern ist eine **interne Orientierung für passende Angebote,** kein Qualitätsurteil und keine Voraussetzung für jede hilfreiche Erfahrung. Hilfeführungen und Nutzerwünsche funktionieren ohne Kern.
+
+---
+
+## 8. Belastung und Schutz
+
+Das folgende Modell ist ein **vorläufiges Produktmodell [A]**, **keine diagnostische oder wissenschaftlich validierte Einteilung.** Schwellen und Zuordnungen sind fachlich zu prüfen [FP].
+
+### 8.1 Was als Belastungssignal zählt [F]
+
+| Eingabe | Belastungssignal? |
+|---|---|
+| Option mit redaktionell vergebenem `belastung: spuerbar` oder `hoch` (z. B. „berufstätig, aber stark belastet“, „Erschöpft“, „Überwältigt“; Zuordnung aller Optionen [FP]) | **ja** |
+| **Häufigkeits- oder Dauerangabe** („eigentlich immer“, „seit Wochen“), Feld `haeufigkeit` | **nein** – erzeugt und erhöht keine Belastung |
+| **Präzisierung** einer Belastung (z. B. „Zeitdruck“ auf „Was belastet dich am stärksten?“) | **nein** – eigene Metadaten, in der Regel keine Belastung |
+| Freitext in Free | **nein** (wird nicht ausgewertet) |
+| Anliegen **A2** | setzt den Faden auf mindestens B2 [A][FP] |
+| Bedienelement **„Das ist mir gerade zu viel“** | kein Stufensignal, sondern **sofortiger Abschluss** (R1) |
+
+### 8.2 Belastungsstufen [A][FP]
+
+Die App zählt die Signale **im Faden** (nicht nur unmittelbar aufeinanderfolgend). Die Stufe sinkt innerhalb einer Sitzung nicht.
+
+| Stufe | Bedingung (Startwerte) |
+|---|---|
+| **B0** | keine Signale |
+| **B1** | ≥ 1 × `spuerbar` |
+| **B2** | ≥ 1 × `hoch` **oder** ≥ 2 × `spuerbar` **oder** Anliegen A2 |
+| **B3** | ≥ 2 × `hoch` im Faden **oder** `hoch` in ≥ 2 Fäden derselben Sitzung **oder** A2 und ≥ 1 × `hoch` |
+
+### 8.3 Wirkung der Stufen
+
+Belastung verändert **Ansprache, Reihenfolge und Art der Angebote.** Sie verbietet dem Nutzer nichts, was er ausdrücklich wählt (Ausnahme: Schutzmodus, §8.4).
+
+| Stufe | Ungefragt (automatisch) | Angebote | Auf ausdrückliche Wahl |
+|---|---|---|---|
+| **B0** | normal | normal | alles |
+| **B1** | behutsamere Ansprache [FP] | Ressourcen vor Spannungen | alles |
+| **B2** | höchstens **1 Problemvertiefung** pro Faden | Ressourcen vor Spannungen; bei Möglichkeiten werden entlastende zuerst gezeigt (Weglassen, Unterstützung, Beibehalten; `MOEGLICHKEITEN.md` §3) | alles |
+| **B3** | **keine Problemvertiefung;** keine Spannungsfrage; keine Muster-Erkenntnis (Typ B–E) und keine Verknüpfung | **Stabilisierungsangebot:** Ressourcen, Selbstdistanz; Hilfehinweis **sichtbar**; Abschließen | Fortsetzung bleibt möglich („Weiter anschauen“, „Andere Richtung“). Der Hilfehinweis bleibt sichtbar. Jedes weitere `hoch`-Signal löst erneut das Stabilisierungsangebot aus (W10). |
+
+### 8.4 Schutz (eigene Achse, unabhängig von der Belastungsstufe)
+
+Grundlage: `REFLEXIONSMODELL.md` §8 [FP].
+
+| Status | Auslöser | Wirkung |
 |---|---|---|
-| **R0 Schutz** | Schutzstufe `schutzsignal`? | **Schutzmodus** (`REFLEXIONSMODELL.md` §8): Reflexion pausiert, Hilfehinweise, Angebot zu beenden. Bei `sensibel`: behutsamer Modus (Vertiefung max. eine Stufe, Ressourcen zuerst, Hilfehinweis sichtbar). |
-| **R1 Nutzerwunsch** | hat der Nutzer ausdrücklich gewählt (überspringen, andere Perspektive, anderer Bereich, Möglichkeiten, Pause, Ende)? | Wunsch ausführen |
-| **R2 Abschluss angezeigt** | eine der Bedingungen aus §5.3 erfüllt? | **Abschließen anbieten** (der Nutzer kann weitermachen) |
-| **R3 Grübelschutz** | Belastungsfolge ≥ 2, dieselbe Spannung schon vertieft, Unklarheitsfolge ≥ 2? | **kein Vertiefen ins Problem;** stattdessen Perspektivwechsel (Selbstdistanz, Ausnahmen, Ressourcen) oder Abschluss |
-| **R4 Erste Vertiefung** | letzte Antwort ergiebig, Kern noch unvollständig, noch keine Vertiefung im Faden? | **Vertiefen** (genau eine Stufe) |
-| **R5 Kernlücke** | Verständniskern (Lage/Resonanz + Bedarf/Bedeutung) unvollständig? | **Erweitern** zur fehlenden Hälfte (§5.2) |
-| **R6 Vertiefen** | letzte Antwort ergiebig, Fadenbudget nicht erschöpft (§6)? | **Vertiefen** |
-| **R7 Verknüpfen** | Querverbindung in einer Antwort des Fadens oder gleiches Bedürfnis/gleicher Wert in einem anderen Bereich bekannt; nicht abgelehnt; noch keine Verknüpfung in diesem Faden? | **Verknüpfen anbieten** (als Frage) |
-| **R8 Erkenntnis anbieten** | Erkenntniskandidat erfüllt die Kriterien (`ERKENNTNISLOGIK.md` §4) und ein natürlicher Endpunkt ist erreicht? | **Erkenntnis anbieten,** danach weiter mit R9/R2 |
-| **R9 Möglichkeiten** | Bereitschaft (§5.4)? | **Möglichkeiten öffnen anbieten** |
-| **R10 Perspektivwechsel** | letzte Antwort „weiß nicht“, Wiederholung oder festgefahrene Spannung? | **Perspektivwechsel** |
-| **R11 Erweitern (Standard)** | noch eine passende, unbenannte Perspektive vorhanden? | **Erweitern** zur nächsten Perspektive nach §5.2 |
-| **R12 Wahl anbieten** | sonst | 2–3 Richtungen zur Wahl, immer inklusive „Für heute abschließen“ |
+| **sensibel** | Option mit `schutz: sensibel` | wie B2 für die Problemvertiefung (höchstens 1 ungefragt); Ressourcen zuerst; Hilfehinweis sichtbar; **keine automatischen Free-Muster** mit diesen Angaben (`ERKENNTNISLOGIK.md` §3.4) |
+| **Schutzmodus** | Option mit `schutz: schutzsignal` (in Plus zusätzlich Safety-Pipeline) | **R0:** Die Reflexion pausiert. Es gibt keine Reflexionsfragen und keine Reflexionsangebote, nur feste, geprüfte Texte, Hilfeangebote und die Möglichkeit, zu beenden oder später fortzusetzen. Nichts wird ohne Zustimmung gespeichert. Die Einzelheiten sind offen [O][FP]. |
 
-### 5.2 Auswahl der nächsten Perspektive beim Erweitern
+**Belastung löst nie automatisch den Schutzmodus aus.** Aus Belastung werden keine diagnostischen Schlüsse gezogen [F].
 
-1. **Kernlücke zuerst:**
-   - Fehlt *Lage/Resonanz*: zuerst Situation. Bei Anliegen A1/A4 oder wenn die Situation schon klar ist: Erleben.
-   - Fehlt *Bedarf/Bedeutung*: Bedürfnisse (Standard). Bei A3, A4 oder Bereich Sinn: Werte & Motive.
-2. **Dann natürliche Übergänge** der zuletzt genutzten Perspektive (`REFLEXIONSMODELL.md` §3), gefiltert nach Anliegen (§4.3).
-3. **Belastung vorhanden:** Ressourcen vor Spannungen.
-4. **Nie** eine Perspektive, die im Faden schon `benannt` oder `offen gelassen` ist.
-5. **Rückfallreihenfolge**, wenn nichts davon greift: Situation → Erleben → Bedürfnisse/Werte → Ressourcen → Wünsche & Richtung (TXT §13.2, `BESTANDSAUFNAHME.md` §4.2).
+---
 
-### 5.3 Wann Abschließen angeboten wird
+## 9. Wegpunkte und Angebote
 
-Abschließen wird angeboten (nicht erzwungen), wenn mindestens eins zutrifft:
-- Das **Fadenbudget** ist erreicht (§6), und keine Regel R7–R9 liefert einen klaren Mehrwert.
-- Eine **Erkenntnis** wurde gerade festgehalten.
-- Ein **Experiment** wurde gerade geplant.
-- **Müdigkeitssignale:** zwei Mal hintereinander „weiß ich nicht“ oder überspringen.
-- **Belastungsfolge** ≥ 3 trotz Perspektivwechsel.
-- **Zwei Fäden** wurden in dieser Sitzung abgeschlossen [V].
-- Der Nutzer sagt, dass es genug ist (§8.7).
+### 9.1 Wegpunkt-Auslöser [F]
 
-### 5.4 Bereitschaft für Möglichkeiten
+Ein Wegpunkt entsteht durch ein **Ereignis** in der letzten Eingabe. Mehrere gleichzeitige Ereignisse ergeben **ein** gemeinsames Angebot.
 
-Möglichkeiten werden **angeboten,** wenn alle Bedingungen erfüllt sind:
-- Der Verständniskern des Fadens ist vollständig, **oder** der Nutzer kam mit Anliegen A6/A7.
-- Es gibt ein Veränderungssignal: Richtung `veraendern` gewählt, Anliegen A3/A6/A7, oder eine Erkenntnis wurde bestätigt und der Nutzer wählt „Was könnte ich damit tun?“.
-- Kein Schutzmodus, keine aktuelle Belastungsfolge ≥ 2.
-- Keine aktive Lebenssituation Trauer – außer der Nutzer wünscht es ausdrücklich.
+| ID | Ereignis |
+|---|---|
+| **W1** | Kern wird vollständig oder vorläufig (einmal pro Faden) |
+| **W2** | Fragenbudget erschöpft |
+| **W3** | Vertiefungspfad regulär beendet (letzte Pfadfrage beantwortet) |
+| **W4** | Erkenntnisablauf beendet (bestätigt, verändert oder verworfen) |
+| **W5** | Möglichkeitenablauf beendet (mit oder ohne geplantes Experiment) |
+| **W6** | Verknüpfungsangebot ausdrücklich mit *nein* oder *später* beantwortet |
+| **W7** | festgefahren: zweimal in Folge *offen lassen* oder *überspringen* |
+| **W8** | Richtung `veraendern` gewählt |
+| **W9** | Hilfeführung beendet |
+| **W10** | Belastungsstufe erreicht B3, oder weiteres `hoch`-Signal in B3 |
 
-**Nicht bereit** ist, wer Richtung `beobachten` oder `stabilisieren` wählt. Dann wird das gewürdigt: „Erst einmal beobachten ist ein guter Schritt.“ Die App bietet Abschluss oder ein **Beobachtungsexperiment** an (z. B. TXT 3.8 „Eine Woche lang Energiequellen notieren“), keine Veränderungsschritte.
+Bricht ein Vertiefungspfad wegen einer Belastungsregel vorzeitig ab, ist das **kein** Wegpunkt. Die Führung geht dann normal weiter (R11/R12).
 
-Wie Möglichkeiten entwickelt werden: `MOEGLICHKEITEN.md`.
+### 9.2 Angebotsbildung
 
-### 5.5 Wann eine Verknüpfung angesprochen wird
+Ein Angebot besteht aus **höchstens 3 Optionen** und den ständigen Bedienelementen (§2.1). Die Optionen werden in dieser **Reihenfolge** ermittelt und nach der dritten abgeschnitten [A]:
 
-- **Auslöser:** Eine Option mit `querverbindung` wurde gewählt (z. B. TXT 3.7 „Arbeit nimmt zu viel Zeit für Familie“), **oder** dasselbe Bedürfnis bzw. derselbe Wert ist in mindestens zwei Bereichen `benannt`.
-- **Form:** immer als **Frage,** nie als Feststellung: „Siehst du hier einen Zusammenhang?“ Antworten: *ja, anschauen* / *vielleicht* / *nein* / *später*.
-- **Bei „nein“:** Die Verknüpfung wird dauerhaft als abgelehnt markiert und nicht erneut vorgeschlagen, solange keine neuen Antworten dazukommen.
-- **Bei „ja“:** Ein neuer Faden im verknüpften Bereich beginnt, mit Verweis auf den Ausgangsfaden. Die Spannungsperspektive ist dann oft der natürliche Einstieg.
-- **Begrenzung:** höchstens eine Verknüpfung pro Faden; weitere Bereiche **nur bei plausiblem Zusammenhang** [F].
+| Rang | Baustein | Bedingung |
+|---|---|---|
+| 0 | **Stabilisierung** (Ressourcen, Selbstdistanz) | bei B3. Dann nur diese Bausteine (§8.3). |
+| 1 | **Abschließen hervorheben** | Sitzungsorientierung erreicht (§6), außer der Wegpunkt ist W8 |
+| 2 | **Möglichkeiten (vorrangig)** | §9.3 |
+| 3 | **Erkenntnis** | Kandidat reif nach `ERKENNTNISLOGIK.md` §4 |
+| 4 | **Verknüpfung** | §9.4 |
+| 5 | **Möglichkeiten (zulässig)** | §9.3, falls nicht schon auf Rang 2 |
+| 6 | **Perspektivwechsel / Hilfe zur Orientierung** | bei W7 |
+| 7 | **Weiterverstehen** (füllt die verbleibenden Plätze) | Richtungen nach §9.5. Bei erschöpftem Budget gilt die Wahl als bewusste Fortsetzung (§6); ein Bereichsvorschlag startet stattdessen einen neuen Faden. |
 
-### 5.6 Wahl anbieten statt entscheiden
+„Für heute abschließen“ und „Weiter anschauen“ sind immer als ständige Bedienelemente vorhanden und zählen nicht zu den 3 Optionen.
 
-Die App entscheidet nicht heimlich zwischen gleichwertigen Wegen. Sie zeigt sie:
+**Keine doppelten Inhalte [F]:** Haben zwei Optionen einer Reaktion denselben Inhalt (z. B. die Möglichkeiten-Option „Einen sehr kleinen Schritt überlegen“ und die noch offene Pfadfrage „Was wäre ein sehr kleiner nächster Schritt?“), erscheint nur die **höherrangige** nach der Tabelle oben. Der frei gewordene Platz wird nach derselben Reihenfolge nachbesetzt.
 
-> „Wir könnten genauer hinschauen, was dich erschöpft, oder schauen, was dir in solchen Phasen schon geholfen hat. Was ist dir gerade lieber?“
+### 9.3 Bereitschaft für Möglichkeiten [F]
 
-In Free gibt es an jeder Stelle eine sichtbare Möglichkeit, die Richtung selbst zu wählen (andere Perspektive, anderer Bereich, Pause).
+| Stufe | Bedingungen |
+|---|---|
+| **zulässig** (eine Option unter mehreren) | Kern **vollständig** · nicht B3 · kein Schutzmodus · keine aktive Lebenssituation Trauer [FP] · zuletzt gewählte Richtung nicht `beobachten`/`stabilisieren` · **Sättigungssignal:** W2, W3, W4, W7 nach Kern, **oder** die letzte Antwort wiederholt nur eine bereits benannte Kategorie, **oder** es gibt im Faden keine weitere passende Frage |
+| **vorrangig** (an erster Stelle) | alle Bedingungen von „zulässig“ **außer dem Sättigungssignal**, **plus** ausdrücklicher Veränderungswunsch: W8, Anliegen A6 (A7 [O]) |
 
-### 5.7 Entscheidungsablauf als Pseudocode
+Bei verstehensorientierten Anliegen (A1, A4, A5) sind Möglichkeiten nie vorrangig. Bei A3 erst nach geklärten Werten [A].
+
+**Ausnahme:** Am Ende einer Hilfeführung (W9) dürfen die in der Hilfeführung vorgesehenen Möglichkeiten auch ohne Kern angeboten werden (§13). Fragt der Nutzer selbst nach Möglichkeiten (R2), gilt keine Bereitschaftsbedingung außer R0.
+
+„Möglichkeiten“ heißt nicht „Veränderungsmaßnahme“. Dazu gehören auch neue Sichtweisen, Erkunden, Beibehalten, Loslassen und Unterstützung (`MOEGLICHKEITEN.md` §1, §3).
+
+### 9.4 Verknüpfung [F]
+
+- **Auslöser:**
+  - (a) Der Nutzer hat selbst eine Option mit `querverbindung` gewählt.
+  - (b) Dieselbe Bedürfnis- oder Wertekategorie ist in mindestens zwei Bereichen `benannt`.
+- **Lebenssituationen lösen keine Verknüpfung aus.** Sie liefern nur Bereichsvorschläge (§9.5).
+- **Form:** immer als Frage: „Möchtest du anschauen, wie das mit *{Bereich}* zusammenhängt?“ (*ja* / *nein* / *später*)
+- **Bei *ja*:** Der aktuelle Faden endet, ein neuer beginnt. Die verbindende Angabe (*Brückenangabe*) zählt dort als **Lage** (`REFLEXIONSMODELL.md` §3.2).
+- **Nicht** bei B3; höchstens eine angenommene Verknüpfung pro Faden; nicht zurück zu einem Bereich, der in dieser Sitzung bereits ein Faden war.
+- **Gemeinsam mit Erkenntnis [F]:** Betrifft ein reifer Erkenntniskandidat denselben Zusammenhang, erscheinen beide als Optionen. Der Nutzer wählt die Reihenfolge.
+
+### 9.5 Weiterverstehen
+
+Füllt die nach §9.2 verbleibenden Plätze, mit **höchstens einer Option je Art** [A], in dieser Reihenfolge:
+1. **Vertiefen** der ergiebigsten Antwort, wenn ein Vertiefungspfad vorhanden und nach §8.3 erlaubt ist.
+2. **Natürlicher Übergang:** der erste freie Übergang der zuletzt genutzten Perspektive, in der Reihenfolge der Tabelle (`REFLEXIONSMODELL.md` §3). Bei B1/B2 Ressourcen vor Spannungen. Weitere Perspektiven bleiben über „Andere Richtung wählen“ erreichbar.
+3. **„Wo wirkt sich das noch aus?“** (Spannungen & Zusammenhänge), wenn eine benannte Antwort ein **Querschnittsthema** trägt (`REFLEXIONSMODELL.md` §2.2) [F].
+4. **Bereichsvorschlag** aus einer aktiven Lebenssituation, ausdrücklich mit Bezug formuliert („*Sinn* – im Zusammenhang mit deinem Übergang“) [F]. Die Wahl startet einen neuen Faden mit eigenem Budget; der Bezug gilt damit als bestätigt (§5.5).
+
+Nie eine Perspektive, die im Faden schon `benannt` oder `offen gelassen` ist.
+
+### 9.6 Nicht gewählt vs. abgelehnt [F]
+
+| Status | Entsteht durch | Folge |
+|---|---|---|
+| **nicht gewählt** | Der Nutzer wählt eine andere Option oder beendet. | Darf im selben oder im nächsten Faden der Sitzung **höchstens einmal** erneut erscheinen. |
+| **abgelehnt** | ausdrückliches *nein* (Verknüpfung), *verworfen* (Erkenntnis) oder „Die Erkenntnis reicht mir“ (Möglichkeiten) | Erscheint **nicht mehr**, bis eine **neue Angabe derselben Kategorie** hinzukommt. Gilt sitzungsübergreifend. |
+
+### 9.7 Wann nach einem Angebot weitergefragt wird [F]
+
+Nur wenn der Nutzer eine Option wählt, die eine Frage auslöst (Weiterverstehen, Weiter anschauen, Perspektivwechsel, Verknüpfung *ja*), oder einen Ablauf startet. **Ohne Auswahl wird nicht weitergefragt.** Verlässt der Nutzer die App, gilt das als Pause.
+
+---
+
+## 10. Entscheidungsreihenfolge R0–R12 [F]
+
+Nach **jeder Eingabe** wird **genau eine** der folgenden Reaktionen erzeugt: **Frage**, **Angebot**, **Ablaufschritt**, **Abschluss**, **Pause** oder **Schutzmodus.** Die Regeln werden in dieser Reihenfolge geprüft. Die erste zutreffende entscheidet. Es gibt keine Rücksprünge.
+
+| Regel | Prüfung | Reaktion |
+|---|---|---|
+| **R0 Schutz** | `schutzsignal`? | **Schutzmodus** (§8.4) – Ausnahme von allen weiteren Regeln. Bei `sensibel`: Status setzen, weiter mit R1. |
+| **R1 Abbruch** | „Das ist mir gerade zu viel“ · „Für heute abschließen“ · Pause? | „zu viel“: ruhiger Abschluss **ohne Frage**. „abschließen“: Abschluss mit **einer** optionalen Frage „Möchtest du etwas festhalten?“ (§14). Pause: speichern. |
+| **R2 Nutzerwahl** | Option eines Angebots oder ständiges Bedienelement gewählt (Weiterverstehen, Weiter anschauen, Andere Richtung, Überspringen, offen lassen, Hilfe zur Orientierung, Ich komme nicht weiter, Verknüpfung, Erkenntnis, Möglichkeiten)? | gewählte Aktion ausführen. Löst sie eine Frage aus, wird die Frage nach **R10–R12** bestimmt (mit Fortsetzungsbudget, falls zutreffend). |
+| **R3 Laufender Ablauf** | Hilfeführung, Erkenntnis- oder Möglichkeitenablauf aktiv? | nächster Ablaufschritt. Ist der Ablauf damit beendet, entsteht W4/W5/W9, und es folgt **in derselben Reaktion** das Angebot (Bausteine R5–R9). Ein W10-Ereignis unterbricht den Ablauf und führt zu R4. |
+| **R4 Wegpunkt** | ein Ereignis W1–W10 in dieser Eingabe? | **Angebot** nach §9.2 (Bausteine R5–R9) |
+| R5 · Stabilisierung | B3 | Ressourcen, Selbstdistanz (Hilfehinweis sichtbar) |
+| R6 · Erkenntnis | reif nach `ERKENNTNISLOGIK.md` §4 | Option „Festhalten, was dir klar geworden ist“ |
+| R7 · Verknüpfung | §9.4 | Option „Zusammenhang mit {Bereich} anschauen“ |
+| R8 · Möglichkeiten | §9.3 | Option „Möglichkeiten anschauen – ohne dich festzulegen“ |
+| R9 · Orientierung / Weiterverstehen | W7 bzw. §9.5 | Perspektivwechsel, Hilfe zur Orientierung, Weiterverstehen |
+| **R10 Erste Vertiefung** | letzte Antwort ergiebig **und** Kern unvollständig **und** noch keine Vertiefung im Faden **und** Problemvertiefung nach §8.3 erlaubt | **Frage:** erste Frage des Vertiefungspfads |
+| **R11 Kernlücke** | Kern unvollständig | **Frage** nach §7 (Hauptperspektive → Werte-Übernahme → Ausweichperspektive). Ist keine mehr möglich, wird der Kern vorläufig → W1 → **Angebot**. |
+| **R12 Im Budget weiterfragen** | Budget frei | **Frage:** aktiven Vertiefungspfad fortsetzen; sonst Vertiefen einer ergiebigen Antwort (nach §8.3 erlaubt); sonst Erweitern entlang der natürlichen Übergänge. Gibt es keine passende Frage: **Angebot** (Sättigungssignal, §9.3). |
+
+**Auswahl beim automatischen Erweitern (R12) [A]:**
+1. Die App nimmt den **ersten freien natürlichen Übergang** der zuletzt genutzten Perspektive, in der Reihenfolge der Tabelle in `REFLEXIONSMODELL.md` §3. Ab B1 stehen Ressourcen vor Spannungen.
+2. Ist keiner frei, gilt als **Rückfallreihenfolge** der TXT-Standardpfad (§13.2): Situation → Erleben → Bedürfnisse/Werte → Ressourcen → Wünsche & Richtung (`BESTANDSAUFNAHME.md` §4.2), jeweils die nächste noch nicht benannte oder offen gelassene Perspektive.
+
+Es ist eine Reihenfolge der Auswahl, kein Pensum.
+
+**Ergiebig** ist eine Antwort, wenn die gewählte Option einen Vertiefungspfad (`vertiefung`), einen Spannungspol, `inhaltlich_unsicher` oder Richtung `veraendern` trägt und dieser Pfad im Faden noch nicht genutzt wurde (`REFLEXIONSMODELL.md` §6.2).
+
+**Ausnahmen von „genau eine Reaktion“:**
+- **Schutzmodus:** keine Reflexionsreaktion, nur feste Inhalte.
+- **„Das ist mir gerade zu viel“:** sofortiger Abschluss ohne weitere Frage.
+
+**Zuordnung zu v0.1:** R0/R1 → R0–R2 · alt R2 (Abschluss) → Wegpunkte + ständiges Abschließen · alt R3 (Grübelschutz) → §8.3 + W7 + W10 · alt R4/R5/R6 → R10/R11/R12 · alt R7/R8/R9 → R7/R6/R8 als Angebotsbausteine · alt R10 → R9 · alt R11 → R12 · alt R12 → Angebot als Rückfall in R11/R12.
+
+---
+
+## 11. Pseudocode
 
 ```text
-nach_jeder_antwort(stand, antwort):
-  stand.aktualisieren(antwort)                       # Wissensstand, Signale, Kandidaten
-  wenn stand.schutz == SCHUTZSIGNAL:  return SCHUTZMODUS
-  wenn antwort.ist_nutzerwunsch:      return ausführen(antwort.wunsch)
-  wenn abschluss_angezeigt(stand):    return ANGEBOT(ABSCHLIESSEN, weiter=optional)
-  wenn grübelschutz(stand):           return wähle(PERSPEKTIVWECHSEL, RESSOURCEN, ABSCHLIESSEN)
-  wenn ergiebig(antwort) und not kern(stand.faden) und stand.faden.vertiefungen == 0:
-                                      return VERTIEFEN
-  wenn not kern(stand.faden):         return ERWEITERN(fehlende_kernhälfte)
-  wenn ergiebig(antwort) und budget_frei(stand.faden):
-                                      return VERTIEFEN
-  wenn verknüpfung_möglich(stand):    return ANGEBOT(VERKNÜPFEN)
-  wenn erkenntnis_reif(stand):        return ANGEBOT(ERKENNTNIS)
-  wenn bereit_für_möglichkeiten(stand): return ANGEBOT(MÖGLICHKEITEN)
-  wenn festgefahren(stand):           return PERSPEKTIVWECHSEL
-  wenn nächste_perspektive(stand):    return ERWEITERN(nächste_perspektive)
-  return WAHL([2–3 Richtungen], inklusive ABSCHLIESSEN)
+nach_jeder_eingabe(stand, e):
+  ereignisse = stand.aktualisieren(e)     # Wissensstand, Kern, Belastung, Schutz, Budget,
+                                          # Verlauf; liefert W1–W10 dieser Eingabe
+
+  # R0 Schutz
+  wenn stand.schutz == SCHUTZSIGNAL:          return SCHUTZMODUS
+
+  # R1 Abbruch
+  wenn e == ZU_VIEL:                          return ABSCHLUSS(ruhig, ohne_frage)
+  wenn e == ABSCHLIESSEN:                     return ABSCHLUSS(optional_festhalten)
+  wenn e == PAUSE:                            return PAUSE
+
+  # R2 Nutzerwahl
+  wenn e.ist_wahl:
+      aktion = ausführen(e)                   # z. B. Ablauf starten, Fortsetzung (+2), Faden wechseln
+      wenn aktion.startet_ablauf:             return ABLAUFSCHRITT(aktion.ablauf)
+      wenn aktion.verlangt_frage:
+          f = frage_wählen(stand, auch_problemvertiefung = e.ist_ausdrücklich)
+          wenn f:                             return f
+      return ANGEBOT(angebot_bilden(stand))
+
+  # R3 Laufender Ablauf
+  wenn stand.ablauf_aktiv und W10 nicht in ereignisse:
+      schritt = stand.ablauf.nächster_schritt()
+      wenn schritt:                           return ABLAUFSCHRITT(schritt)
+      ereignisse += stand.ablauf.ende_ereignis()   # W4 / W5 / W9
+      return ANGEBOT(angebot_bilden(stand))
+
+  # R4 Wegpunkt (Bausteine R5–R9)
+  wenn ereignisse:                            return ANGEBOT(angebot_bilden(stand))
+
+  # R10–R12 Fragenfluss
+  f = frage_wählen(stand, auch_problemvertiefung = falsch)
+  wenn f:                                     return f
+  return ANGEBOT(angebot_bilden(stand))       # Rückfall, Sättigung
+
+
+frage_wählen(stand, auch_problemvertiefung):
+  erlaubt = problemvertiefung_erlaubt(stand) oder auch_problemvertiefung
+  # R10
+  wenn kern == UNVOLLSTÄNDIG und ergiebig(letzte) und vertiefungen == 0 und erlaubt_für(letzte, erlaubt):
+      return FRAGE(erste_pfadfrage(letzte))
+  # R11
+  wenn kern == UNVOLLSTÄNDIG:
+      f = kernfrage(stand)                    # Hauptperspektive → Werte-Übernahme → Ausweich
+      wenn f: return f
+      kern = VORLÄUFIG; markiere(W1); return NICHTS
+  # R12
+  wenn budget_frei(stand):
+      wenn pfad_aktiv und erlaubt_für(pfad, erlaubt): return FRAGE(nächste_pfadfrage)
+      wenn ergiebig(letzte) und erlaubt_für(letzte, erlaubt): return FRAGE(erste_pfadfrage(letzte))
+      p = natürlicher_übergang(stand)         # ohne benannte/offen gelassene Perspektiven
+      wenn p: return FRAGE(ERWEITERN, p)
+  return NICHTS
+
+
+angebot_bilden(stand):
+  wenn stand.belastung == B3:
+      return [RESSOURCEN, SELBSTDISTANZ] + HILFEHINWEIS_SICHTBAR + STÄNDIGE_ELEMENTE
+  o = []
+  wenn sitzungsorientierung_erreicht und W8 nicht aktuell: o += ABSCHLIESSEN_HERVORGEHOBEN
+  wenn möglichkeiten_vorrangig(stand):        o += MÖGLICHKEITEN
+  wenn erkenntnis_reif(stand):                o += ERKENNTNIS
+  wenn verknüpfung_möglich(stand):            o += VERKNÜPFUNG
+  wenn möglichkeiten_zulässig(stand):         o += MÖGLICHKEITEN   # falls noch nicht enthalten
+  wenn W7 aktuell:                            o += PERSPEKTIVWECHSEL, HILFE_ZUR_ORIENTIERUNG
+  o += weiterverstehen(stand)                # füllt die verbleibenden Plätze
+  o = ohne_abgelehnte(o); o = einmal_erneut_regel(o)
+  o = ohne_inhaltsdoppel(o)                   # §9.2: bei gleichem Inhalt bleibt die höherrangige
+  wenn stand.belastung >= B1 oder stand.schutz == SENSIBEL:
+      o = ressourcen_vor_spannungen(o)        # §8.3; bei B2 entlastende Möglichkeiten zuerst
+  return erste_3(o) + STÄNDIGE_ELEMENTE      # ABSCHLIESSEN, WEITER_ANSCHAUEN (falls möglich), …
 ```
 
-`ergiebig(antwort)` ist wahr, wenn die gewählte Option einen Vertiefungspfad (`vertiefung`), einen Spannungspol, Ambivalenz oder Richtung `veraendern` trägt, **und** der Pfad im Faden noch nicht genutzt wurde.
+`problemvertiefung_erlaubt`: B0/B1 ja; B2 oder `sensibel` nur, solange im Faden noch keine Problemvertiefung stattfand; B3 nein. `auch_problemvertiefung = wahr` gilt nur bei **ausdrücklicher** Nutzerwahl (z. B. „Genauer anschauen …“ oder „Weiter anschauen“). Den Schutzmodus hebt das nicht auf.
 
 ---
 
-## 6. Die richtige Tiefe
-
-**Leitplanke [F]:** eine Ausgangsfrage, danach etwa zwei bis drei gezielte Vertiefungen, sofern sie Erkenntnisgewinn versprechen. Danach wird geprüft, ob Perspektive, Zusammenhang, Möglichkeit oder Abschluss hilfreicher ist. Das ist eine **Orientierung, keine starre technische Grenze.**
-
-Operationalisierung [V]:
-
-| Begriff | Regel |
-|---|---|
-| **Faden** | beginnt mit einer Ausgangsfrage in einem Bereich; endet mit Abschluss, Wechsel des Bereichs oder Verknüpfung |
-| **Fadenbudget** | **bis zu 3 Folgeschritte** nach der Ausgangsfrage, egal welcher Art (Vertiefen oder Erweitern). Danach greift R2: Abschluss *anbieten*; der Nutzer kann bewusst fortsetzen, dann beginnt ein neues Budget |
-| **Vertiefungen** | innerhalb eines Budgets höchstens **2 aufeinanderfolgende Vertiefungen** derselben Aussage; Warum-Ketten höchstens **2 Stufen** |
-| **sensible Themen** | höchstens **1 Vertiefung** ins Problem (R0) |
-| **„Weiß ich nicht“** | zählt als Schritt; nach zwei in Folge greift R2/R3 |
-| **Überspringen** | zählt nicht als Schritt; zwei in Folge sind ein Müdigkeitssignal |
-
-So entstehen in der Regel **3–5 Interaktionen pro Faden.** Das entspricht dem „Schnellstart“ der TXT (§13.1: zwei bis vier Fragen und ein möglicher nächster Schritt).
-
----
-
-## 7. Schutz vor Wiederholungen und Schleifen
+## 12. Schutz vor Wiederholungen und Schleifen
 
 | Regel | Beschreibung |
 |---|---|
-| **Keine Doppelfrage** | Eine Frage (Frage-ID) wird in einer Sitzung nicht zweimal gestellt; ein benanntes Feld wird aufgegriffen statt erfragt. |
-| **Keine Warum-Spirale** | Höchstens zwei Warum-/Motivfragen in Folge, danach ein Wechsel ins Konkrete (Moment, Beispiel, Ressource, kleiner Schritt) (`PSYCHOLOGICAL_FOUNDATION.md` §2.6). |
-| **Belastungsfolge** | Ab zwei aufeinanderfolgenden Antworten mit `belastung:hoch` (oder drei mit `spuerbar`) wird nicht weiter ins Problem vertieft (R3). |
-| **Spannung nur einmal vertiefen** | Dieselbe Spannung wird pro Sitzung höchstens einmal vertieft; danach öffnen oder stehen lassen. |
-| **Abgelehnte Angebote** | Abgelehnte Verknüpfungen, Erkenntnisse und Möglichkeiten werden nicht erneut angeboten, solange keine neuen Antworten dazukommen. |
-| **Offen gelassen bleibt offen** | „Weiß ich noch nicht“ wird in derselben Sitzung nicht erneut erfragt; frühestens in einer späteren Sitzung als freundliche Einladung. |
-| **Kein künstliches Verlängern** | Keine Frage nur, um die Sitzung fortzusetzen. Wenn keine Regel einen klaren Mehrwert ergibt, wird Abschluss angeboten (R12). |
-| **Keine Sitzungsketten** | Das Ende einer Sitzung löst keine Erinnerung und keine Aufforderung aus, außer der Nutzer hat selbst eine Erinnerung aktiviert (`MASTER_SPEC.md` §36). |
+| Keine Doppelfrage | keine Frage-ID zweimal pro Sitzung; benannte und offen gelassene Felder werden nicht erneut erfragt (§3) |
+| Keine Warum-Spirale | höchstens 2 Warum-/Motivfragen in Folge (§6) |
+| Spannung einmal | dieselbe Spannung wird pro Sitzung höchstens einmal vertieft |
+| Angebote | „nicht gewählt“ höchstens einmal erneut; „abgelehnt“ nicht mehr ohne neue Angabe (§9.6) |
+| Kein Weiterfragen ohne Wahl | nach einem Angebot nur nach Nutzerwahl (§9.7) |
+| Fortsetzung nur bewusst | jede Fortsetzung über das Budget hinaus erfordert eine eigene Wahl (§6) |
+| Abläufe begrenzt | jede Hilfeführung höchstens 4 Fragen, keine automatische Kette (§13) |
+| Keine Sitzungsketten | das Ende einer Sitzung löst keine Erinnerung aus, außer der Nutzer hat sie selbst aktiviert (`MASTER_SPEC.md` §36) |
 
 ---
 
-## 8. Wenn der Nutzer nicht weiterweiß
+## 13. Hilfeführungen
 
-Für jede Situation: **Ziel, Vorgehen in Free, Ergänzung in Plus, was die App nicht tut.** Alle Führungen bieten jederzeit „Für heute genug“ an.
+### 13.0 Gemeinsame Regeln [F]
 
-### 8.1 „Ich weiß gar nicht, was mich beschäftigt.“
+| Regel | Inhalt |
+|---|---|
+| Start | **nur durch Nutzerwahl:** „Ich weiß es noch nicht → Hilfe zur Orientierung“ (die passende Führung je Frage, siehe Tabelle), „Ich komme nicht weiter“ (freie Auswahl), Anliegen A6 (§13.6), oder als Option bei W7 |
+| Länge | höchstens **4 Fragen** pro Hilfeführung [A]; sie zählen nicht zum Fragenbudget |
+| Steuerung | Überspringen, Abbrechen und alle ständigen Bedienelemente sind jederzeit verfügbar |
+| Ende | jede Führung hat einen **definierten Endpunkt** → W9 → Angebot |
+| Keine Kette | eine Hilfeführung startet keine andere automatisch |
+| Sitzungsorientierung | eine beendete Hilfeführung zählt wie ein Faden (§6) |
 
-- **Ziel:** ein Thema finden – oder erkennen, dass gerade nichts drängt.
-- **Free:**
-  1. „Das ist völlig in Ordnung. Wir können uns langsam annähern.“
-  2. Drei Zugänge zur Wahl (TXT 13.3): *mit einem Gefühl beginnen* / *mit einem aktuellen Ereignis* / *mit einer kleinen Alltagsbeobachtung*.
-     - Gefühl: Auswahl von Gefühlswörtern → „Wo im Leben spürst du das gerade am meisten?“ (Bereichsauswahl)
-     - Ereignis: „Was ist in letzter Zeit passiert, das dir nachgeht?“ (Freitext oder Bereichsauswahl)
-     - Alltag: „Was hat dir diese Woche Kraft gegeben, was hat Kraft gekostet?“ (Energie-Scan, TXT 13.6)
-  3. Ergibt sich ein Bereich, beginnt ein Faden. Sonst: „Vielleicht ist gerade einfach nichts dringend. Auch das ist eine gute Nachricht.“ → Abschluss.
-- **Plus:** Die KI kann aus Freitext behutsam ein Thema vorschlagen („Klingt, als ginge es um … Stimmt das?“).
+| Hilfeführung | Angeboten bei „Hilfe zur Orientierung“ auf … |
+|---|---|
+| 13.1 „Ich weiß gar nicht, was mich beschäftigt.“ | Einstieg, Bereichswahl |
+| 13.2 „Ich kann meine Situation nicht richtig beschreiben.“ | Situations- oder Erlebens-Frage |
+| 13.3 „Ich weiß nicht, was ich eigentlich möchte.“ | Wünsche & Richtung; Option `inhaltlich_unsicher` zu Wünschen (z. B. TXT 10.2 „Ich bin unsicher, was ich möchte“) |
+| 13.4 „Ich kann mich nicht entscheiden.“ | Anliegen A3, wenn mindestens zwei Optionen oder Wege benannt sind |
+| 13.5 „Ich sehe keine Möglichkeiten.“ | Ressourcen-Frage, Möglichkeitenablauf |
+| 13.6 „Ich weiß, was ich verändern möchte, aber nicht wie.“ | Anliegen A6 |
+| 13.7 „Ich habe gerade genug reflektiert.“ | entspricht „Für heute abschließen“ (R1) |
+
+Alle Texte sind redaktionell auszuarbeiten; sensible Formulierungen werden fachlich geprüft [FP].
+
+### 13.1 „Ich weiß gar nicht, was mich beschäftigt.“
+
+- **Ziel:** ein Thema finden, oder erkennen, dass gerade nichts drängt.
+- **Free:** (1) „Das ist völlig in Ordnung. Wir können uns langsam annähern.“ (2) Wahl: *mit einem Gefühl* / *mit einem Ereignis* / *mit einer Alltagsbeobachtung* (TXT 13.3). (3) Je nach Wahl eine Frage: Gefühlswörter → „Wo im Leben spürst du das am meisten?“ · „Was ist in letzter Zeit passiert, das dir nachgeht?“ · „Was hat dir diese Woche Kraft gegeben, was hat Kraft gekostet?“
+- **Endpunkt:** Ein Bereich ist gewählt (dann beginnt ein Faden mit dessen Ausgangsfrage), **oder:** „Vielleicht ist gerade nichts dringend. Auch das ist gut.“ → Angebot (Abschließen, Bereich wählen).
+- **Plus:** Die KI darf ein Thema vorschlagen, nur zur Bestätigung.
 - **Nicht:** Bereiche der Reihe nach abfragen; ein Thema unterstellen.
 
-### 8.2 „Ich kann meine Situation nicht richtig beschreiben.“
+### 13.2 „Ich kann meine Situation nicht richtig beschreiben.“
 
 - **Ziel:** Beschreiben erleichtern, nicht Präzision erzwingen.
-- **Free:**
-  1. „Du musst das nicht genau beschreiben können.“
-  2. Konkrete Annäherung: „Denk an einen typischen Moment in diesem Bereich. Was passiert da?“ (`PSYCHOLOGICAL_FOUNDATION.md` §2.6: konkret statt abstrakt)
-  3. Satzanfänge als Hilfe: „Am meisten beschäftigt mich …“, „Es fühlt sich an, als ob …“, „Ich wünschte, …“
-  4. Alternativ: die Situations-Optionen des Bereichs (TXT x.2) als Orientierung, ausdrücklich „wähle, was am nächsten kommt“.
-  5. Oder Wechsel ins Erleben: „Vielleicht ist es leichter zu sagen, wie es sich anfühlt?“
-- **Plus:** Die KI kann eine Umschreibung anbieten („Meinst du so etwas wie …?“), immer zur Bestätigung.
+- **Free:** (1) „Du musst das nicht genau beschreiben können.“ (2) „Denk an einen typischen Moment. Was passiert da?“ (Freitext mit Satzanfängen „Am meisten beschäftigt mich …“, „Es fühlt sich an, als ob …“) (3) alternativ die Situations-Optionen des Bereichs, „wähle, was am nächsten kommt“.
+- **Endpunkt:** eine Antwort (sie zählt für die ursprüngliche Perspektive) oder „lieber später“ → Angebot.
+- **Plus:** Umschreibung zur Bestätigung („Meinst du so etwas wie …?“).
 - **Nicht:** nachhaken, bis es „richtig“ beschrieben ist.
 
-### 8.3 „Ich weiß nicht, was ich eigentlich möchte.“
+### 13.3 „Ich weiß nicht, was ich eigentlich möchte.“
 
-- **Ziel:** sich Wünschen annähern, ohne sie erzwingen zu müssen.
-- **Free:**
-  1. Entlastung: „Viele Menschen wissen das nicht genau. Man findet es oft eher beim Ausprobieren als durch Nachdenken.“ (`PSYCHOLOGICAL_FOUNDATION.md` §2.9, affektive Vorhersagen)
-  2. Drei Annäherungen zur Wahl:
-     - **über Abgrenzung:** „Was möchtest du auf keinen Fall (mehr)?“ → „Was wäre stattdessen da?“ (`REFLEXIONSMODELL.md` §7.1)
-     - **über Energie:** „Wann hast du dich zuletzt lebendig oder ganz bei dir gefühlt?“
-     - **über Vorbilder:** „Gibt es jemanden, bei dem du denkst: So ähnlich hätte ich es auch gern? Was genau daran?“ (mögliche Selbste)
-  3. Statt eines Wunsches kann ein **Erkundungsexperiment** entstehen: „Möchtest du in den nächsten Tagen etwas Kleines ausprobieren, um mehr darüber herauszufinden?“ (`MOEGLICHKEITEN.md` §5)
-- **Plus:** Die KI kann wiederkehrende Energiequellen aus früheren Antworten als Hypothese anbieten.
-- **Nicht:** einen Wunsch aus Werten oder Bedürfnissen ableiten und vorschlagen („Dann willst du wohl …“).
+- **Ziel:** sich Wünschen annähern, ohne sie zu erzwingen.
+- **Free:** (1) „Viele wissen das nicht genau. Oft findet man es eher beim Ausprobieren.“ [T: affektive Vorhersagen, `PSYCHOLOGICAL_FOUNDATION.md` §2.9] (2) Wahl: *über Abgrenzung* („Was möchtest du auf keinen Fall?“ → „Was wäre stattdessen da?“) / *über Energie* („Wann hast du dich zuletzt lebendig gefühlt?“) / *über Vorbilder* („Bei wem denkst du: So ähnlich hätte ich es auch gern? Was genau daran?“).
+- **Endpunkt** (Angebot): eigene Worte als Richtung festhalten · als Interesse zu „Was ich mitbringe“ hinzufügen (`REFLEXIONSMODELL.md` §5) · **Erkundungsexperiment** („etwas Kleines ausprobieren, um mehr herauszufinden“, `MOEGLICHKEITEN.md` §5) · Abschließen.
+- **Plus:** wiederkehrende Energiequellen als Hypothese zur Bestätigung.
+- **Nicht:** einen Wunsch aus Werten oder Bedürfnissen ableiten.
 
-### 8.4 „Ich kann mich nicht entscheiden.“
+### 13.4 „Ich kann mich nicht entscheiden.“
 
-- **Ziel:** Kriterien klären und einen reversiblen Schritt finden, nicht die Entscheidung abnehmen.
-- **Free:** Wendepunkt-Pfad (TXT 13.5) mit Entscheidungslogik (`MASTER_SPEC.md` §10):
-  1. „Zwischen welchen Möglichkeiten stehst du?“ (2–4, Freitext oder aus „Wege“)
-  2. Für jede Möglichkeit: Welche deiner genannten Bedürfnisse und Werte spricht sie an? (aus dem Wissensstand, zur Bestätigung) – dargestellt als **Gegenüberstellung, nicht als Punktwert.**
-  3. „Was müsste klar sein, bevor du entscheidest?“ (TXT 13.5)
-  4. „Was wäre ein kleiner, umkehrbarer Schritt, der dir mehr Klarheit bringt?“ → `MOEGLICHKEITEN.md`
-  5. Erlaubnis: „Es ist auch eine Entscheidung, noch nicht zu entscheiden.“
-- **Plus:** Auf ausdrücklichen Wunsch darf die KI einordnen (`MASTER_SPEC.md` §10, Stufe 3) – mit Begründung aus den eigenen Angaben und dem Hinweis, dass es keine objektiv richtige Entscheidung ist.
-- **Nicht:** eine Empfehlung ohne Bitte; eine Option „berechnen“.
+- **Ziel:** Kriterien klären, einen umkehrbaren Schritt finden; nicht die Entscheidung abnehmen.
+- **Free:** (1) „Zwischen welchen Möglichkeiten stehst du?“ (2) Gegenüberstellung: Welche deiner **benannten** Bedürfnisse und Werte spricht jede Möglichkeit an? Zur Bestätigung, ohne Punktwert. (3) „Was müsste klar sein, bevor du entscheidest?“ (4) „Was wäre ein kleiner, umkehrbarer Schritt, der mehr Klarheit bringt?“
+- **Endpunkt:** „Es ist auch eine Entscheidung, noch nicht zu entscheiden.“ → Angebot (Möglichkeitenablauf, Abschließen).
+- **Plus:** Einordnung nur auf ausdrücklichen Wunsch (`MASTER_SPEC.md` §10).
+- **Nicht:** Empfehlung ohne Bitte; eine Option „berechnen“.
 
-### 8.5 „Ich sehe keine Möglichkeiten.“
+### 13.5 „Ich sehe keine Möglichkeiten.“
 
 - **Ziel:** Handlungsspielraum wiederentdecken, ohne Druck und ohne Schönfärberei.
-- **Free:**
-  1. Anerkennen: „Manchmal sieht man gerade keinen Weg. Das ist kein persönliches Versagen.“
-  2. Belastung prüfen: Bei Belastungsfolge oder Schutzsignalen **keine** Möglichkeitsführung, sondern Unterstützung und Hilfehinweise (R0/R3).
-  3. Sonst sehr klein beginnen, mit Möglichkeitsrichtungen (`MOEGLICHKEITEN.md` §3): „Gibt es etwas, das du *ein kleines bisschen* anders machen könntest, auch ohne die ganze Situation zu ändern?“
-  4. Ressourcen: „Was hat dir früher in schwierigen Phasen geholfen?“ (TXT 5.6, 3.6)
-  5. Perspektivwechsel: „Was würdest du einem Menschen raten, den du magst und der in derselben Lage ist?“
-  6. Redaktionelle Ideen des Bereichs (TXT x.8 „Mögliche nächste Schritte“) als Anregung, ausdrücklich ohne Erwartung.
-- **Plus:** individuelle Ideen aus Ressourcen und Werten.
-- **Nicht:** Optimismus verordnen („Es gibt immer einen Weg!“).
+- **Free:** (1) „Manchmal sieht man gerade keinen Weg. Das ist kein persönliches Versagen.“ (2) Bei B3 oder `sensibel`: Ressourcen und Hilfehinweis, keine Möglichkeitenführung. (3) Sonst: „Gibt es etwas, das du ein kleines bisschen anders machen – oder bewusst so lassen – könntest?“ (4) „Was hat dir früher in schwierigen Phasen geholfen?“ (5) „Was würdest du einem Menschen raten, den du magst, in derselben Lage?“
+- **Endpunkt:** Angebot (redaktionelle Ideen des Bereichs, TXT x.8; Möglichkeitenablauf; Abschließen).
+- **Nicht:** Optimismus verordnen.
 
-### 8.6 „Ich weiß, was ich verändern möchte, aber nicht wie.“
+### 13.6 „Ich weiß, was ich verändern möchte, aber nicht wie.“
 
-- **Ziel:** einen ersten, kleinen, konkreten Versuch.
-- **Free:** TXT 13.8 → `MOEGLICHKEITEN.md` §5 (Experiment):
-  1. „Was möchtest du verändern?“ (falls nicht bekannt)
-  2. „Woran würdest du merken, dass es sich in die richtige Richtung bewegt?“
-  3. „Was könntest du in den nächsten sieben Tagen ausprobieren?“ – mit Möglichkeitsrichtungen als Hilfe
-  4. „Was könnte dich dabei unterstützen? Was könnte dir in den Weg kommen?“ (mentales Kontrastieren)
-  5. Optional Wenn-dann-Plan; „Was würdest du als Erfolg werten, unabhängig vom Ergebnis?“ (TXT 13.8)
-- **Plus:** dialogisches Konkretisieren, persönliche Ideen.
+- **Ziel:** ein erster, kleiner, konkreter Versuch.
+- **Free:** (1) „Was möchtest du verändern?“ (falls unbekannt) (2) „Woran würdest du merken, dass es sich in die richtige Richtung bewegt?“ (3) „Was könntest du in den nächsten sieben Tagen ausprobieren?“ (4) „Was könnte dich unterstützen, was dir in den Weg kommen?“ (TXT 13.8)
+- **Endpunkt:** Übergang in den Möglichkeitenablauf (Experiment-Format, `MOEGLICHKEITEN.md` §5) oder Abschließen.
 - **Nicht:** große Ziele oder Zeitpläne vorschlagen.
 
-### 8.7 „Ich habe gerade genug reflektiert.“
+### 13.7 „Ich habe gerade genug reflektiert.“
 
-- **Ziel:** sofort respektieren.
-- **Free:**
-  1. Kein Nachfragen, kein „Bist du sicher?“.
-  2. Optional, in einem Schritt: „Möchtest du etwas von heute festhalten?“ (*ja* / *nein, einfach beenden*)
-  3. Abschluss: „Danke, dass du dir die Zeit genommen hast. Du kannst jederzeit hier weitermachen.“
-- **Plus:** identisch.
-- **Nicht:** Erinnerungen anstoßen, Fortschritt anmahnen, „nur noch eine Frage“.
+Wie „Für heute abschließen“ (R1): kein Nachfragen, kein „Bist du sicher?“, höchstens eine optionale Frage „Möchtest du etwas festhalten?“.
 
 ---
 
-## 9. Free und Plus
+## 14. Ende von Faden und Sitzung, Zusammenfassung, Pause
 
-| Aspekt | Free (ohne KI) | Plus (mit KI) |
+**Ein Faden endet,** wenn der Nutzer
+- eine Verknüpfung annimmt (neuer Faden),
+- einen anderen Bereich wählt,
+- abschließt,
+- oder der Schutzmodus eintritt.
+
+**Eine Sitzung endet** nur durch
+- „Für heute abschließen“,
+- „Das ist mir gerade zu viel“,
+- das Beenden aus dem Schutzmodus.
+
+Verlässt der Nutzer die App, gilt das als **Pause.** Die App beendet eine Sitzung nie von sich aus.
+
+**Abschluss:**
+1. **Kurze Zusammenfassung aus den eigenen Angaben,** ohne Deutung, zum Beispiel: „Heute hast du dir *Arbeit & Beruf* angeschaut. Du hast *Zeitdruck* genannt und dass du *mehr Zeit und Entlastung* brauchst.“
+2. **Optionale Angebote,** jeweils nur eines aktiv:
+   - etwas festhalten,
+   - eine offene Frage für später merken.
+3. **Würdigung ohne Bewertung,** zum Beispiel „Du hast einen ersten Überblick erstellt.“ Keine Prozentanzeige, kein Punktestand.
+
+Bei „Das ist mir gerade zu viel“ entfallen 1 und 2. Es bleibt ein kurzer, ruhiger Satz und der Hilfehinweis.
+
+**Pause:** Der Gesprächsstand wird gespeichert. Beim nächsten Öffnen fragt die App: „Dort weitermachen oder neu beginnen?“
+
+**Wiederaufnahme über „Heute“:** Die App greift höchstens **ein** offenes Element auf, in dieser Reihenfolge:
+1. fällige Experiment-Auswertung,
+2. pausierter Faden,
+3. offene Frage.
+
+(Eine „zurückgestellte Erkenntnis“ gehört nicht zum aktuellen Umfang, siehe `ERKENNTNISLOGIK.md` §6.1.)
+
+Gibt es nichts davon, ist Ruhe ein gültiger Zustand (`MASTER_SPEC.md` §19, §60).
+
+---
+
+## 15. Free und Plus
+
+| Aspekt | Free | Plus |
 |---|---|---|
-| Gesprächsstand | aus gewählten Optionen und deren Metadaten; Freitexte werden wörtlich gespeichert, nicht ausgewertet | zusätzlich: KI übersetzt Freitext in **dasselbe Vokabular** (Bereich, Perspektive, Bedürfnis, Wert, Belastung …) – als **Vorschlag,** der dem Nutzer bei inhaltlicher Wirkung gezeigt wird („Ich habe verstanden: … Stimmt das?“) |
-| Entscheidungslogik | deterministische Regeln R0–R12 | **dieselben Regeln;** die KI darf innerhalb der erlaubten Bewegungen wählen und formulieren, aber R0–R3 und die Budgets nicht übergehen (Product Logic > AI Provider, `ARCHITECTURE.md` §7.1) |
-| Fragen | redaktioneller Katalog (TXT + `REFLEXIONSMODELL.md` §7) | redaktioneller Katalog als Grundlage; KI darf umformulieren und gezielt nachfragen, im Ton der Qualitätskriterien |
-| Verknüpfungen | über Metadaten (Querverbindungen, gleiche Kategorien) | zusätzlich aus Freitext und über die Zeit |
-| Erkenntnisse | selbst formuliert + transparente Muster | zusätzlich KI-Hypothesen (`ERKENNTNISLOGIK.md` §5) |
-| Schutz | Optionen mit `schutz`-Metadaten; feste Texte | zusätzlich Safety-Pipeline (`ARCHITECTURE.md` §7.3, §7.5) |
+| Gesprächsstand | gewählte Optionen mit Metadaten; Freitext zählt für die Perspektive der Frage, ohne Interpretation | zusätzlich: Die KI **schlägt** Zuordnungen aus Freitext vor (Bereich, Perspektive, Kategorien, ausdrücklich geäußerte Belastung). Mehrere Zuordnungen werden **in einem Schritt transparent zur Bestätigung** vorgelegt („Ich habe verstanden: … Stimmt das?“). Erst danach wirken sie. |
+| Gesprächszug | eine Frage | **eine Frage pro Zug** [F] |
+| Entscheidungslogik | R0–R12 deterministisch | **dieselben Regeln.** Die KI wählt und formuliert innerhalb der erlaubten Optionen. Sie übergeht weder R0–R4 noch Budgets oder Belastungsregeln (`ARCHITECTURE.md` §7.1). |
+| Belastung | nur aus Optionen | zusätzlich aus **ausdrücklichen** Aussagen; nur in schützender Richtung, nie als Etikett [A][FP] |
+| Erkenntnisse | eigene + transparente Muster | zusätzlich KI-Hypothesen (`ERKENNTNISLOGIK.md` §5) |
+| Schutz | `schutz`-Metadaten, feste Texte | zusätzlich Safety-Pipeline (`ARCHITECTURE.md` §7.3, §7.5) |
 
-**Grundsatz:** Die KI ist nicht die Methode. Sie unterstützt deren individuelle Anwendung [F].
-
----
-
-## 10. Abschluss, Zusammenfassung, Pause und Wiederaufnahme
-
-### 10.1 Abschluss einer Reflexion
-
-1. **Zusammenfassung aus den eigenen Angaben,** kurz, ohne Deutung:
-   > „Heute hast du dir *Arbeit & Beruf* angeschaut. Du hast *Erschöpfung* genannt und dass du *mehr Zeit und Entlastung* brauchst. Wichtig ist dir dabei *Ruhe und Ausgeglichenheit*.“
-2. **Angebote** (alle optional):
-   - eine Erkenntnis festhalten (`ERKENNTNISLOGIK.md`),
-   - eine offene Frage für später merken,
-   - ein Experiment planen (nur bei Bereitschaft),
-   - nichts davon.
-3. **Würdigung ohne Bewertung:** „Du hast einen ersten Überblick erstellt.“ (TXT 15.3) – keine Prozentanzeige, kein Punktestand.
-
-### 10.2 Pause
-
-„Pausieren“ speichert den Gesprächsstand lokal. Beim nächsten Öffnen: „Möchtest du dort weitermachen, wo du aufgehört hast, oder neu beginnen?“ Pausierte Fäden verfallen nicht sichtbar und erzeugen keinen Druck.
-
-### 10.3 Wiederaufnahme über „Heute“
-
-„Heute“ greift **höchstens ein** offenes Element auf, in dieser Priorität: laufendes Experiment mit fälliger Auswertung → pausierter Faden → als „später prüfen“ markierte Erkenntnis → offene Frage (`MASTER_SPEC.md` §19, §60). Gibt es nichts, ist Ruhe ein gültiger Zustand.
+Grundsatz: Die KI ist nicht die Methode. Sie unterstützt deren individuelle Anwendung [F].
 
 ---
 
-## 11. Beispiele
+## 16. Beispiele
 
-### 11.1 Offener Einstieg, berufliche Unzufriedenheit (Free)
+Notation: **F** = Frage (Budget), **A** = Angebot, **Ⓑ** = Belastungsstufe, **K** = Kernstatus.
 
-| # | App | Nutzer | Gesprächsstand / Regel |
+### 16.1 Offener Einstieg, berufliche Unzufriedenheit (Free)
+
+| # | App | Nutzer | Regel und Stand |
 |---|---|---|---|
-| 1 | „Was beschäftigt dich gerade?“ | Freitext: „Ich bin mit meinem Job unzufrieden.“ → Selbstzuordnung: *Arbeit & Beruf* | Bereich 1; Anliegen unbekannt; Freitext gespeichert |
-| 2 | Situation (TXT 3.2): „Wie sieht deine berufliche Situation derzeit aus?“ | „Ich bin berufstätig, aber stark belastet.“ | Lage benannt; `belastung:hoch`; Vertiefungspfad vorhanden → **R4 Vertiefen** |
-| 3 | „Was belastet dich am stärksten: Arbeitsmenge, Zeitdruck, Konflikte, Unsicherheit, fehlende Anerkennung oder etwas anderes?“ (TXT 3.2) | „Zeitdruck“ | Vertiefung 1; Kern fehlt noch Bedarf/Bedeutung → **R5 Erweitern** |
-| 4 | Bedürfnisse (TXT 3.4): „Was brauchst du in deinem beruflichen Alltag derzeit am meisten?“ | „Mehr Zeit und Entlastung“ | Kern vollständig; Bedürfnis `zeit`/`ruhe` |
-| 5 | Spannungen (Erweitern nach §5.2, Übergang von Bedürfnissen): „Welche Bereiche werden durch deine Arbeit beeinflusst?“ (TXT 3.7) | „Arbeit nimmt zu viel Zeit für Familie oder Freundschaften.“ | `querverbindung:[5]`, Spannungspol ARBEIT_PRIVAT; Budget erreicht (3 Folgeschritte) |
-| 6 | **R7 Verknüpfen** (als Frage): „Du hast Zeit für Familie und Freundschaften genannt. Möchtest du kurz anschauen, wie das mit deiner Arbeit zusammenhängt – oder lieber für heute festhalten, was du gesehen hast?“ | „Anschauen“ | neuer Faden Bereich 5, Verweis auf Faden 1 |
-| 7 | Werte (Familie, TXT 7.5): „Was ist dir in Familie und Freundschaften wichtig?“ | „Verbundenheit und Zugehörigkeit“ | Kern im Faden 5 (Lage aus Verknüpfung + Bedeutung) |
-| 8 | **R8 Erkenntnis anbieten** (Free-Muster Typ D „Zusammenhang aus eigener Auswahl“): „Du hast genannt: *Zeitdruck* in der Arbeit, *Arbeit nimmt zu viel Zeit für Familie*, und dass dir *Verbundenheit* wichtig ist. Möglicherweise hängen diese Dinge für dich zusammen. Möchtest du in eigenen Worten festhalten, was dir daran klar geworden ist?“ – mit Satzanfang „Mir ist klar geworden, dass …“ | Freitext: „… dass mich nicht die Arbeit an sich stört, sondern dass mir die Zeit mit meiner Familie fehlt.“ | **vom Nutzer formulierte** Erkenntnis; Endpunkt |
-| 9 | **R9 Bereitschaft?** Richtung noch nicht gewählt → Wahl: „Möchtest du schauen, was sich ändern könnte, oder es erst einmal dabei belassen?“ | „Erst einmal dabei belassen.“ | Abschluss (§10.1) |
+| 1 | „Was beschäftigt dich gerade?“ | Freitext „Ich bin mit meinem Job unzufrieden.“ → Selbstzuordnung *Arbeit & Beruf* | Einstieg; Freitext nicht ausgewertet |
+| 2 | **Ausgangsfrage** Situation (TXT 3.2) | „Ich bin berufstätig, aber stark belastet.“ (`belastung: hoch`, Vertiefungspfad) | Lage ✓ · Ⓑ2 · K unvollständig |
+| 3 | **R10** erste Pfadfrage: „Was belastet dich am stärksten …?“ | „Zeitdruck“ (Präzisierung, kein Signal) | F 1/3 · Ⓑ2 erlaubt genau 1 Problemvertiefung |
+| 4 | **R11** Bedarf fehlt → Bedürfnisse (TXT 3.4) | „Mehr Zeit und Entlastung“ (`ruhe_erholung`, `querschnitt: energie`) | F 2/3 · K vollständig → **W1** |
+| 5 | **A** (nur Weiterverstehen, eine Option je Art; keine Erkenntnis, keine Verknüpfung, Möglichkeiten nicht zulässig – kein Sättigungssignal): „Genauer anschauen, was dich entlasten würde“ (Vertiefen, Pfad TXT 3.4; keine Problemvertiefung, da die Option kein Belastungssignal trägt) · „Was dir in solchen Phasen hilft“ (erster natürlicher Übergang: Ressourcen) · „Wo wirkt sich das noch aus?“ (Querschnitt, §9.5) | wählt „Wo wirkt sich das noch aus?“ | R2 → R12 |
+| 6 | Spannungen & Zusammenhänge (TXT 3.7) | „Arbeit nimmt zu viel Zeit für Familie oder Freundschaften.“ (`querverbindung: [5]`) | F 3/3 · **W2** |
+| 7 | **A:** „Festhalten, was dir daran klar geworden ist“ (Typ D reif) · „Zusammenhang mit *Familie & Freundschaften* anschauen“ (Auslöser a) · „Möglichkeiten anschauen“ (zulässig: K ✓, W2, Ⓑ2 → entlastende zuerst) | wählt „anschauen“ | R2 · Erkenntnis und Möglichkeiten = *nicht gewählt* · Faden 1 endet |
+| 8 | Faden 2: Brückenangabe = Lage · **R11** Bedarf → Bedürfnisse (TXT 7.4), Ausgangsfrage | „Mehr Zeit mit nahestehenden Menschen“ (`verbundenheit`, `querschnitt: energie`) | K vollständig → **W1** · Sitzungsorientierung erreicht (2 Fäden) · `verbundenheit` war schon benannt (TXT 3.7) → Sättigungssignal; keine Rückverknüpfung zu *Arbeit* (§9.4) |
+| 9 | **A:** „Für heute abschließen“ (hervorgehoben) · „Festhalten, was dir klar geworden ist“ (Typ D, einmal erneut erlaubt) · „Möglichkeiten anschauen“ (zulässig, einmal erneut) | wählt „Festhalten“ | R2 → Erkenntnisablauf |
+| 10 | Typ D: „Du hast genannt: *Zeitdruck*, *Arbeit nimmt zu viel Zeit für Familie*, *mehr Zeit mit nahestehenden Menschen*. Möglicherweise hängt das für dich zusammen. Was ist dir daran klar geworden?“ | Freitext: „… dass mir nicht die Arbeit an sich fehlt, sondern die Zeit mit meiner Familie.“ | vom Nutzer formulierte Erkenntnis · **W4** |
+| 11 | **A:** „Für heute abschließen“ (hervorgehoben) · „Was hilft dir in deinen Beziehungen bereits?“ (erster natürlicher Übergang: Ressourcen). Möglichkeiten erscheinen **nicht** mehr: zweimal nicht gewählt (Schritte 7 und 9), §9.6. | „abschließen“ | R1 → Abschluss mit Zusammenfassung |
 
-Wichtig: Das Angebot in Schritt 8 verknüpft nur **ausdrücklich gewählte** Antworten, nennt ihre Grundlage und ist als Möglichkeit formuliert. Es enthält **keine Deutung:** Ob es „weniger um die Tätigkeit als um die Zeit für Menschen“ geht, formuliert der Nutzer selbst. Eine solche Deutung von sich aus anzubieten wäre eine komplexe psychologische Interpretation und ist in Free nicht zulässig (`MASTER_SPEC.md` §6.3, Regeln 1 und 6). Zulässig ist das Angebot, weil der Nutzer die Querverbindung **selbst ausgewählt** hat (`ERKENNTNISLOGIK.md` §3, Typ D).
+Free deutet nichts. Die Erkenntnis formuliert der Nutzer. Den Übergang zu den Zusammenhängen und die Verknüpfung wählt er selbst.
 
-### 11.2 Derselbe Fall in Plus
+### 16.2 Derselbe Fall in Plus
 
-Schritte 1–3 können dialogisch zusammenfallen. Die KI erkennt im Freitext „Ich bin mit meinem Job unzufrieden, komme abends kaum noch zu meinen Kindern“ zwei Bereiche und fragt: „Ich höre zwei Themen: deine Arbeit und die Zeit mit deinen Kindern. Womit möchtest du beginnen – oder hängt beides für dich zusammen?“ In Schritt 8 darf die KI – anders als Free – eine **deutende Hypothese** anbieten, z. B. „Möglicherweise geht es dir weniger um die Tätigkeit selbst als um die Zeit mit Menschen, die dir wichtig sind. Passt das, oder ist es anders?“ Sie muss dabei **die Grundlage zitieren** (welche Aussagen), darf keine psychologische Ursache behaupten und lässt bestätigen, verändern oder verwerfen (`ERKENNTNISLOGIK.md` §5). Budgets und Grübelschutz gelten unverändert.
+1. Freitext: „Ich bin mit meinem Job unzufrieden, abends komme ich kaum noch zu meinen Kindern.“
+2. Die KI legt die Zuordnungen **gemeinsam** zur Bestätigung vor: „Ich habe verstanden: Es geht um deine *Arbeit* und um *Zeit mit deinen Kindern*, und das hängt für dich zusammen. Stimmt das?“ → *ja*. Die Bestätigung zählt nicht zum Budget.
+3. Damit sind die Lage in *Arbeit* und *Familie* und eine bestätigte Brückenangabe gesetzt.
+4. Anschließend: „Womit möchtest du beginnen?“ (R2).
+5. **Eine Frage pro Zug.** Budget, Wegpunkte und Belastungsregeln gelten wie in Free.
+6. Am Wegpunkt darf die KI eine **deutende Hypothese** anbieten („Möglicherweise geht es dir weniger um die Tätigkeit als um die Zeit mit deinen Kindern. Passt das?“), mit mindestens zwei zitierten Angaben, zur Bestätigung (`ERKENNTNISLOGIK.md` §5).
 
-### 11.3 Direkter Einstieg Gesundheit, Erschöpfung (Free)
+### 16.3 Direkter Einstieg Gesundheit & Wohlbefinden (Free)
+
+| # | App | Nutzer | Regel und Stand |
+|---|---|---|---|
+| 1 | **Ausgangsfrage** Situation (TXT 5.2, §5.3) | „Ich schlafe schlecht oder bin häufig erschöpft.“ (`belastung: spuerbar`) | Lage ✓ · Ⓑ1 |
+| 2 | **R11** Bedürfnisse (TXT 5.4) | „Mehr Schlaf und Erholung“ (Vertiefungspfad) | F 1/3 · K vollständig → **W1** |
+| 3 | **A** (Weiterverstehen, eine Option je Art): „Genauer anschauen, was den Schlaf erschwert“ (Vertiefen, Pfad TXT 5.4) · „Was dir schon geholfen hat“ (erster natürlicher Übergang: Ressourcen) | „genauer anschauen“ | R2 → R12 |
+| 4 | Pfadfrage TXT 5.4: „Was erschwert dir Schlaf derzeit …?“ | „Gedanken“ | F 2/3 |
+| 5 | Pfadfrage: „Was hat dir früher geholfen?“ | *offen lassen* | F 3/3 · **W2** · Ressourcen offen gelassen |
+| 6 | **A:** „Einen sehr kleinen Schritt überlegen“ (Möglichkeiten zulässig: K ✓, W2, Ⓑ1) · „Wie es sich verändern soll“ (Wünsche; Budget erschöpft → bewusste Fortsetzung). Die inhaltsgleiche letzte Pfadfrage TXT 5.4 erscheint **nicht** zusätzlich (§9.2, keine doppelten Inhalte). | „abschließen“ (ständiges Element) | Abschluss |
+
+**Variante zur Belastung:**
+
+| # | Eingabe | Wirkung |
+|---|---|---|
+| a | Situation: „Ich bin psychisch belastet.“ (`hoch`, `sensibel`) | Ⓑ2 + sensibel: Hilfehinweis sichtbar, höchstens 1 ungefragte Problemvertiefung, keine automatischen Muster |
+| b | Bedürfnisse: *offen lassen* → Ausweich Werte: *offen lassen* | K vorläufig → **W1**, zweimal offen gelassen → **W7** → A (`sensibel`: Ressourcen zuerst): „Was dir in schwierigen Phasen geholfen hat“ (Ressourcen) · „Mal von außen draufschauen“ (Perspektivwechsel) · „Hilfe zur Orientierung“ |
+| c | Nutzer wählt „Andere Richtung“ → Erleben: „Überwältigt“ (`hoch`) | 2 × hoch → Ⓑ3 → **W10** → A: Ressourcen · Selbstdistanz · Hilfehinweis sichtbar |
+| d | Nutzer wählt ausdrücklich „Weiter anschauen“ | zulässig (kein Schutzsignal); die folgende Pfadfrage TXT 5.3 „Wann tritt das typischerweise auf?“ ist eine Problemvertiefung und nur wegen der ausdrücklichen Wahl erlaubt; Hilfehinweis bleibt sichtbar |
+| e | Antwort „Eigentlich immer“ | `haeufigkeit` → **kein** neues Signal, Stufe bleibt Ⓑ3; kein erneutes W10 |
+
+### 16.4 „Ich weiß nicht, was ich möchte“ (Free)
 
 | # | App | Nutzer | Regel |
 |---|---|---|---|
-| 1 | Erleben (TXT 5.3): „Wie fühlst du dich körperlich und seelisch in letzter Zeit?“ | „Erschöpft“ | `belastung:hoch`; Vertiefungspfad → R4 |
-| 2 | „Wann tritt die Erschöpfung typischerweise auf?“ (TXT 5.3) | „Eigentlich immer“ | Belastungsfolge 2 → **R3 Grübelschutz:** kein weiteres Vertiefen |
-| 3 | Perspektivwechsel/Ressourcen: „Was hat dir in den letzten Wochen kurzfristig Erleichterung gegeben?“ (TXT 5.3) | „Weiß ich nicht“ | Unklarheit 1 |
-| 4 | Wahl (R12): „Möchtest du schauen, was du gerade brauchst, oder für heute abschließen? Wenn die Erschöpfung dich stark belastet, findest du hier Unterstützungsangebote.“ (Hilfehinweis sichtbar, nicht aufdrängend) | „Abschließen“ | Abschluss mit Zusammenfassung; keine Möglichkeitsführung |
+| 1 | Offener Einstieg | „Ich komme nicht weiter“ → „Ich weiß nicht, was ich eigentlich möchte“ | R2 → Hilfeführung 13.3 |
+| 2 | „Wie möchtest du dich annähern?“ | „über Energie“ | Ablauf, Frage 1/4 |
+| 3 | „Wann hast du dich zuletzt lebendig gefühlt?“ | Freitext „Beim Malen im Urlaub“ | Frage 2/4; nicht ausgewertet |
+| 4 | Endpunkt → **W9** → **A:** „In eigenen Worten als Interesse zu ‚Was ich mitbringe‘ hinzufügen“ · „Etwas Kleines ausprobieren, um mehr herauszufinden“ | „ausprobieren“ | R2 → Möglichkeitenablauf (ohne Kern zulässig, §9.3) |
+| 5 | Experiment-Format (`MOEGLICHKEITEN.md` §5) | „30 Minuten zeichnen am Wochenende“ | **W5** |
+| 6 | **A:** „Zu ‚Was ich mitbringe‘ hinzufügen“ (nicht gewählt → einmal erneut) | „hinzufügen“, dann „Für heute abschließen“ (ständiges Element) | Abschluss · Sitzungsorientierung nicht erreicht (nur eine Hilfeführung, kein Faden) |
 
-### 11.4 „Ich weiß nicht, was ich möchte“ → Erkundungsexperiment
+### 16.5 Lebenssituation Ruhestand (Free)
 
-Offener Einstieg → §8.3 → Annäherung „über Energie“: „Wann hast du dich zuletzt lebendig gefühlt?“ → Freitext „Beim Malen im Urlaub“ → Selbstzuordnung *Freizeit & Erleben* → „Möchtest du das zu ‚Was ich mitbringe‘ hinzufügen?“ → „Möchtest du in den nächsten Tagen etwas Kleines ausprobieren, um mehr darüber herauszufinden?“ → Experiment „30 Minuten zeichnen am Wochenende“ (`MOEGLICHKEITEN.md` §5) → Abschluss.
-
-### 11.5 Lebenssituation Ruhestand
-
-Offener Einstieg → Anliegen „Wendepunkt“ → Situations-Option „Ich bin im Ruhestand oder befinde mich im Übergang“ (TXT 3.2) → Lebenssituation *Ruhestand* aktiv (`REFLEXIONSMODELL.md` §4) → Arbeit-Fragen sprechen von „Tagesstruktur“ → Werte: „Sinn und Beitrag“ → Spannung FREIHEIT ↔ STRUKTUR angeboten → Verknüpfen mit *Sinn & innere Ausrichtung* („Wofür möchtest du deine Zeit und Energie jetzt einsetzen?“) → Möglichkeiten öffnen (Bereitschaft: Richtung „Eine neue Richtung erproben“, TXT 11.8).
+| # | App | Nutzer | Regel und Stand |
+|---|---|---|---|
+| 1 | Offener Einstieg | Anliegen **A3** | – |
+| 2 | Einstiegsfrage A3: „Was verändert sich oder steht an?“ | Lebenssituation *Ruhestand / Übergang* | Kontext aktiv |
+| 3 | Bereichsvorschläge mit Bezug (§5.5) | „*Arbeit & Beruf* – im Zusammenhang mit deinem Übergang“ | Bezug bestätigt → Lage ✓ |
+| 4 | **R11** Bedeutung (A3 → Werte; TXT 3.5, Formulierung „Tätigkeit und Tagesstruktur“) = Ausgangsfrage | „Sinn und Beitrag“ | K vollständig → **W1** |
+| 5 | **A** (Weiterverstehen, eine Option je Art): „Was passt zusammen, was reibt sich?“ (erster natürlicher Übergang von Werten: Spannungen) · „*Sinn* – im Zusammenhang mit deinem Übergang“ (Bereichsvorschlag, §9.5) | „Was reibt sich?“ | Möglichkeiten nicht zulässig (kein Sättigungssignal) |
+| 6 | Spannungen (TXT 3.7, ergänzt um eine Ruhestand-Option [FP]) | „Ich genieße die freie Zeit, vermisse aber Struktur.“ (Spannungsoption) | F 1/3 · Spannung **vom Nutzer selbst gewählt** → Typ C reif |
+| 7 | **R12** Spannungspfad (`REFLEXIONSMODELL.md` §7.1): „Wann spürst du diese Spannung besonders?“ | Freitext „Vormittags“ | F 2/3 |
+| 8 | Pfadfrage: „Was würde sie ein wenig mildern?“ | Freitext „Feste Vormittage für etwas Sinnvolles“ | F 3/3 · **W2** |
+| 9 | **A:** „Diese Spannung festhalten“ (Typ C) · „Möglichkeiten anschauen“ (zulässig: W2, Werte geklärt) · „*Sinn* – im Zusammenhang mit deinem Übergang“ (Bereichsvorschlag → neuer Faden) | „*Sinn*“ | Faden 2; Bezug bestätigt → Lage ✓ |
+| 10 | **R11** mit Werte-Übernahme: „Du hast *Sinn und Beitrag* genannt. Gilt das auch hier?“ | „ja“ | K vollständig → **W1** · Sitzungsorientierung erreicht |
+| 11 | **A:** „Für heute abschließen“ (hervorgehoben) · „Diese Spannung festhalten“ (einmal erneut) · „Was passt zusammen, was reibt sich?“ (erster natürlicher Übergang) | wählt über „Andere Richtung wählen“ *Wünsche & Richtung* | R2 → Frage |
+| 12 | Wünsche & Richtung (TXT 11.8) | „Eine neue Richtung erproben“ (`veraendern`) | F 1/3 · **W8** |
+| 13 | **A** (W8: Abschließen nicht vorn): „Möglichkeiten anschauen“ (**vorrangig**) · „Für heute abschließen“ | „Möglichkeiten“ | Möglichkeitenablauf → … → **W5** → Angebot mit Abschließen vorn |
 
 ---
 
-## 12. Umsetzbarkeit
+## 17. Testregeln
 
-Konkret genug für eine spätere technische Umsetzung sind:
+Jede Regel ist mit konstruierten Gesprächsständen prüfbar.
+
+| # | Regel |
+|---|---|
+| T1 | `schutzsignal` → Schutzmodus; keine Reflexionsfrage, kein Reflexionsangebot. |
+| T2 | „Das ist mir gerade zu viel“ → Abschluss ohne weitere Frage. |
+| T3 | Eine Häufigkeits- oder Daueroption verändert die Belastungsstufe nicht. |
+| T4 | Eine Präzisierungsoption ohne `belastung` verändert die Belastungsstufe nicht. |
+| T5 | Free-Freitext erzeugt kein Belastungssignal, keine Kategorie und keinen Bereich. Er zählt nur für die Perspektive der beantworteten Frage. |
+| T6 | Bei B3 erzeugt der Fragenfluss **ohne ausdrückliche Nutzerwahl** keine Problemvertiefung und keine Spannungsfrage. |
+| T7 | Bei B3 ist nach ausdrücklicher Wahl („Weiter anschauen“, „Genauer anschauen“) eine Frage zulässig, sofern kein Schutzsignal vorliegt. Der Hilfehinweis bleibt sichtbar. |
+| T8 | Bei B3 enthält ein Angebot keine Muster-Erkenntnis (Typ B–E) und keine Verknüpfung. |
+| T9 | Bei B2 oder `sensibel` höchstens eine ungefragte Problemvertiefung pro Faden. |
+| T10 | Kern nicht vollständig → kein Möglichkeiten-Baustein; Ausnahmen: Endpunkt einer Hilfeführung, ausdrücklicher Nutzerwunsch. |
+| T11 | W2 mit reifem Erkenntniskandidaten → Angebot enthält den Erkenntnis-Baustein (außer bei B3 oder Ablehnung). |
+| T12 | Nach einem Angebot ohne Nutzerwahl wird keine Frage gestellt. |
+| T13 | Ein benanntes oder offen gelassenes Feld wird in der Sitzung nicht erneut erfragt. |
+| T14 | Ein übernommener Wert zählt nur nach *ja*. |
+| T15 | Typ C (Spannung) nur, wenn der Nutzer beide Pole ausdrücklich benannt oder bestätigt hat, oder selbst eine Spannungsoption gewählt hat. |
+| T16 | Eine Lebenssituation erzeugt weder eine Verknüpfung noch eine Lage ohne bestätigten Bereichsbezug. |
+| T17 | „abgelehnt“ → nicht erneut ohne neue Angabe derselben Kategorie; „nicht gewählt“ → höchstens einmal erneut. |
+| T18 | Jede Hilfeführung endet nach höchstens 4 Fragen mit W9 und startet keine weitere. |
+| T19 | Nach 3 Fragen im Faden ohne Fortsetzungswahl keine weitere Frage; jede Fortsetzung erlaubt höchstens 2 Fragen bis zum nächsten Wegpunkt. |
+| T20 | Vor dem Kern höchstens die erste Frage eines Vertiefungspfads. |
+| T21 | Sitzungsorientierung erreicht und kein W8 → „Für heute abschließen“ an erster Stelle. |
+| T22 | Jede Eingabe führt zu genau einer Reaktion: Frage, Angebot, Ablaufschritt, Abschluss, Pause oder Schutzmodus. |
+| T23 | Plus: genau eine Frage pro Zug; Freitext-Zuordnungen wirken erst nach Bestätigung. |
+| T24 | Ein Angebot enthält keine zwei Optionen mit gleichem Inhalt. |
+| T25 | Ist die erste Frage eines Fadens eine Werte-Übernahme, zählt sie als Ausgangsfrage; die folgende Frage ist Frage 1 des Budgets. |
+
+---
+
+## 18. Umsetzbarkeit
 
 | Baustein | Was umgesetzt werden müsste | Voraussetzung |
 |---|---|---|
-| Fragen und Optionen | Katalog mit stabilen IDs (Bereich, Perspektive, Frage, Option) aus der TXT | redaktionelle Überführung |
-| Metadaten | Feldvergabe pro Option (`REFLEXIONSMODELL.md` §6) | Phase 1, fachliche Prüfung der `schutz`-Felder |
-| Gesprächsstand | lokales Datenmodell nach §2 | Datenmodell-Überarbeitung (`ARCHITECTURE.md` §6.5) |
-| Entscheidungslogik | deterministische Regelkette R0–R12, isoliert testbar | – |
-| Budgets und Schleifenschutz | Zähler und Regeln nach §6, §7 | – |
-| Hilfeführungen | Abläufe §8 als feste Flows | redaktionelle Texte |
-| Plus | Übersetzung Freitext → Vokabular als strukturierte KI-Ausgabe; Regeln bleiben im Code | `ARCHITECTURE.md` §7 |
-
-**Testbarkeit:** Jede Regel lässt sich mit konstruierten Gesprächsständen prüfen (z. B. „Belastungsfolge 2 → nie VERTIEFEN“, „abgelehnte Verknüpfung → nie erneut angeboten“, „Kern unvollständig → nie MÖGLICHKEITEN“).
+| Katalog | Fragen und Optionen mit stabilen IDs aus der TXT | redaktionelle Überführung |
+| Metadaten | Feldvergabe pro Option (`REFLEXIONSMODELL.md` §6) | Phase 1; `belastung`/`schutz` [FP] |
+| Gesprächsstand | lokales Datenmodell nach §3 | Datenmodell-Überarbeitung (`ARCHITECTURE.md` §6.5) |
+| Entscheidungslogik | R0–R12 und Angebotsbildung, isoliert testbar (T1–T23) | – |
+| Abläufe | Hilfeführungen §13 als feste Flows; Erkenntnis- und Möglichkeitenablauf | redaktionelle Texte [FP] |
+| Plus | strukturierte KI-Ausgabe im selben Vokabular; Regeln bleiben im Code | `ARCHITECTURE.md` §7 |
 
 ---
 
-## 13. Offene Punkte
+## 19. Offene Entscheidungen und fachliche Prüfpunkte (Methodik gesamt)
 
-| # | Punkt | Art |
+Zentrale Liste für `NUTZERFUEHRUNG.md`, `REFLEXIONSMODELL.md`, `ERKENNTNISLOGIK.md` und `MOEGLICHKEITEN.md`.
+
+### 19.1 Offene Produktentscheidungen [O]
+
+| # | Punkt | Fundstelle |
 |---|---|---|
-| 1 | Freigabe der Entscheidungsreihenfolge R0–R12 | Methodikentscheidung |
-| 2 | Freigabe der Budget-Operationalisierung (§6): 3 Folgeschritte, 2 Vertiefungen, 2 Warum-Stufen, 2 Fäden pro Sitzung | Methodikentscheidung |
-| 3 | Anliegen A7 und A8 (nicht in der TXT) | Methodikentscheidung |
-| 4 | Selbstzuordnung von Freitext in Free (§4.2) | UX-/Methodikentscheidung |
-| 5 | Aktualitätsgrenze, ab der benannte Angaben als „Gilt das noch?“ geprüft werden (§2) | Methodikentscheidung |
-| 6 | Schwellen der Belastungsfolge (§7) | fachliche Prüfung |
-| 7 | Wortlaut aller Hilfeführungen (§8) und Schutzhinweise | redaktionell + fachliche Prüfung |
-| 8 | Ob „Wie geht es dir derzeit insgesamt?“ Teil des offenen Einstiegs wird (§4.2) | UX-Entscheidung |
-| 9 | Validierung mit Nutzern: Wird die Führung als hilfreich und nicht als gelenkt erlebt? | Nutzertest (Annahmen A1–A6, `PSYCHOLOGICAL_FOUNDATION.md` §9) |
+| O1 | Endgültige Schwellen und Wirkungen der Belastungsstufen (Startwerte §8.2/§8.3) | hier §8 |
+| O2 | Schutzmodus im Detail (Pausieren, Fortsetzen am selben Tag, Speicherung) | hier §8.4; `REFLEXIONSMODELL.md` §8 |
+| O3 | Umgang mit Trauer (Tempo, wann Möglichkeiten zulässig sind) | hier §9.3; `REFLEXIONSMODELL.md` §4 |
+| O4 | Lokale Signalwortprüfung in Free | `REFLEXIONSMODELL.md` §8 |
+| O5 | Anliegen A7 und A8 | hier §5.4 |
+| O6 | Aktualitätsgrenze („Gilt das noch?“) | hier §3; `ERKENNTNISLOGIK.md` §7 |
+| O7 | Gesamtbefindensfrage im Einstieg | hier §5.2 |
+| O8 | Status „zurückgestellt“ (aus dem aktuellen Umfang verschoben, Wiederaufnahme für spätere Ausbaustufe zu entscheiden); Bedeutung von „privat“ | `ERKENNTNISLOGIK.md` §6 |
+| O9 | „Was ich mitbringe“ als sichtbarer Ort | `REFLEXIONSMODELL.md` §5 |
+| O10 | weitere Lebenssituationen und Themen (TXT §18) | `REFLEXIONSMODELL.md` §4, §10 |
+| O11 | Selbsteinschätzungsskalen im Erleben | `REFLEXIONSMODELL.md` §10 |
+| O12 | Startwerte (Budget 3/+2, 2 Fäden, 3 Optionen, 4 Fragen je Hilfeführung, 2 Warum-Stufen) nach Nutzertests bestätigen | hier §6, §13 |
+| O13 | Ableitung der Wege aus dem Modell statt Archetyp-Zuordnung | `MOEGLICHKEITEN.md` §7 |
+
+### 19.2 Fachlich zu prüfen [FP]
+
+| # | Punkt |
+|---|---|
+| FP1 | Zuordnung von `belastung` und `schutz` zu allen Antwortoptionen |
+| FP2 | Annahme, dass A2 den Faden auf B2 setzt |
+| FP3 | Ob Häufigkeits- und Dauerangaben die Sichtbarkeit von Hilfehinweisen beeinflussen sollen; ob Fragen wie TXT 3.2 „in den letzten zwei Wochen“ bleiben |
+| FP4 | Stabilisierungsangebot bei B3: Inhalte, Selbstdistanz bei hoher Belastung (Belege überwiegend aus dem Labor [T]) |
+| FP5 | Zulässigkeit einer ausdrücklich gewählten Fortsetzung bei B3 (Autonomie vs. Schutz) |
+| FP6 | Entlastende Möglichkeiten bei B2 |
+| FP7 | Hilfeführungen, Hilfehinweise, alle sensiblen Formulierungen |
+| FP8 | Ergänzte Vertiefungspfade und Schutzlogik (`REFLEXIONSMODELL.md` §7, §8), neue Antwortoptionen (z. B. Ruhestand-Spannung) |
+| FP9 | Sensible Muster in Free (`ERKENNTNISLOGIK.md` §3.4); Sicherheitsgrenzen für Experimente (`MOEGLICHKEITEN.md` §5.2) |
+| FP10 | Plus: Belastungserkennung aus ausdrücklichen Aussagen |

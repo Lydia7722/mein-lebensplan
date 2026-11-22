@@ -69,7 +69,7 @@ Legende: **●** vollständig und umsetzungsreif · **◐** vorhanden, aber unvo
 ### 4.2 Feste Reihenfolge
 
 - TXT §13.2 „Standardpfad: Situation → Erleben → Bedürfnis/Wert → Ressource → nächster Schritt“ ist eine feste Abfolge. Festlegung: Die Perspektiven haben **keine starre Reihenfolge** (`MASTER_SPEC.md` §6.2).
-- **Auflösung (Vorschlag):** Der Standardpfad bleibt als **Rückfallreihenfolge** erhalten. Sie greift nur, wenn keine andere Regel der Nutzerführung einen besseren nächsten Schritt ergibt (`NUTZERFUEHRUNG.md` §5).
+- **Auflösung (Vorschlag):** Der Standardpfad bleibt als **Rückfallreihenfolge** erhalten. Sie greift nur, wenn keine andere Regel der Nutzerführung einen besseren nächsten Schritt ergibt (`NUTZERFUEHRUNG.md` §10, Regel R12).
 
 ### 4.3 Evidenzeinstufung Ryff
 

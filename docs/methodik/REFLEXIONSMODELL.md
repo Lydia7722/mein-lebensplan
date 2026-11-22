@@ -1,6 +1,6 @@
 # Reflexionsmodell des Lebenskompasses – Struktur und Ergänzungen
 
-**Stand:** 2026-11-22 · **Status:** Entwurf
+**Stand:** 2026-11-22 · **Version:** v0.2 · **Status:** inhaltlich freigegeben (2026-11-22); offene Punkte siehe §10 und `NUTZERFUEHRUNG.md` §19. Mit [V], [FP] und [O] gekennzeichnete Inhalte bleiben vorläufig bzw. fachlich zu prüfen.
 **Verhältnis zu anderen Dokumenten:**
 - **Inhaltskatalog** (Fragen, Antwortoptionen, Unterthemen, Querverbindungen, nächste Schritte): [`lebenskompass_methodik_recherche.txt`](./lebenskompass_methodik_recherche.txt) (TXT). Dieses Dokument **ersetzt die TXT nicht,** sondern verweist auf sie und ergänzt sie.
 - **Wissenschaftliche Grundlage:** [`PSYCHOLOGICAL_FOUNDATION.md`](../../PSYCHOLOGICAL_FOUNDATION.md)
@@ -114,7 +114,9 @@ Die Perspektiven sind **unterschiedliche Zugänge** zu einer Situation, keine St
 | **4 Werte & Motive** | Was ist mir wichtig, warum? | **Bedeutung** | zwei Werte in Spannung stehen oder ein Motiv hinter einem Wunsch sichtbar wird | Spannungen; Wünsche & Richtung | mittel (abstrakt) |
 | **5 Ressourcen & Möglichkeiten** | Was steht mir zur Verfügung? | (stärkt Handlungsfähigkeit) | etwas Vorhandenes benannt wird | Wünsche & Richtung; Möglichkeiten öffnen | gering; Gefahr toxischer Positivität |
 | **6 Spannungen & Zusammenhänge** | Was passt zusammen, was widerspricht sich? | (verbindet) | eine Spannung oder ein Bereichszusammenhang benannt wird | Werte; Verknüpfen; Perspektivwechsel; Möglichkeiten | **hoch** |
-| **7 Wünsche & Richtung** | Wie möchte ich es gestalten? | **Richtung** | eine Richtung außer „beobachten“ gewählt wird | Möglichkeiten öffnen; Abschluss | gering; Gefahr verfrühter Festlegung |
+| **7 Wünsche & Richtung** | Wie möchte ich es gestalten? | (Richtung; zählt nicht zum Kern) | eine Richtung außer „beobachten“ gewählt wird | Möglichkeiten öffnen; Abschluss | gering; Gefahr verfrühter Festlegung |
+
+**Verwendung der Übergänge [F]:** Beim **automatischen** Erweitern (`NUTZERFUEHRUNG.md` R12) nutzt die App nur die natürlichen Übergänge dieser Tabelle. An einem **Wegpunkt** darf sie zusätzlich „Wo wirkt sich das noch aus?“ (Spannungen & Zusammenhänge) anbieten, wenn eine benannte Antwort ein **Querschnittsthema** trägt (§2.2), sowie Bereichsvorschläge aus einer Lebenssituation (§4). Diese wählt der Nutzer selbst (`NUTZERFUEHRUNG.md` §9.5).
 
 ### 3.1 Situation ist nicht Erleben [F]
 
@@ -125,13 +127,32 @@ Aus einer äußeren Situation wird **nie** automatisch auf das Erleben geschloss
 
 Gleiches gilt umgekehrt: Wohlbefinden ist kein Beleg dafür, dass die äußere Lage unproblematisch ist (TXT §1.1).
 
-### 3.2 Verständniskern [V]
+### 3.2 Verständniskern [F]
 
-Um eine Situation „verstanden“ zu haben, braucht die App **nicht alle sieben Perspektiven.** Als Mindestverständnis eines Themas gilt:
+Der Verständniskern ist eine **interne Orientierung,** ab wann passende Angebote (Erkenntnis, Verknüpfung, Möglichkeiten) sinnvoll sind. Er ist **kein Qualitätsurteil** über die Reflexion und **keine Voraussetzung** für jede hilfreiche Erfahrung: Hilfeführungen und ausdrückliche Nutzerwünsche funktionieren auch ohne Kern. Die App erzwingt keine Vollständigkeit der Perspektiven.
 
-> **Lage oder Resonanz** (Situation oder Erleben) **+ Bedarf oder Bedeutung** (Bedürfnis oder Wert/Motiv)
+> **Lage oder Resonanz** (Situation oder Erleben) **+ Bedarf oder Bedeutung** (Bedürfnis oder Wert/Motiv) – jeweils **pro Faden** (Lebensbereich in einer Sitzung)
 
-Ist dieser Kern vorhanden, hat die App genug, um eine erste Erkenntnis anzubieten oder Richtung und Möglichkeiten zu öffnen. Alle weiteren Perspektiven sind **Vertiefung nach Bedarf,** kein Pensum. Wie der Kern genutzt wird: `NUTZERFUEHRUNG.md` §4.
+| Hälfte | Wird erfüllt durch |
+|---|---|
+| **Lage** | eine benannte Antwort auf eine **Situations-Frage**; **oder** eine bestätigte Brückenangabe aus einer Verknüpfung (`NUTZERFUEHRUNG.md` §9.4); **oder** eine Lebenssituation (§4), deren Bezug zu diesem Bereich der Nutzer bestätigt hat (`NUTZERFUEHRUNG.md` §5.5) |
+| **Resonanz** | eine benannte Antwort auf eine **Erlebens-Frage** |
+| **Bedarf** | eine benannte Antwort auf eine **Bedürfnis-Frage** |
+| **Bedeutung** | eine benannte Antwort auf eine **Werte- oder Motiv-Frage** (auch Warum-Leiter); **oder** ein aus einem anderen Bereich übernommener Wert, den der Nutzer für diesen Bereich bestätigt hat (`NUTZERFUEHRUNG.md` §7) |
+
+Ressourcen, Spannungen und Wünsche tragen **nicht** zum Kern bei. Situation und Erleben füllen dieselbe Hälfte, werden aber nicht gleichgesetzt; keine wird aus der anderen abgeleitet (§3.1).
+
+**Freitext:**
+- **Free:** Ein Freitext zählt für die Perspektive der Frage, auf die der Nutzer ihn gibt. Free interpretiert ihn nicht und leitet daraus keine Bedürfnisse, Werte, Lebensbereiche oder Belastung ab.
+- **Plus:** Die KI darf Zuordnungen vorschlagen. Sie zählen erst nach Bestätigung durch den Nutzer.
+
+| Kernstatus | Bedingung |
+|---|---|
+| **vollständig** | (Lage oder Resonanz) und (Bedarf oder Bedeutung) |
+| **vorläufig** | eine Hälfte ist leer, weil Haupt- und Ausweichperspektive „offen gelassen“ wurden. Das ist ein **legitimer Reflexionsstand,** kein minderwertiges Ergebnis. |
+| **unvollständig** | sonst |
+
+Wie die Führung den Kern nutzt: `NUTZERFUEHRUNG.md` §7.
 
 ---
 
@@ -141,10 +162,12 @@ Ist dieser Kern vorhanden, hat die App genug, um eine erste Erkenntnis anzubiete
 
 **Vorgeschlagene Funktionsweise [V]:**
 1. Eine Lebenssituation kann **ausdrücklich angegeben** werden: im offenen Einstieg als Auswahl („Ich bin gerade in einer besonderen Lebenssituation“) oder über passende Situations-Optionen der Bereiche (z. B. TXT 3.2 „Ich bin pflegend oder familiär eingebunden“). Sie wird **nie erschlossen.**
-2. Sie wirkt als **Kontext,** nicht als Etikett:
-   - Sie schlägt betroffene Bereiche vor.
-   - Sie macht passende Querverbindungen wahrscheinlicher.
+2. Sie wirkt als **Kontext,** nicht als Etikett [F]:
+   - Sie **schlägt** möglicherweise betroffene Bereiche **vor** (mit ausdrücklich formuliertem Bezug, `NUTZERFUEHRUNG.md` §5.5, §9.5).
+   - Sie löst **keine automatische Verknüpfung** aus. Eine Verknüpfung entsteht nur durch Bestätigung oder eigene Benennung des Nutzers.
+   - Sie zählt nur dann als **Lage** eines Bereichs, wenn der Nutzer den Bezug zu diesem Bereich bestätigt hat (§3.2).
    - Sie aktiviert passende Formulierungs- und Schutzhinweise.
+   - **Typische Spannungen** (Tabelle) werden nie unterstellt. Sie erscheinen höchstens als **Antwortoption** in einer Spannungs-Frage (§9).
 3. Sie ist zeitlich: Der Nutzer kann sie jederzeit als „nicht mehr aktuell“ markieren.
 
 | Lebenssituation | Häufig betroffene Bereiche | Typische Spannungen (als Fragen anbieten, nicht unterstellen) | Hilfreiche Perspektiven | Schutz- und Formulierungshinweise |
@@ -185,7 +208,7 @@ Damit ist die frühere Ebene „Was macht mich aus?“ (`MASTER_SPEC.md` §6.7, 
 
 Free darf keine Freitexte interpretieren (keine KI) und Erkenntnisse nur aus **ausdrücklich gegebenen** Antworten bilden [F]. Damit die Führung trotzdem dynamisch ist, trägt **jede Antwortoption redaktionell vergebene Metadaten.** Die App „versteht“ dann nicht den Menschen, sondern weiß, was eine gewählte Option methodisch bedeutet. Das ist transparent, prüfbar und deterministisch.
 
-In Plus kann die KI Freitexte auf **dasselbe Vokabular** abbilden. Diese Abbildung ist eine Hypothese und wird dem Nutzer gezeigt (`NUTZERFUEHRUNG.md` §9).
+In Plus kann die KI Freitexte auf **dasselbe Vokabular** abbilden. Diese Abbildung ist ein Vorschlag und wirkt erst nach Bestätigung durch den Nutzer (`NUTZERFUEHRUNG.md` §15).
 
 ### 6.2 Vokabular
 
@@ -197,14 +220,17 @@ In Plus kann die KI Freitexte auf **dasselbe Vokabular** abbilden. Diese Abbildu
 | `wert` | Kategorien aus 6.4 | Wertemuster, Spannungen |
 | `spannungspol` | ID eines Spannungspaars (§9) + Pol A/B | Spannungserkennung |
 | `querverbindung` | Zielbereich(e) | Vorschlag „Verknüpfen“ |
-| `belastung` | `keine` / `spuerbar` / `hoch` | Grübelschutz, Schutzlogik, Tempo |
+| `belastung` | `keine` / `spuerbar` / `hoch` | **einzige Quelle** für Belastungssignale in Free (`NUTZERFUEHRUNG.md` §8). Präzisierungen (z. B. „Zeitdruck“) erhalten in der Regel `keine`. Zuordnung [FP]. |
+| `haeufigkeit` | z. B. `selten` / `oft` / `dauerhaft` | Häufigkeits- und Dauerangaben. **Erzeugt und erhöht keine Belastung.** |
 | `schutz` | `nein` / `sensibel` / `schutzsignal` | Schutzlogik (§8) |
 | `richtung` | `veraendern` / `stabilisieren` / `beobachten` / `offen` | Bereitschaft für Möglichkeiten |
 | `ressource` | ja/nein | Aufnahme in „Was ich mitbringe“ |
 | `lebenssituation` | ID aus §4 | Kontext |
 | `querschnitt` | z. B. `gemeinschaft`, `energie` | Querschnittsthemen |
 | `vertiefung` | ID eines Vertiefungspfads | Vertiefen |
-| `unklar` | ja/nein | Optionen wie „Ich bin unsicher …“, „Ich weiß es noch nicht“ |
+| `inhaltlich_unsicher` | ja/nein | Optionen, die inhaltliche Unsicherheit **ausdrücken** (z. B. „Ich bin unsicher, was ich möchte“). Sie sind eine ergiebige Aussage und können eine Hilfeführung anbieten lassen. Sie sind **nicht** dasselbe wie „Ich weiß es noch nicht“. |
+
+„Ich weiß es noch nicht“ ist **keine Antwortoption,** sondern ein ständiges Bedienelement. Es markiert ein Feld als „offen gelassen“ und zählt allein für W7 (festgefahren) (`NUTZERFUEHRUNG.md` §2.1, §9.1).
 
 Nicht jede Option braucht jedes Feld. Pflicht sind `bereich`, `perspektive` und, falls zutreffend, `schutz`.
 
@@ -228,6 +254,8 @@ Grundlage: TXT §1.4 (dort als eigene Synthese gekennzeichnet). **Diese Liste is
 | Freude, Neugier und Genuss | praktisch; Bezug zu Genussfähigkeit (`MASTER_SPEC.md` §4) | [S/A] |
 
 Beispiel-Zuordnung von TXT-Optionen: 3.4 „Mehr Einfluss und Entscheidungsspielraum“ → `autonomie`; 3.4 „Mehr Planbarkeit und Vorhersehbarkeit“ → `sicherheit`; 7.4 „Mehr klare Grenzen“ → `autonomie`; 12.4 „Mehr Struktur und Rhythmus“ → `struktur`.
+
+**„Zeit“ ist keine eigene Bedürfniskategorie [F].** Optionen mit Zeitbezug erhalten die inhaltlich passende Kategorie und zusätzlich `querschnitt: energie` („Zeit und Energie“, §2.2). Beispiele: 3.4 „Mehr Zeit und Entlastung“ → `ruhe_erholung` + `querschnitt: energie`; 7.4 „Mehr Zeit mit nahestehenden Menschen“ → `verbundenheit` + `querschnitt: energie`.
 
 ### 6.4 Wertekategorien (Alltagssprache) und theoretischer Hintergrund
 
@@ -265,6 +293,11 @@ Grundlage: die Werte-Optionen der TXT; Hintergrund Schwartz (TXT §1.5). **Die Z
 | 6.2 | „Ich bin in einer schwierigen oder belastenden Beziehung.“ | `bereich:4, perspektive:1, belastung:hoch, schutz:sensibel, vertiefung:liebe_belastung` |
 | 3.8 | „Erst einmal beobachten und nichts verändern“ | `bereich:1, perspektive:7, richtung:beobachten` |
 | 10.6 | „Anpassungsfähigkeit“ | `bereich:8, perspektive:5, ressource:ja` |
+| 3.2 (Pfad) | „Zeitdruck“ (auf „Was belastet dich am stärksten?“) | `bereich:1, perspektive:1, belastung:keine` (Präzisierung) |
+| 3.4 | „Mehr Zeit und Entlastung“ | `bereich:1, perspektive:3, beduerfnis:ruhe_erholung, querschnitt:energie, vertiefung:arbeit_entlastung` |
+| 7.4 | „Mehr Zeit mit nahestehenden Menschen“ | `bereich:5, perspektive:3, beduerfnis:verbundenheit, querschnitt:energie` |
+| 5.3 (Pfad) | „Eigentlich immer“ (auf „Wann tritt die Erschöpfung auf?“) | `bereich:3, perspektive:2, haeufigkeit:dauerhaft` – **kein** Belastungssignal |
+| 10.2 | „Ich bin unsicher, was ich möchte.“ | `bereich:8, perspektive:1, inhaltlich_unsicher:ja` |
 
 Die vollständige Vergabe der Metadaten für alle Optionen ist Teil von Phase 1 (Methodik und Inhalte) und unterliegt den Qualitätskriterien sowie für `schutz`-Felder der fachlichen Prüfung [FP].
 
@@ -276,7 +309,11 @@ Die TXT enthält 12 Vertiefungspfade (Arbeit, Finanzen, Gesundheit). Sie bleiben
 - **7.1** allgemeine Vertiefungsmuster je Perspektive, die in **jedem** Bereich verwendbar sind,
 - **7.2** bereichsspezifische Pfade für die Bereiche 4–10 und für die bisher nicht abgedeckten Auslöser.
 
-Für alle Pfade gilt die Leitplanke [F]: **höchstens zwei bis drei Vertiefungen** nach der Ausgangsfrage, danach Prüfung durch die Nutzerführung (`NUTZERFUEHRUNG.md` §5). Jeder Pfad endet mit einem natürlichen Endpunkt.
+Für alle Pfade gilt [F]:
+- Das **Fragenbudget** und die Wegpunkte der Nutzerführung (`NUTZERFUEHRUNG.md` §6, §9).
+- Vor einem vollständigen oder vorläufigen Verständniskern wird **nur die erste Frage** eines Pfades gestellt.
+- Die **Belastungsregeln** (`NUTZERFUEHRUNG.md` §8.3): Bei B2 oder `sensibel` höchstens eine ungefragte Problemvertiefung pro Faden, bei B3 keine. Bricht ein Pfad dadurch ab, ist das kein Wegpunkt.
+- Die reguläre letzte Frage eines Pfades führt zu Wegpunkt W3.
 
 ### 7.1 Allgemeine Vertiefungsmuster je Perspektive
 
@@ -318,7 +355,7 @@ Für alle Pfade gilt die Leitplanke [F]: **höchstens zwei bis drei Vertiefungen
 **8 Persönliche Entwicklung**
 - *Auslöser „Ich habe wenig Vertrauen in meine Fähigkeiten“ / „Selbstkritisch“ / „Schamhaft“:* 1. „Was würdest du einer guten Freundin in deiner Lage sagen?“ (Selbstdistanz, `PSYCHOLOGICAL_FOUNDATION.md` §2.6) 2. Ressourcen-Muster (TXT 3.6). **Keine** Frage nach „Warum bist du so?“ [FP]
 - *Auslöser „Ich stehe unter Druck, besser oder erfolgreicher zu sein“:* 1. „Woher kommt dieser Druck, eher von dir oder von außen?“ 2. „Was wäre für dich ‚gut genug‘?“
-- *Auslöser „Ich bin unsicher, was ich möchte“:* Hilfefluss „Ich weiß nicht, was ich eigentlich möchte“ (`NUTZERFUEHRUNG.md` §8.3).
+- *Auslöser „Ich bin unsicher, was ich möchte“ (`inhaltlich_unsicher`):* Hilfeführung „Ich weiß nicht, was ich eigentlich möchte“ als Option anbieten (`NUTZERFUEHRUNG.md` §13.3).
 
 **9 Sinn & innere Ausrichtung**
 - *Auslöser „Ich suche nach mehr Sinn oder Orientierung“:* Facetten nach Martela & Steger: 1. „Wann hattest du zuletzt das Gefühl, dass etwas wirklich zählt?“ (Bedeutsamkeit) 2. „Wofür setzt du deine Zeit und Energie gerade ein, und wofür würdest du sie gern einsetzen?“ (Richtung)
@@ -342,6 +379,8 @@ Für alle Pfade gilt die Leitplanke [F]: **höchstens zwei bis drei Vertiefungen
 Die TXT enthält Sicherheitslogik für Gesundheit (5.2), Partnerschaft (6.2) und allgemein (16.2). Ergänzt wird ein **einheitliches Muster** für alle Bereiche. **Alle Inhalte dieses Abschnitts müssen vor Veröffentlichung von qualifizierten psychologischen Fachpersonen geprüft werden** [F].
 
 ### 8.1 Stufen
+
+Schutz ist eine **eigene Achse,** unabhängig von den Belastungsstufen B0–B3 (`NUTZERFUEHRUNG.md` §8). Belastung löst nie automatisch den Schutzmodus aus.
 
 | Stufe | Auslöser (ausdrücklich gewählte Optionen; in Plus zusätzlich KI- und Regelerkennung) | Reaktion |
 |---|---|---|
@@ -368,7 +407,13 @@ Konkrete Kontaktangaben werden redaktionell gepflegt, regelmäßig geprüft und 
 
 ## 9. Spannungspaare [V]
 
-Für die regelbasierte Erkennung von Spannungen in Free werden **typische Spannungspaare** redaktionell definiert. Eine Spannung wird nur angesprochen, wenn der Nutzer **beide Pole ausdrücklich** gewählt hat oder eine Spannungsoption selbst ausgewählt hat (`ERKENNTNISLOGIK.md` §3).
+Für die regelbasierte Erkennung von Spannungen in Free werden **typische Spannungspaare** redaktionell definiert.
+
+**Spannungen werden nie unterstellt [F].** Eine Spannung wird nur angesprochen, wenn
+- der Nutzer **beide Pole ausdrücklich** benannt oder bestätigt hat, **oder**
+- er selbst eine **Spannungsoption** gewählt hat (z. B. TXT 6.7 „Ich wünsche mir mehr Nähe, aber auch mehr Autonomie“).
+
+Typische Spannungen einer Lebenssituation (§4) erscheinen nur als solche Antwortoption (`ERKENNTNISLOGIK.md` §3, Typ C).
 
 | ID | Pol A | Pol B | Quelle in der TXT |
 |---|---|---|---|
@@ -388,6 +433,8 @@ Formulierung immer **beschreibend und entlastend:** „Sicherheit und Freiheit k
 ---
 
 ## 10. Offene Punkte dieses Dokuments
+
+Die konsolidierte Liste aller offenen Entscheidungen und fachlichen Prüfpunkte der Methodik steht in `NUTZERFUEHRUNG.md` §19. Die folgende Tabelle nennt die Punkte, die dieses Dokument betreffen.
 
 | # | Punkt | Art |
 |---|---|---|
