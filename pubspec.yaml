@@ -62,6 +62,11 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # Inhaltskatalog des Lebenskompasses (offline, ADR-011/ADR-017).
+  # Erzeugt mit: dart run tool/catalog/build_catalog.dart
+  assets:
+    - assets/content/catalog.v1.json
+
   # Kein `assets: - .env` mehr: Der Free-Startpfad lädt `.env`/Supabase
   # nicht mehr (siehe main.dart) und soll nicht von einer lokal
   # vorhandenen, gitignorten Datei abhängen, die bei einem frischen

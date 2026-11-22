@@ -267,7 +267,7 @@ Fachliche Grundlage bleibt [`MASTER_SPEC.md`](./MASTER_SPEC.md).
 **Exit-Strategie:** Repository-Interfaces erlauben einen Wechsel der lokalen Speichertechnologie mit Datenmigration beim App-Update.
 
 **Offene Punkte:**
-- Technologie der strukturierten lokalen Datenhaltung (neue Abhängigkeit, Freigabe nach `CLAUDE.md` §5)
+- ~~Technologie der strukturierten lokalen Datenhaltung~~ → entschieden in ADR-018 (2026-11-22)
 - Lokale Verschlüsselung über den Schutz des Betriebssystems hinaus
 - Exportformat
 - Sync-Strategie, Konfliktauflösung, Upgrade Free → Plus, Downgrade/Kündigung, Mehrgerätenutzung
@@ -370,13 +370,57 @@ JTBD Engine, erweiterte Personalisierung, Recommendation Engine, Push Engine und
 
 ---
 
+## ADR-018: Strukturierte lokale Datenhaltung – SQLite über `sqflite`
+
+**Status:** Entschieden (2026-11-22). Die Entscheidung hat der Product Owner ausdrücklich an die technische Umsetzung übertragen („Triff danach selbstständig eine begründete technische Entscheidung“). Schließt den offenen Punkt „Technologie der strukturierten lokalen Datenhaltung“ aus ADR-011.
+
+**Kontext:** Das Reflexionsmodell (`docs/methodik/`, `docs/technik/UMSETZUNGSPLAN_LEBENSKOMPASS.md`) erzeugt ein langfristig wachsendes, persönliches und teils sensibles Protokoll: Eingaben je Sitzung, Antworten mit Korrekturhistorie, Erkenntnisse mit Status und Historie, Angebotsstatus, Lebenssituationen, „Was ich mitbringe“ und Experimente. Eine Korrektur ändert mehrere Datensätze zugleich. Bisher speichert die App drei Onboarding-Antworten, interessante Wege und Beobachtungen als Strings in SharedPreferences. Zielplattformen: Android und iOS.
+
+**Entscheidung:**
+- Reflexionsdaten werden in einer lokalen **SQLite**-Datenbank über das Paket **`sqflite`** gespeichert. Für Tests auf dem Entwicklungsrechner kommt **`sqflite_common_ffi`** als Dev-Abhängigkeit hinzu.
+- Zugriff ausschließlich über Repository-Interfaces (`ARCHITECTURE.md` §6).
+- Schema-Version über `PRAGMA user_version`; Migrationen laufen in einer Transaktion.
+- Zusammengehörige Änderungen (z. B. Korrektur einer Antwort und Kennzeichnung abhängiger Erkenntnisse) werden in **einer** Transaktion geschrieben.
+- Beim Start läuft eine Integritätsprüfung (`PRAGMA quick_check`). Eine beschädigte Datenbank wird umbenannt und aufbewahrt, nicht gelöscht; der Nutzer erhält einen Hinweis.
+- „Alle Angaben zurücksetzen“ löscht die Datenbankdatei samt Journal sowie die SharedPreferences-Schlüssel.
+- SharedPreferences bleibt für kleine Einstellungen und als Quelle der einmaligen Migration der bisherigen Daten.
+- Die Abhängigkeit wird erst mit dem Persistenzschritt (S3) eingebunden.
+
+**Begründung:**
+
+| Kriterium | SharedPreferences + JSON | Dateien (JSON/JSONL) | SQLite |
+|---|---|---|---|
+| Integrität | keine Transaktionen über mehrere Schlüssel | atomar nur je Datei | ACID über alle Tabellen |
+| Schreibaufwand | ganze Werte bzw. Präferenzdatei neu schreiben | Anhängen günstig, Ändern teuer | zeilenweise |
+| Wachstum | alles im Speicher beim Start | ganze Dateien parsen | Abfragen mit Index |
+| Migration | eigene Logik | eigene Logik | `user_version`, transaktional |
+| Wiederherstellung | fehlerhafte Werte werden still verworfen | Datei verloren | Integritätsprüfung, Journal |
+| Löschen | Schlüsselweise | Dateien | eine Datei samt Journal |
+| Verschlüsselung | nicht vorgesehen | selbst zu bauen | SQLCipher-Variante mit gleicher API |
+
+**Verworfene Alternativen:**
+- *SharedPreferences + JSON* – für Einstellungen geeignet, nicht für ein wachsendes Protokoll mit Mehrfach-Änderungen.
+- *Dateibasiert* – Konsistenz über mehrere Dateien und Verschlüsselung müssten selbst gebaut werden; das ist fehleranfälliger als eine bewährte Datenbank.
+- *`drift`* – typsicher, braucht aber Codegenerierung (`build_runner`, `drift_dev`) und damit mehr Abhängigkeiten. Für ein kleines Schema überwiegt der Aufwand.
+- *Objektdatenbanken (z. B. Isar, Hive)* – weniger Garantien bei Transaktionen bzw. unsichere Wartungslage.
+
+**Abhängigkeiten:** ADR-011 (Local-first), Repository Pattern.
+
+**Exit-Strategie:** Repository-Interfaces kapseln den Zugriff. Ein Wechsel (z. B. zu `drift` oder zu SQLCipher) betrifft nur die Implementierung und eine Datenmigration beim App-Update.
+
+**Offene Punkte:**
+- Lokale Verschlüsselung (weiter „bewusst nicht getroffen“; SQLCipher als vorbereiteter Weg).
+- Ausschluss der Reflexionsdaten von Android Auto Backup / iCloud-Gerätesicherung (Produktentscheidung, vor S3).
+
+---
+
 ## Bewusst nicht getroffene Entscheidungen
 
 Diese Punkte sind absichtlich **nicht** fixiert. „Phase“ bezieht sich auf den Phasenplan in `MASTER_SPEC.md` §75 (v1.1).
 
 | Punkt | Warum zurückgestellt | Relevant ab |
 |---|---|---|
-| Technologie strukturierter lokaler Datenhaltung (ADR-011) | Abhängig vom Datenmodell des Reflexionsmodells | Phase 2 |
+| ~~Technologie strukturierter lokaler Datenhaltung (ADR-011)~~ | **entschieden 2026-11-22: ADR-018** | – |
 | Lokale Verschlüsselung (ADR-011) | Abwägung Schutzbedarf vs. Komplexität | Phase 2 |
 | Exportformat (ADR-011) | Abhängig vom Datenmodell | Phase 5 |
 | Sync-Strategie, Konfliktauflösung, Upgrade/Downgrade, Mehrgerätenutzung (ADR-011) | Erst mit Plus relevant | Phase 7 |
