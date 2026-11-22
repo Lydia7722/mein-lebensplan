@@ -787,3 +787,17 @@ PossibilityDirection? ideaDirection(String text) {
   }
   return null;
 }
+
+/// Perspektive einer Pfadfrage: Standard ist die Perspektive der Zelle.
+/// Fragen, die eindeutig nach Hilfreichem oder einem nächsten Schritt
+/// fragen, gehören zu Ressourcen bzw. Wünsche & Richtung (NF 16.3:
+/// „Was hat dir früher geholfen?“ → „Ressourcen offen gelassen“).
+Perspective pathQuestionPerspective(String text, Perspective cell) {
+  final focus = focusFor(text);
+  if (focus.contains(QuestionFocus.smallStep)) return Perspective.direction;
+  final l = text.toLowerCase();
+  if (any(l, ['geholfen', 'hilft dir', 'hilfreich'])) {
+    return Perspective.resources;
+  }
+  return cell;
+}

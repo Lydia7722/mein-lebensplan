@@ -219,6 +219,7 @@ Catalog buildCatalog(List<ResearchCell> cells) {
           perspective: entry.value.perspective,
           text: entry.value.texts[i],
           answerType: AnswerType.freeText,
+          focus: rules.focusFor(entry.value.texts[i]),
           isWhyQuestion: entry.value.why,
           meta: authored.meta('RM 7.1'),
         ),
@@ -298,8 +299,12 @@ Catalog buildCatalog(List<ResearchCell> cells) {
             id: qid,
             kind: QuestionKind.deepening,
             area: cell.area,
-            perspective: cell.perspective,
+            perspective: rules.pathQuestionPerspective(
+              researchPath.questions[k],
+              cell.perspective,
+            ),
             text: researchPath.questions[k],
+            focus: rules.focusFor(researchPath.questions[k]),
             answerType: optionIds.isEmpty
                 ? AnswerType.freeText
                 : AnswerType.multi,
@@ -355,6 +360,7 @@ Catalog buildCatalog(List<ResearchCell> cells) {
             area: cell.area,
             perspective: cell.perspective,
             text: extra.texts[k],
+            focus: rules.focusFor(extra.texts[k]),
             answerType: AnswerType.freeText,
             meta: metaFor(extra.source),
           ),

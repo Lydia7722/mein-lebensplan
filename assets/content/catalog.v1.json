@@ -5,6 +5,9 @@
       "id": "q.generic.situation_change.1",
       "kind": "deepening",
       "perspective": "situation",
+      "focus": [
+        "change"
+      ],
       "text": "Was genau hat sich verändert, oder was ist gerade unklar?",
       "answer_type": "free_text",
       "source": "RM 7.1",
@@ -25,6 +28,9 @@
       "id": "q.generic.situation_change.3",
       "kind": "deepening",
       "perspective": "situation",
+      "focus": [
+        "strengths"
+      ],
       "text": "Was davon kannst du beeinflussen, was nicht?",
       "answer_type": "free_text",
       "source": "RM 7.1",
@@ -105,6 +111,9 @@
       "id": "q.generic.values_why.1",
       "kind": "deepening",
       "perspective": "values",
+      "focus": [
+        "change"
+      ],
       "text": "Was würde sich verändern, wenn das Wirklichkeit wäre?",
       "answer_type": "free_text",
       "why": true,
@@ -167,6 +176,9 @@
       "id": "q.generic.direction_change.2",
       "kind": "deepening",
       "perspective": "direction",
+      "focus": [
+        "keep"
+      ],
       "text": "Was soll dabei auf jeden Fall bleiben?",
       "answer_type": "free_text",
       "source": "RM 7.1",
@@ -334,7 +346,10 @@
       "id": "q.work.experience.dp1.3",
       "kind": "deepening",
       "area": "work",
-      "perspective": "experience",
+      "perspective": "resources",
+      "focus": [
+        "support"
+      ],
       "text": "Was hat dir in ähnlichen belastenden Phasen bisher geholfen?",
       "answer_type": "free_text",
       "source": "TXT 3.3",
@@ -413,6 +428,9 @@
       "kind": "deepening",
       "area": "work",
       "perspective": "needs",
+      "focus": [
+        "energy"
+      ],
       "text": "Welche Aufgabe nimmt derzeit unverhältnismäßig viel Zeit oder Energie?",
       "answer_type": "free_text",
       "source": "TXT 3.4",
@@ -609,6 +627,9 @@
       "kind": "deepening",
       "area": "work",
       "perspective": "resources",
+      "focus": [
+        "strengths"
+      ],
       "text": "Was haben andere Menschen dir bereits an Fähigkeiten zurückgemeldet?",
       "answer_type": "free_text",
       "source": "TXT 3.6",
@@ -1233,6 +1254,9 @@
       "kind": "deepening",
       "area": "finances",
       "perspective": "resources",
+      "focus": [
+        "support"
+      ],
       "text": "Möchtest du zunächst verstehen, welche Art von Unterstützung infrage kommt: finanzielle Beratung, Schuldnerberatung, Wohnkosten, Gesundheit, Arbeit oder etwas anderes?",
       "answer_type": "multi",
       "options": [
@@ -1645,7 +1669,10 @@
       "id": "q.health.needs.dp1.2",
       "kind": "deepening",
       "area": "health",
-      "perspective": "needs",
+      "perspective": "resources",
+      "focus": [
+        "support"
+      ],
       "text": "Was hat dir früher geholfen?",
       "answer_type": "free_text",
       "source": "TXT 5.4",
@@ -1656,7 +1683,10 @@
       "id": "q.health.needs.dp1.3",
       "kind": "deepening",
       "area": "health",
-      "perspective": "needs",
+      "perspective": "direction",
+      "focus": [
+        "small_step"
+      ],
       "text": "Was wäre ein sehr kleiner nächster Schritt?",
       "answer_type": "free_text",
       "source": "TXT 5.4",
@@ -5111,8 +5141,16 @@
       "id": "q.entry.a3",
       "kind": "entry",
       "text": "Was verändert sich oder steht zur Entscheidung?",
-      "answer_type": "free_text",
-      "source": "TXT 13.5",
+      "answer_type": "multi",
+      "options": [
+        "o.entry.situation.parenthood",
+        "o.entry.situation.care",
+        "o.entry.situation.separation",
+        "o.entry.situation.grief",
+        "o.entry.situation.retirement",
+        "o.entry.situation.career_change"
+      ],
+      "source": "TXT 13.5, RM 4",
       "review": "provisional",
       "editorial": "edited"
     },
@@ -5195,6 +5233,33 @@
       ],
       "allows_free_text": false,
       "source": "NEU (RM 7.2, 8)",
+      "review": "provisional",
+      "editorial": "edited"
+    },
+    {
+      "id": "q.change.self_distance",
+      "kind": "perspective_change",
+      "text": "Was würdest du einem Menschen, den du magst, in derselben Lage sagen?",
+      "answer_type": "free_text",
+      "source": "TXT 4.3, 13.5, RM 7.2",
+      "review": "provisional",
+      "editorial": "edited"
+    },
+    {
+      "id": "q.change.exceptions",
+      "kind": "perspective_change",
+      "text": "Gibt es Momente, in denen es anders ist?",
+      "answer_type": "free_text",
+      "source": "RM 7.1",
+      "review": "provisional",
+      "editorial": "edited"
+    },
+    {
+      "id": "q.change.time",
+      "kind": "perspective_change",
+      "text": "Wie wirst du vielleicht in einem Jahr auf diese Zeit schauen?",
+      "answer_type": "free_text",
+      "source": "NEU (NF 4, Zeitperspektive)",
       "review": "provisional",
       "editorial": "edited"
     }

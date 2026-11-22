@@ -138,8 +138,11 @@ EntryMeta meta(String source) => EntryMeta(source: source, editorial: _edited);
       id: 'q.entry.a3',
       kind: QuestionKind.entry,
       text: 'Was verändert sich oder steht zur Entscheidung?',
-      answerType: AnswerType.freeText,
-      meta: meta('TXT 13.5'),
+      // Eine Lebenssituation kann hier ausdrücklich angegeben werden
+      // (RM 4.1, Beispiel NF 16.5); sonst Freitext.
+      answerType: AnswerType.multi,
+      optionIds: situationOptionIds,
+      meta: meta('TXT 13.5, RM 4'),
     ),
     Question(
       id: 'q.entry.life_situation',
@@ -263,6 +266,35 @@ EntryMeta meta(String source) => EntryMeta(source: source, editorial: _edited);
       ],
       allowsFreeText: false,
       meta: meta('NEU (RM 7.2, 8)'),
+    ),
+  ]);
+
+  // Perspektivwechsel (NF §4: Selbstdistanz, Ausnahmen, Zeitperspektive).
+  // Die erste Frage dient auch als „Selbstdistanz“ im Stabilisierungs-
+  // angebot bei B3 (NF §8.3) [FP4].
+  questions.addAll([
+    Question(
+      id: 'q.change.self_distance',
+      kind: QuestionKind.perspectiveChange,
+      text:
+          'Was würdest du einem Menschen, den du magst, in derselben Lage '
+          'sagen?',
+      answerType: AnswerType.freeText,
+      meta: meta('TXT 4.3, 13.5, RM 7.2'),
+    ),
+    Question(
+      id: 'q.change.exceptions',
+      kind: QuestionKind.perspectiveChange,
+      text: 'Gibt es Momente, in denen es anders ist?',
+      answerType: AnswerType.freeText,
+      meta: meta('RM 7.1'),
+    ),
+    Question(
+      id: 'q.change.time',
+      kind: QuestionKind.perspectiveChange,
+      text: 'Wie wirst du vielleicht in einem Jahr auf diese Zeit schauen?',
+      answerType: AnswerType.freeText,
+      meta: meta('NEU (NF 4, Zeitperspektive)'),
     ),
   ]);
 

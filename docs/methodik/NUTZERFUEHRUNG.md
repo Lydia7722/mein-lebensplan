@@ -592,6 +592,8 @@ Grundsatz: Die KI ist nicht die Methode. Sie unterstützt deren individuelle Anw
 
 Notation: **F** = Frage (Budget), **A** = Angebot, **Ⓑ** = Belastungsstufe, **K** = Kernstatus.
 
+**Verbindlichkeit [F, 2026-11-22]:** Die Beispiele veranschaulichen die Regeln. Sie sind **nicht in jedem Schritt vollständig.** Bei Abweichungen gelten die Regeln (§6–§12). Die technische Prüfung (S2) hat zwei unvollständige Stellen gefunden. Sie sind unten bei 16.1 Schritt 11 und 16.5 Schritt 9 gekennzeichnet.
+
 ### 16.1 Offener Einstieg, berufliche Unzufriedenheit (Free)
 
 | # | App | Nutzer | Regel und Stand |
@@ -607,6 +609,8 @@ Notation: **F** = Frage (Budget), **A** = Angebot, **Ⓑ** = Belastungsstufe, **
 | 9 | **A:** „Für heute abschließen“ (hervorgehoben) · „Festhalten, was dir klar geworden ist“ (Typ D, einmal erneut erlaubt) · „Möglichkeiten anschauen“ (zulässig, einmal erneut) | wählt „Festhalten“ | R2 → Erkenntnisablauf |
 | 10 | Typ D: „Du hast genannt: *Zeitdruck*, *Arbeit nimmt zu viel Zeit für Familie*, *mehr Zeit mit nahestehenden Menschen*. Möglicherweise hängt das für dich zusammen. Was ist dir daran klar geworden?“ | Freitext: „… dass mir nicht die Arbeit an sich fehlt, sondern die Zeit mit meiner Familie.“ | vom Nutzer formulierte Erkenntnis · **W4** |
 | 11 | **A:** „Für heute abschließen“ (hervorgehoben) · „Was hilft dir in deinen Beziehungen bereits?“ (erster natürlicher Übergang: Ressourcen). Möglichkeiten erscheinen **nicht** mehr: zweimal nicht gewählt (Schritte 7 und 9), §9.6. | „abschließen“ | R1 → Abschluss mit Zusammenfassung |
+
+> **Unvollständig (Schritt 11):** Nach §9.5 Nr. 3 erscheint zusätzlich „Wo wirkt sich das noch aus?“, denn „Mehr Zeit mit nahestehenden Menschen“ trägt das Querschnittsthema Energie. Die Regel hat Vorrang (Entscheidung E1, 2026-11-22).
 
 Free deutet nichts. Die Erkenntnis formuliert der Nutzer. Den Übergang zu den Zusammenhängen und die Verknüpfung wählt er selbst.
 
@@ -668,6 +672,8 @@ Free deutet nichts. Die Erkenntnis formuliert der Nutzer. Den Übergang zu den Z
 | 11 | **A:** „Für heute abschließen“ (hervorgehoben) · „Diese Spannung festhalten“ (einmal erneut) · „Was passt zusammen, was reibt sich?“ (erster natürlicher Übergang) | wählt über „Andere Richtung wählen“ *Wünsche & Richtung* | R2 → Frage |
 | 12 | Wünsche & Richtung (TXT 11.8) | „Eine neue Richtung erproben“ (`veraendern`) | F 1/3 · **W8** |
 | 13 | **A** (W8: Abschließen nicht vorn): „Möglichkeiten anschauen“ (**vorrangig**) · „Für heute abschließen“ | „Möglichkeiten“ | Möglichkeitenablauf → … → **W5** → Angebot mit Abschließen vorn |
+
+> **Unvollständig (Schritt 9):** Das Beispiel geht von einem Spannungspfad mit zwei Fragen aus. Das allgemeine Spannungsmuster (`REFLEXIONSMODELL.md` §7.1) hat drei. Ist die dritte Frage noch offen, steht nach §9.5 Nr. 1 „Vertiefen“ vor dem Bereichsvorschlag und belegt den dritten Platz. Die Regel hat Vorrang (Entscheidung E2, 2026-11-22).
 
 ---
 

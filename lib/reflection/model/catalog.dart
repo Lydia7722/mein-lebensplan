@@ -23,6 +23,9 @@ enum QuestionKind implements Coded {
   /// Bestätigungsfragen (Werte-Übernahme, Verknüpfung).
   confirmation('confirmation'),
 
+  /// Perspektivwechsel und Selbstdistanz (NF §4, §8.3).
+  perspectiveChange('perspective_change'),
+
   /// Schutzprüfung vor einer Vertiefung (RM §7.2, §8) [FP].
   safety('safety');
 

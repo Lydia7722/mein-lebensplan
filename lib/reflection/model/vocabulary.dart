@@ -358,3 +358,54 @@ enum QuestionFocus implements Coded {
   static QuestionFocus fromCode(String code) =>
       _byCode(QuestionFocus.values, code, 'QuestionFocus');
 }
+
+/// Häufig betroffene Bereiche je Lebenssituation (RM §4, Tabelle).
+/// Sie werden nur **vorgeschlagen**, nie ausgewählt (NF §5.5).
+const Map<LifeSituationType, List<LifeArea>> lifeSituationAreas = {
+  LifeSituationType.parenthood: [
+    LifeArea.family,
+    LifeArea.love,
+    LifeArea.work,
+    LifeArea.everyday,
+    LifeArea.health,
+    LifeArea.finances,
+  ],
+  LifeSituationType.care: [
+    LifeArea.family,
+    LifeArea.work,
+    LifeArea.health,
+    LifeArea.finances,
+    LifeArea.everyday,
+    LifeArea.meaning,
+  ],
+  LifeSituationType.separation: [
+    LifeArea.love,
+    LifeArea.family,
+    LifeArea.home,
+    LifeArea.finances,
+    LifeArea.health,
+    LifeArea.meaning,
+  ],
+  LifeSituationType.grief: [
+    LifeArea.meaning,
+    LifeArea.family,
+    LifeArea.health,
+    LifeArea.everyday,
+    LifeArea.love,
+  ],
+  LifeSituationType.retirement: [
+    LifeArea.work,
+    LifeArea.meaning,
+    LifeArea.leisure,
+    LifeArea.family,
+    LifeArea.health,
+    LifeArea.finances,
+  ],
+  LifeSituationType.careerChange: [
+    LifeArea.work,
+    LifeArea.finances,
+    LifeArea.growth,
+    LifeArea.meaning,
+    LifeArea.family,
+  ],
+};

@@ -946,6 +946,9 @@ o.work.values.11
 o.work.values.12
 o.work.values.13
 o.work.values.14
+q.change.exceptions
+q.change.self_distance
+q.change.time
 q.confirm.value
 q.entry.a1
 q.entry.a2

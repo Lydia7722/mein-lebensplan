@@ -318,10 +318,8 @@ Diese Fragen sind methodisch vorgesehen, stehen aber nicht wörtlich in der Rech
 **Regelbasierte Auswahl in Free** (`selectCoreQuestion`, reine Funktion, deterministisch):
 
 1. **Kandidaten:** alle `core`-Fragen der Zelle, die in dieser Sitzung noch nicht gestellt wurden. Fragen mit `followUp: true` (z. B. „Warum ist dir das wichtig?“) sind keine eigenständigen Einstiege. Sie werden nur als Schritt eines Vertiefungspfads gestellt (Warum-Leiter, höchstens zwei Stufen).
-2. **Kontext vor Reihenfolge:** Passt der `focus` einer Kandidatenfrage zum Kontext, wird sie bevorzugt. Die Prioritäten sind:
-   1. Anliegen A3 („Was verändert sich oder steht an?“) oder Lebenssituation aktiv → `change`.
-   2. Querschnittsthema `energy` in einer benannten Antwort des Fadens → `energy`.
-   3. B1 oder höher → `support` bzw. `strengths` (Ressourcen vor Problemen, NF §8.3).
+2. **Kontext aus der Methodik:** Bei Anliegen A4 ist die Ausgangsfrage die Frage nach Energiequellen und -räubern (`focus: energy`, NF §5.4).
+   *Präzisiert in S2 [TE]:* Ursprünglich waren hier weitere Kontextregeln vorgesehen (A3/Lebenssituation → `change`, Querschnitt Energie → `energy`, ab B1 → `support`/`strengths`). Im Test (Beispiel 16.5) haben sie die Spannungsfrage mit Optionen durch eine reine Freitextfrage ersetzt. Weitere Kernfragen sind Freitextfragen ohne Metadaten, und Free wertet Freitext nicht aus (§5.6). Beim ersten Besuch einer Zelle hat deshalb die Kernfrage mit Optionen Vorrang. Die weiteren Kernfragen werden über Rückkehr (3), „offen lassen“ (4) und als Pfadschritte genutzt.
 3. **Rückkehr:** War die Zelle in einer **früheren** Sitzung schon benannt, nimmt Free die Kernfrage, die noch **nie** beantwortet wurde. So wird eine Rückkehr zu einem neuen Blick statt zu einer Wiederholung. Sind alle beantwortet, nimmt Free die am längsten zurückliegende.
 4. **Nach „offen lassen“:** War die Zelle in einer früheren Sitzung offen gelassen, nimmt Free eine andere Formulierung als damals.
 5. **Sonst** gilt der niedrigste `rank`.
@@ -426,6 +424,17 @@ Free speichert jeden Freitext unverändert. Er zählt nur für die Perspektive d
 3. **Verhalten:** Ein Eigenschaftstest spielt dieselben Eingabefolgen zweimal ab, einmal mit leeren und einmal mit zufälligen Freitexten. Gestellte Fragen, Angebote, Kernstatus, Belastung, Schutz und Erkenntniskandidaten müssen **identisch** sein.
 
 **Plus:** Zuordnungen aus Freitext kommen ausschließlich über `MappingSource` als Vorschlag. Sie wirken erst nach `ConfirmMapping` durch den Nutzer und sind dann normale, nachvollziehbare Eingaben. Die Free-Implementierung von `MappingSource` liefert nichts.
+
+
+### 5.7 Hilfezugang unabhängig von der Reflexionslogik (Freigabe S2, 2026-11-22)
+
+Die Hilfehinweise (`HelpResource`, offline im Katalog) erreicht man **über einen eigenen Weg, der nicht über die Entscheidungslogik führt:**
+- in der App jederzeit erreichbar, auch außerhalb einer Reflexion, ohne Konto und ohne Netz (ADR-017, NF §2.1)
+- unabhängig vom Gesprächsstand, von Belastungsstufe, Schutzstatus und Wegpunkten; die Engine kann ihn weder ausblenden noch verzögern
+- unabhängig von Freitext: Er wird **nicht** durch eine Auswertung von Freitext ausgelöst oder gesteuert. In Free gibt es keine automatische semantische Auswertung von Freitext (§5.6, O4 bleibt offen).
+- Die Anzeige „Hilfehinweis sichtbar“ der Engine (B3, `sensibel`) hebt den Zugang nur zusätzlich hervor; sie ist nicht seine Voraussetzung.
+
+Umsetzung in S4 (eigene Route und ständiger Zugang in Navigation und Reflexions-Screen), getestet mit einem Widget-Test ohne laufende Sitzung.
 
 ---
 
@@ -562,7 +571,7 @@ Jeder Schritt endet mit grünen Tests und `flutter analyze` ohne Befund (`CLAUDE
 | **S1** | Grundtypen (**alle zehn Bereiche**), Katalog-Typen, `FreeText`, Loader, Validator, ID-Register. Katalog-Generator aus der Recherche: **alle zehn Bereiche strukturell vollständig** (alle Kernfragen, Optionen, TXT-Pfade, Querverbindungen, nächste Schritte). Metadaten für alle Bereiche als regelbasierter Entwurf (`editorial: draft`); **Bereiche 1–3 redaktionell überarbeitet** (`editorial: edited`). Neue Einstiegs-, Bestätigungs-, Verknüpfungs- und Schutzprüfungsfragen | Katalog lädt, ist valide, enthält alle zehn Bereiche; Architekturtest Freitext |
 | **S2** | Engine: Zustand, Faltung, R0–R12, `buildOffer`, Belastung, Kern, Budget, Kernfragen-Auswahl (§4.5), Wegpunkte, Erkenntniskandidaten, Möglichkeiten-Bereitschaft. **Getestet gegen kleine Test-Kataloge**, nicht gegen den Inhaltsstand | T1–T25, Szenarien 16.1–16.5 als Test-Katalog-Sequenzen, Eigenschaftstests, Freitext-Invarianz grün |
 | **S3** | SQLite-Repository (Protokoll, Antworten, Erkenntnisse mit Historie, Angebotsstatus, Lebenssituationen, Mitbringen, Experimente); Schema-Version; Migration aus SharedPreferences; Korrektur-Transaktion (§6.4); Löschen; Integritätsprüfung | Persistenztests grün; vorher Entscheidung Auto Backup (§2.3) |
-| **S4** | Reflexions-Screen + `ReflectionController`; Route `/reflection`; Einstieg aus Heute (offen) und Kompass (direkt); ständige Bedienelemente; Hilfehinweise (vorläufige Texte, gekennzeichnet) | erster durchgängiger Free-Ablauf |
+| **S4** | Reflexions-Screen + `ReflectionController`; Route `/reflection`; Einstieg aus Heute (offen) und Kompass (direkt); ständige Bedienelemente; **Hilfezugang unabhängig von der Reflexionslogik** (§5.7); Hilfehinweise (vorläufige Texte, gekennzeichnet) | erster durchgängiger Free-Ablauf |
 | **S5** | Erkenntnisablauf; Kompass-Landkarte (Bereiche, Kernstatus ohne Bewertung, Erkenntnisse mit Status, Antwort ändern) | |
 | **S6** | Möglichkeitenablauf, Experimente, Auswertung; Anbindung der Wege (bestehende Archetypen, Matching über Kategorien statt Onboarding-Labels, O13 bleibt offen); Entwicklung zeigt Erkenntnisse und ausgewertete Experimente | |
 | **S7** | Hilfeführungen 13.1–13.7; Lebenssituationen mit Bereichsvorschlägen und Formulierungsvarianten | Szenarien 16.4, 16.5 grün |
@@ -679,3 +688,56 @@ Die **Veröffentlichung** setzt die fachliche Prüfung voraus. Der Release-Test 
 - vier Hilfehinweise (Notruf, Telefonseelsorge, Hilfetelefon, Schuldnerberatung): Kontaktangaben müssen fachlich geprüft werden (FP7)
 
 **Weiterhin offen:** alle Punkte aus §11.3, O1–O13, FP1–FP10 sowie P8 (Auto Backup, vor S3).
+
+### S1 – committet als `b58631a` (2026-11-22)
+
+### S2 – Entscheidungslogik: umgesetzt (2026-11-22, nicht committet)
+
+| Baustein | Datei |
+|---|---|
+| Startwerte (Budget, Fortsetzung, Schwellen B0–B3, Angebotsgröße, Warum-Grenze, Musterlimit) an einer Stelle | `lib/reflection/engine/config.dart` |
+| Eingaben (Einstieg, Antwort, Korrektur, Bedienelemente, Andere Richtung, Angebotswahl, Ablehnung, Abläufe, Fortsetzen) | `lib/reflection/engine/inputs.dart` |
+| Reaktionen (Frage, Angebot, Ablaufschritt, Abschluss, Pause, Schutzmodus) | `lib/reflection/engine/reactions.dart` |
+| Gesprächsstand (Faden, Antworten, Verlauf, früherer Wissensstand) | `lib/reflection/engine/state.dart` |
+| Kern, Belastung, Problemvertiefung, Budget, Sitzungsorientierung | `lib/reflection/engine/derive.dart` |
+| R10–R12, Auswahl unter Kernfragen (§4.5), natürliche Übergänge | `lib/reflection/engine/question_selection.dart` |
+| Angebotsbildung Rang 0–7, Bereitschaft für Möglichkeiten, Verknüpfung, Weiterverstehen, Verlauf, Inhaltsdoppel | `lib/reflection/engine/offers.dart` |
+| Erkenntniskandidaten A–E, Auswahl am Wegpunkt | `lib/reflection/insights/candidates.dart` |
+| R0–R12, `step`, `replay` | `lib/reflection/engine/engine.dart` |
+
+**Katalogergänzungen in S2** (`provisional`):
+- Fokus auch für Pfadfragen; daran erkennt die Logik doppelte Inhalte
+- Perspektive je Pfadfrage, wenn sie eindeutig ist („Was hat dir früher geholfen?“ → Ressourcen, „kleiner Schritt“ → Wünsche & Richtung)
+- Lebenssituationen als Optionen der A3-Einstiegsfrage (Beispiel 16.5)
+- drei Fragen für Perspektivwechsel und Selbstdistanz (`perspective_change`), davon eine neu (Zeitperspektive)
+- vorgeschlagene Bereiche je Lebenssituation (RM 4) als Konstante
+
+**Abläufe:** S2 kennt nur Beginn, Schritt und Ende der Abläufe (R3, W4/W5/W9). Ihre Inhalte folgen in S5–S7. T18 wird dort geprüft, T23 mit den Plus-Schnittstellen (S9).
+
+**Tests:**
+- 30 Regel- und Szenariotests auf einem Test-Katalog: T1–T17, T19–T22, T24, T25 sowie die Beispiele 16.1, 16.3 mit Variante a–e, 16.4 und 16.5
+- 6 Eigenschaftstests, je auf dem Test-Katalog und dem echten Katalog:
+  - Invarianten über 300 Zufallsverläufe: keine Doppelfrage, Budget, höchstens 3 Optionen, keine Inhaltsdoppel, keine Muster oder Verknüpfung bei B3, nach dem Schutzmodus keine Reflexion
+  - Endlichkeit
+  - Freitext-Invarianz (Präzisierung 6)
+
+**Technische Auslegungen in S2 [TE], ohne methodische Wirkung:**
+- Die Ausgangsfrage zählt beim Stellen nicht zum Budget, jede weitere zählende Frage beim Stellen.
+- „nicht gewählt“ entsteht, wenn der Nutzer eine andere Option, ein Bedienelement oder „Abschließen“ wählt.
+- Die Bereichsvorschläge im Einstieg (NF §5.5) sind Bereichswahl und kein Angebot nach §9.2. Sie zählen deshalb nicht für „nicht gewählt“.
+- Das Möglichkeiten-Angebot zählt „nicht gewählt“ sitzungsweit (Beispiel 16.1 Schritt 11). „Die Erkenntnis reicht mir“ gilt je Bereich.
+- „Keine Frage zweimal“ (NF §12) betrifft Reflexionsfragen. Die Werte-Übernahme ist eine Bestätigungsfrage mit Platzhalter und kann in jedem Faden einmal vorkommen.
+- „Andere Richtung“ fragt keine Perspektive erneut, die im Faden schon benannt oder offen gelassen ist (T13).
+
+**Entscheidungen E1–E8:** am 2026-11-22 mit den Präzisierungen unten **freigegeben.** Die Beispiele 16.1 und 16.5 sind in `NUTZERFUEHRUNG.md` §16 als unvollständig gekennzeichnet; die Regeln haben Vorrang.
+
+| # | Punkt | Umgesetzter Vorschlag | Fundstelle |
+|---|---|---|---|
+| E1 | **Beispiel 16.1, Schritt 11:** Nach NF §9.5 Nr. 3 erscheint zusätzlich „Wo wirkt sich das noch aus?“, weil „Mehr Zeit mit nahestehenden Menschen“ das Querschnittsthema Energie trägt. Das Beispiel zeigt zwei Optionen. | Regel hat Vorrang; das Beispiel gilt als nicht vollständig | `test/reflection/scenarios_test.dart` |
+| E2 | **Beispiel 16.5, Schritt 9:** Hat der Spannungspfad noch eine offene Frage (RM 7.1 hat drei), setzt NF §9.5 „Vertiefen“ vor den Bereichsvorschlag. Das Beispiel zeigt den Bereichsvorschlag. | Regel hat Vorrang; mit dem zweistufigen Pfad des Beispiels stimmt das Ergebnis überein | ebenda |
+| E3 | **R11 und Budget:** Ist das Budget erschöpft und der Kern noch unvollständig, stellt die App keine weitere Kernfrage, sondern macht ein Angebot. Sonst würde T19 verletzt. | T19 hat Vorrang | `question_selection.dart` |
+| E4 | **Überspringen der Hauptperspektive:** Die Ausweichperspektive wird wie nach „offen lassen“ gefragt. NF §7 nennt nur „offen gelassen“. | gleich behandelt | ebenda |
+| E5 | **Werte-Übernahme „weiß nicht“:** wie „anders“, also folgt die normale Werte-Frage. | wie „anders“ | ebenda |
+| E6 | **Schutzprüfung** (z. B. nach „Ich bin psychisch belastet“): zählt weder zum Budget noch als Problemvertiefung. Bei B3 wird sie nicht ungefragt gestellt, weil dann auch keine Vertiefung folgt. | **vorläufige Schutzregel [FP]:** muss vor Veröffentlichung fachlich geprüft werden (FP1, FP8). Die Schutzfragen sind `provisional` und vom Release-Test erfasst. | `engine.dart` |
+| E7 | **Korrektur und Belastung:** Nach einer Korrektur wird die Stufe aus den aktuellen Antworten neu bestimmt und kann sinken. „Die Stufe sinkt nicht“ (NF §8.2) gilt für den normalen Verlauf. | Neubewertung nach Präzisierung 3 | `derive.dart` |
+| E8 | **Perspektivwechsel und Selbstdistanz:** sind Fragen nach Nutzerwahl und zählen zum Budget wie „Erweitern“. Bei erschöpftem Budget gelten sie als bewusste Fortsetzung. | so umgesetzt | `engine.dart` |
