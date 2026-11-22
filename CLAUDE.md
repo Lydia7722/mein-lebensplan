@@ -9,13 +9,14 @@ Stand: 2026-11-22 (angepasst an `MASTER_SPEC.md` v1.1 und `ARCHITECTURE.md` v2.0
 ## 1. Dokumenthierarchie
 
 ```text
-MASTER_SPEC.md  >  PSYCHOLOGICAL_FOUNDATION.md  >  ARCHITECTURE.md  >  DECISIONS.md  >  CLAUDE.md  >  bestehender Code
+MASTER_SPEC.md  >  PSYCHOLOGICAL_FOUNDATION.md  >  docs/methodik/  >  ARCHITECTURE.md  >  DECISIONS.md  >  CLAUDE.md  >  bestehender Code
 ```
 
 | Dokument | Zweck |
 |---|---|
 | [`MASTER_SPEC.md`](./MASTER_SPEC.md) | Fachliche Source of Truth: Produktlogik, UX, Lebenskompass, JTBD, Free/Plus, Phasen |
 | [`PSYCHOLOGICAL_FOUNDATION.md`](./PSYCHOLOGICAL_FOUNDATION.md) | Wissenschaftliche Grundlage, Methodik, Übungstypen, Risiken, Qualitätskriterien für Inhalte. Ergänzt die Spec, ersetzt sie nicht. |
+| [`docs/methodik/`](./docs/methodik/README.md) | Konkretes Reflexionsmodell: Inhaltskatalog (Recherche-TXT; das Original bleibt unverändert), Struktur, Nutzerführung, Erkenntnislogik, Möglichkeitenentwicklung. Entwürfe; Festlegungen, Vorschläge und offene Punkte sind gekennzeichnet. |
 | [`ARCHITECTURE.md`](./ARCHITECTURE.md) | Technische Architektur und Leitplanken, inkl. Datenmodelle, Teststrategie, Environment |
 | [`DECISIONS.md`](./DECISIONS.md) | Getroffene und bewusst offene Entscheidungen inkl. Begründung und Historie |
 | `CLAUDE.md` (dieses Dokument) | Operative Arbeitsanweisung |

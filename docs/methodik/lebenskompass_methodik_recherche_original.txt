@@ -1,0 +1,2704 @@
+ERGÄNZUNG ZUR PRODUKTMETHODIK: DAS REFLEXIONSMODELL DES LEBENSKOMPASS
+Recherche- und Ausarbeitungsdokument
+Stand: 21. November 2026
+
+====================================================================
+0. ZWECK UND LESART DIESES DOKUMENTS
+====================================================================
+
+Dieses Dokument beschreibt eine konkrete Ausarbeitung des Reflexionsmodells
+„Lebenskompass“. Es liefert:
+
+- Unterthemen für die zehn vorgeschlagenen Lebensbereiche
+- Reflexionsfragen je Lebensbereich und Reflexionsperspektive
+- Auswahlmöglichkeiten, die als Orientierungsangebote dienen
+- Vertiefungspfade und mögliche Querverbindungen
+- eine wissenschaftliche Einordnung der verwendeten Konzepte
+- eine klare Trennung zwischen empirisch gestützten Erkenntnissen,
+  theoretischen Modellen, eigener konzeptioneller Synthese und
+  noch zu prüfenden Produktannahmen
+
+WICHTIGE GRUNDSÄTZE:
+
+1. Der Lebenskompass erhebt keine klinische Diagnose, keine Persönlichkeits-
+   typologie und keine verbindliche Lebensplanung.
+2. Alle algorithmisch erzeugten Muster, Zusammenhänge oder Vorschläge sind
+   Hypothesen zur Reflexion. Sie müssen vom Nutzer bestätigt, präzisiert,
+   verändert oder verworfen werden können.
+3. Die App soll Orientierung bieten, nicht bewerten. Es gibt keine „richtige“
+   Lebenssituation, keine Normwerte und keine moralische Bewertung von
+   Entscheidungen.
+4. Die Reflexion ist freiwillig, abschnittsweise und jederzeit abbruchbar.
+5. Freitext, Mehrfachauswahl und „Ich weiß es noch nicht“ sind gleichwertige
+   Zugänge. Vorschläge dürfen nie als vollständige oder exklusive Antwort-
+   optionen wirken.
+6. Sensible Themen – insbesondere Gesundheit, psychische Belastung, Gewalt,
+   finanzielle Notlagen und Beziehungsgefährdung – erfordern vorsichtige
+   Formulierungen, klare Grenzen der App und gegebenenfalls Hinweise auf
+   professionelle oder lokale Unterstützungsangebote.
+
+====================================================================
+1. WISSENSCHAFTLICHE GRUNDLAGE UND EPISTEMISCHE EINORDNUNG
+====================================================================
+
+1.1 OECD Well-being Framework und OECD Guidelines on Measuring Subjective Well-being
+
+Das OECD Well-being Framework versteht Wohlergehen als mehrdimensionales
+Konstrukt. Es umfasst materielle Lebensbedingungen, Lebensqualität sowie
+relationale und umweltbezogene Aspekte. Damit unterstützt es die Grundidee
+des Lebenskompasses: Lebenssituationen dürfen nicht auf ein einzelnes Thema
+wie Arbeit, Gesundheit oder Beziehungen reduziert werden.
+
+Die OECD Guidelines on Measuring Subjective Well-being unterscheiden drei
+Komponenten subjektiven Wohlbefindens:
+
+- Life evaluation: reflektierende Bewertung des eigenen Lebens, häufig als
+  Lebenszufriedenheit erfasst.
+- Affect: aktuelle oder zeitlich begrenzte Gefühle und emotionale Zustände,
+  etwa positive und negative Emotionen.
+- Eudaimonia: psychologisches Gedeihen, insbesondere Sinn, Zweck, Autonomie,
+  Kompetenzerleben und Selbstverwirklichung.
+
+Produktrelevante Konsequenz:
+Die Reflexionsperspektiven des Lebenskompasses sollten diese drei Ebenen
+nicht vermischen:
+
+- „Situation“ erfasst vor allem die wahrgenommene äußere und praktische Lage.
+- „Erleben“ erfasst Gefühle, Belastung, Zufriedenheit und emotionale Qualität.
+- „Werte & Motive“, „Sinn & innere Ausrichtung“ und „Wünsche & Richtung“
+  greifen eudaimonische Aspekte auf.
+
+Die OECD empfiehlt zudem, subjektives Wohlbefinden als eigenständige
+Dimension neben objektiven Lebensbedingungen zu behandeln. Für den
+Lebenskompass bedeutet das: Eine objektiv belastete Situation, etwa
+finanzielle Enge, darf nicht automatisch mit niedrigem Wohlbefinden
+gleichgesetzt werden. Umgekehrt kann subjektives Wohlbefinden nicht als
+Beweis dafür dienen, dass objektive Bedingungen unproblematisch sind.
+
+Einordnung:
+- Empirisch gut gestützt: Subjektives Wohlbefinden ist multidimensional;
+  Lebensbewertung, Affekt und eudaimonische Aspekte sind unterscheidbar.
+- Theoretisches Modell: Die OECD-Systematik ist ein international
+  entwickelter Mess- und Politikrahmen, kein diagnostisches Instrument.
+- Eigene konzeptionelle Synthese: Die Zuordnung der sieben Reflexions-
+  perspektiven auf diese Komponenten ist eine Produktentscheidung.
+- Noch zu prüfen: Ob die gewählten Fragen, Antwortformate und Vertiefungs-
+  pfade in der Zielgruppe verständlich, belastbar und hilfreich sind.
+
+1.2 WHOQOL
+
+Die WHO definiert Lebensqualität als die subjektive Wahrnehmung der eigenen
+Position im Leben im Kontext von Kultur und Wertesystem sowie in Bezug auf
+Ziele, Erwartungen, Standards und Sorgen.
+
+Das WHOQOL-100 unterscheidet sechs Domänen:
+
+1. Physische Gesundheit
+2. Psychologisches Wohlbefinden
+3. Unabhängigkeit / Level of Independence
+4. Soziale Beziehungen
+5. Umwelt
+6. Spiritualität, Religion und persönliche Überzeugungen
+
+Die WHOQOL-Facetten umfassen beispielsweise Energie und Müdigkeit, positive
+Gefühle, soziale Unterstützung, finanzielle Ressourcen, Mobilität, Sicherheit,
+körperliche Sicherheit, Zugang zu Gesundheitsversorgung, Wohnsituation und
+persönliche Beziehungen. Die WHOQOL-BREF fasst diese in vier Domänen zusammen:
+physische Gesundheit, psychische Gesundheit, soziale Beziehungen und Umwelt.
+
+Produktrelevante Konsequenz:
+Die zehn Lebensbereiche des Lebenskompasses sind keine direkte Übersetzung
+der WHOQOL-Domänen. Sie sind eine anwendungsorientierte, alltagsnahe
+Landkarte. Dennoch sollten sie die zentralen WHOQOL-Themen abdecken:
+
+- Gesundheit und Körper -> physische Gesundheit, Unabhängigkeit
+- Finanzen & Sicherheit -> finanzielle Ressourcen, Sicherheit
+- Wohnen & Lebensumfeld -> Umwelt, Wohnen, Sicherheit
+- Liebe & Partnerschaft, Familie & Freundschaften -> soziale Beziehungen
+- Sinn & innere Ausrichtung -> Spiritualität, persönliche Überzeugungen, Sinn
+- Gesundheit, Alltag und persönliche Entwicklung -> psychologisches
+  Wohlbefinden, Funktionsfähigkeit, Selbstständigkeit
+
+Einordnung:
+- Empirisch gut gestützt: Lebensqualität ist multidimensional und umfasst
+  sowohl wahrgenommene Bedingungen als auch subjektives Erleben.
+- Theoretisches Modell: Die WHOQOL-Domänen sind ein validiertes
+  Forschungs- und Assessmentrahmenwerk, insbesondere im Gesundheitskontext.
+- Eigene konzeptionelle Synthese: Die zehnfeldrige Lebenslandkarte ist keine
+  WHOQOL-Skala und sollte nicht als solche kommuniziert werden.
+- Noch zu prüfen: Welche Lebensbereiche in der konkreten Zielgruppe als
+  überlappend, fehlend oder unpassend erlebt werden.
+
+1.3 Ryffs Psychological Well-Being
+
+Carol Ryff konzipiert psychologisches Wohlbefinden als sechsdimensionales
+Modell:
+
+1. Selbstakzeptanz: Bewusstsein und Akzeptanz der eigenen Stärken und
+   Schwächen sowie der eigenen Vergangenheit und Gegenwart.
+2. Positive Beziehungen: Fähigkeit zu Empathie sowie Aufbau und Erhalt
+   vertrauensvoller, bedeutsamer Beziehungen.
+3. Autonomie: Selbstbestimmtes Handeln und Widerstandsfähigkeit gegenüber
+   sozialem Druck.
+4. Umweltbewältigung: Gefühl von Fähigkeit und Kompetenz, die eigenen
+   Lebensumstände zu gestalten und Chancen zu nutzen.
+5. Persönliches Wachstum: Offenheit für Entwicklung, neue Erfahrungen und
+   die Entfaltung eigener Potenziale.
+6. Sinn im Leben: Richtungsgefühl, Ziele und die Überzeugung, dass das
+   eigene Leben Bedeutung hat.
+
+Produktrelevante Konsequenz:
+Diese Dimensionen eignen sich besonders für die Reflexionsperspektiven
+„Bedürfnisse“, „Werte & Motive“, „Ressourcen & Möglichkeiten“ und
+„Wünsche & Richtung“. Sie sollten jedoch nicht als Score oder Diagnose
+dargestellt werden.
+
+Beispielhafte Übersetzung in Reflexionsfragen:
+
+- Selbstakzeptanz: „Was fällt mir an mir selbst leicht, was schwer?“
+- Positive Beziehungen: „Welche Beziehungen geben mir Halt, welche kosten
+  mich Energie?“
+- Autonomie: „Wo entscheide ich frei, wo fühle ich mich fremdbestimmt?“
+- Umweltbewältigung: „Wo gelingt es mir, meinen Alltag zu gestalten?“
+- Persönliches Wachstum: „Was möchte ich lernen, verändern oder erproben?“
+- Sinn: „Wofür lohnt es sich, Zeit und Energie einzusetzen?“
+
+Einordnung:
+- Empirisch gut gestützt: Psychologisches Wohlbefinden wird mehrdimensional
+  verstanden; die sechs Ryff-Dimensionen sind in Forschung und Skalen
+  etabliert.
+- Theoretisches Modell: Die sechs Dimensionen sind ein theoretisch
+  fundiertes, aber nicht für jede Zielgruppe oder jeden Zweck gleichermaßen
+  geeignetes Modell.
+- Eigene konzeptionelle Synthese: Die Verteilung dieser Dimensionen auf
+  zehn Lebensbereiche ist eine produktseitige Übersetzung.
+- Noch zu prüfen: Ob einzelne Dimensionen bei bestimmten Nutzern besser
+  als Querschnittsthemen statt als festes Lebensbereichs-Attribut behandelt
+  werden sollten.
+
+1.4 Self-Determination Theory (Deci & Ryan)
+
+Die Self-Determination Theory (SDT) unterscheidet drei grundlegende
+psychologische Bedürfnisse:
+
+1. Autonomie: Das Erleben von Freiwilligkeit, Wahl und Übereinstimmung
+   zwischen Handeln und eigenen Werten.
+2. Kompetenz: Das Erleben von Wirksamkeit, Beherrschung und Entwicklung.
+3. Verbundenheit: Das Erleben von Nähe, Zugehörigkeit, Fürsorge und
+   Bedeutung für andere.
+
+Nach SDT unterstützt die Befriedigung dieser Bedürfnisse motivationales
+Funktionieren, psychische Gesundheit und Entwicklung. Autonomie bedeutet
+dabei nicht Unabhängigkeit von anderen, sondern ein Erleben von Willentlichkeit
+und Selbstübereinstimmung.
+
+Produktrelevante Konsequenz:
+Die SDT ist eine der wichtigsten Grundlagen für die Perspektive
+„Bedürfnisse“. Sie sollte jedoch nicht als vollständige Bedürfnistaxonomie
+verwendet werden. Praktische Bedürfnisse wie Sicherheit, Ruhe, Zeit, Geld,
+Wohnraum, Unterstützung oder körperliche Gesundheit sind ebenfalls relevant.
+
+Vorgeschlagene Bedürfniskategorien für den Lebenskompass:
+
+- Autonomie und Selbstbestimmung
+- Kompetenz, Wirksamkeit und Entwicklung
+- Verbundenheit, Zugehörigkeit und Nähe
+- Sicherheit, Stabilität und Vorhersehbarkeit
+- Ruhe, Erholung und Regeneration
+- Anerkennung, Wertschätzung und Respekt
+- Sinn, Bedeutung und Richtung
+- Freiheit, Spielraum und Abwechslung
+- Unterstützung, Hilfe und Verlässlichkeit
+- Gesundheit, Energie und körperliches Wohlbefinden
+- Struktur, Klarheit und Übersicht
+- Freude, Neugier und Genuss
+
+Einordnung:
+- Empirisch gut gestützt: Autonomie, Kompetenz und Verbundenheit sind
+  zentrale psychologische Grundbedürfnisse der SDT und werden in vielen
+  Kulturen mit Wohlbefinden und Motivation in Verbindung gebracht.
+- Theoretisches Modell: Die SDT ist eine umfassende Motivationstheorie,
+  keine Methode zur Lebensberatung.
+- Eigene konzeptionelle Synthese: Die erweiterte Bedürfnisliste verbindet
+  SDT mit alltagsnahen und materiellen Bedürfnissen. Sie ist eine
+  Produktentscheidung.
+- Noch zu prüfen: Ob die Kategorien als überlappungsfrei genug erlebt
+  werden und ob die Sprache kulturell und altersgerecht passt.
+
+1.5 Schwartz Theory of Basic Human Values
+
+Shalom Schwartz unterscheidet zehn grundlegende menschliche Werte:
+
+1. Selbstbestimmung / Self-Direction: unabhängiges Denken und Handeln,
+   Neugier, Kreativität, Freiheit.
+2. Stimulation: Erregung, Neues, Herausforderung, Abwechslung.
+3. Hedonismus: Vergnügen, Genuss, sinnliches Erleben.
+4. Leistung / Achievement: persönlicher Erfolg nach eigenen oder sozialen
+   Maßstäben.
+5. Macht / Power: sozialer Status, Kontrolle, Einfluss über Menschen oder
+   Ressourcen.
+6. Sicherheit / Security: Sicherheit, Harmonie und Stabilität für sich,
+   nahestehende Menschen und die Gesellschaft.
+7. Konformität: Begrenzung von Handlungen, die andere verletzen oder
+   soziale Erwartungen verletzen könnten.
+8. Tradition: Achtung und Engagement für kulturelle oder religiöse
+   Traditionen.
+9. Wohlwollen / Benevolence: Erhalt und Förderung des Wohlergehens
+   nahestehender Menschen.
+10. Universalismus: Verständnis, Toleranz und Schutz des Wohlergehens
+    aller Menschen und der Natur.
+
+Produktrelevante Konsequenz:
+Werte eignen sich gut für die Perspektive „Werte & Motive“. Sie sollten aber
+nicht als feste Persönlichkeitsmerkmale oder Rangliste dargestellt werden.
+Werte können kontextabhängig, ambivalent und im Wandel sein.
+
+Wichtige Unterscheidung:
+- Werte beantworten eher: „Was ist mir wichtig und warum?“
+- Bedürfnisse beantworten eher: „Was brauche ich, um stabil, verbunden und
+  handlungsfähig zu sein?“
+- Ziele beantworten eher: „Was möchte ich konkret erreichen oder verändern?“
+
+Einordnung:
+- Empirisch gut gestützt: Die Schwartz-Wertetheorie ist international
+  breit untersucht und bietet eine differenzierte Wertetaxonomie.
+- Theoretisches Modell: Die zehn Werte sind eine theoretische Struktur,
+  keine verbindliche Persönlichkeitsdiagnostik.
+- Eigene konzeptionelle Synthese: Die Übersetzung in alltagsverständliche
+  Auswahlmöglichkeiten und die Verknüpfung mit Lebensbereichen ist
+  produktseitig.
+- Noch zu prüfen: Ob die deutsche Formulierung der Werte verständlich,
+  kulturell sensibel und frei von sozialer Erwünschtheit ist.
+
+1.6 Ergänzende Forschung: Selbstreflexion, Ressourcen und Lebensgestaltung
+
+Selbstreflexion kann helfen, Erfahrungen, Bedürfnisse, Werte, Ziele und
+Handlungsmöglichkeiten besser zu verstehen. Sie ist jedoch nicht automatisch
+hilfreich: Grübeln, Selbstkritik und wiederholtes Analysieren ohne
+Handlungsperspektive können belastend sein.
+
+Daher sollte der Lebenskompass Reflexion stets mit folgenden Elementen
+verbinden:
+
+- Konkretheit: Nicht nur „Was fehlt mir?“, sondern „Was würde sich in den
+  nächsten zwei Wochen konkret verändern?“
+- Ressourcenorientierung: Neben Problemen auch Fähigkeiten, Unterstützungen,
+  Erfahrungen, Beziehungen und gelungene Momente erfassen.
+- Handlungsfähigkeit: Kleine, realistische nächste Schritte statt großer
+  Lebensumbrüche erzwingen.
+- Selbstmitgefühl: Fehler, Unsicherheit und Widersprüche dürfen ohne
+  Bewertung reflektiert werden.
+- Zeitliche Perspektive: Gegenwart, Vergangenheit und Zukunft getrennt
+  betrachten, ohne Determinismus.
+- Reversibilität: Nutzer können Einsichten jederzeit korrigieren oder
+  verwerfen.
+
+Einordnung:
+- Empirisch gut gestützt: Strukturierte Selbstreflexion, Zielsetzung und
+  Ressourcenaktivierung können Verhalten und Wohlbefinden unterstützen,
+  sofern sie konkret, realistisch und handlungsorientiert sind.
+- Theoretisches Modell: Modelle zu Verhaltensänderung, Selbstregulation und
+  Ressourcen sind heterogen und nicht in allen Details konsensfähig.
+- Eigene konzeptionelle Synthese: Die Kombination aus Reflexion, Muster-
+  erkennung und kleinen nächsten Schritten ist eine Produktentscheidung.
+- Noch zu prüfen: Welche Reflexionsintensität, Frequenz und Feedbacktiefe
+  tatsächlich hilfreich ist.
+
+====================================================================
+2. ÜBERGEORDNETES REFLEXIONSMODELL
+====================================================================
+
+2.1 Drei Ebenen
+
+EBENE 1: LEBENSWELT
+Zehn Lebensbereiche bilden die Landkarte. Sie helfen, die Aufmerksamkeit zu
+verteilen, ohne eine Hierarchie oder Bewertung vorzugeben.
+
+EBENE 2: REFLEXIONSPERSPEKTIVEN
+Sieben Perspektiven strukturieren die Auseinandersetzung mit jedem
+Lebensbereich:
+
+1. Situation
+2. Erleben
+3. Bedürfnisse
+4. Werte & Motive
+5. Ressourcen & Möglichkeiten
+6. Spannungen & Zusammenhänge
+7. Wünsche & Richtung
+
+EBENE 3: ERKENNTNISSE
+Aus Reflexionen entstehen persönliche Hypothesen, Muster und mögliche
+Entwicklungsrichtungen. Diese werden nicht als Fakten gespeichert, sondern
+als vom Nutzer prüf- und veränderbare Einsichten.
+
+2.2 Die sieben Reflexionsperspektiven
+
+PERSPEKTIVE 1: SITUATION
+Zweck: Die aktuelle, praktische und wahrgenommene Lage erfassen.
+Fragen: Was ist? Was hat sich verändert? Was ist stabil, was unklar?
+Ton: Sachlich, offen, ohne Bewertung.
+Beispiele: „Wie sieht dein Alltag in diesem Bereich derzeit aus?“
+Antwortlogik: Auswahl, Freitext, „Ich weiß es noch nicht“.
+
+PERSPEKTIVE 2: ERLEBEN
+Zweck: Gefühle, Belastung, Zufriedenheit, Energie und innere Reaktion
+erfassen.
+Fragen: Wie geht es mir damit? Was löst es aus? Was feels leicht, was schwer?
+Ton: Emotionsoffen, nicht diagnostisch.
+Beispiele: „Wie belastend ist dieser Bereich für dich gerade?“
+Antwortlogik: Skala, Auswahl, Freitext, „Ich weiß es noch nicht“.
+
+PERSPEKTIVE 3: BEDÜRFNISSE
+Zweck: Erkennen, was fehlt, was unterstützt und was stabilisiert.
+Fragen: Was brauche ich? Was würde helfen? Was ist gerade knapp?
+Ton: Bedürfnisorientiert, nicht vorwurfsvoll.
+Beispiele: „Was würde dir in diesem Bereich mehr Halt geben?“
+Antwortlogik: Mehrfachauswahl, Freitext, „Ich weiß es noch nicht“.
+
+PERSPEKTIVE 4: WERTE & MOTIVE
+Zweck: Erkennen, was wichtig ist, warum etwas Bedeutung hat und welche
+Motivationen dahinterstehen.
+Fragen: Was ist mir wichtig? Warum? Wofür lohnt es sich?
+Ton: Würdigend, offen, nicht normativ.
+Beispiele: „Welche Werte spielen in diesem Bereich eine Rolle?“
+Antwortlogik: Mehrfachauswahl, Freitext, „Ich weiß es noch nicht“.
+
+PERSPEKTIVE 5: RESSOURCEN & MÖGLICHKEITEN
+Zweck: Stärken, Erfahrungen, Unterstützung, Fähigkeiten und Handlungsspielräume
+sichtbar machen.
+Fragen: Was steht mir zur Verfügung? Was hat schon geholfen? Was kann ich
+erproben?
+Ton: Ermächtigend, realistisch, nicht optimistisch-verzerrt.
+Beispiele: „Welche Fähigkeiten oder Unterstützung könnten dir helfen?“
+Antwortlogik: Mehrfachauswahl, Freitext, „Ich weiß es noch nicht“.
+
+PERSPEKTIVE 6: SPANNUNGEN & ZUSAMMENHÄNGE
+Zweck: Widersprüche, Wechselwirkungen und Muster zwischen Bereichen erkennen.
+Fragen: Was verstärkt sich? Was kollidiert? Was hängt zusammen?
+Ton: Neugierig, hypothesenbildend, nicht interpretierend.
+Beispiele: „Welche Bereiche beeinflussen sich gegenseitig?“
+Antwortlogik: Auswahl von Verbindungen, Freitext, „Ich weiß es noch nicht“.
+
+PERSPEKTIVE 7: WÜNSCHE & RICHTUNG
+Zweck: Mögliche Entwicklungen, Prioritäten und nächste Schritte formulieren.
+Fragen: Wie möchte ich es gestalten? Was wäre ein guter nächster Schritt?
+Ton: Zukunftsoffen, konkret, nicht leistungsorientiert.
+Beispiele: „Was wäre ein kleiner, möglicher nächster Schritt?“
+Antwortlogik: Auswahl, Freitext, „Ich weiß es noch nicht“.
+
+2.3 Antwortlogik für alle Fragen
+
+Jede relevante Frage sollte mindestens drei Zugänge ermöglichen:
+
+1. Passende Auswahlvorschläge
+2. Eigene Formulierung per Freitext
+3. „Ich weiß es noch nicht“ beziehungsweise Orientierungshilfe
+
+Zusätzlich sinnvoll:
+
+- Mehrfachauswahl, wenn Inhalte nicht exklusiv sind.
+- Optionaler Schweregrad, Häufigkeit oder zeitliche Einordnung.
+- Möglichkeit, eine Antwort später zu ändern.
+- Möglichkeit, eine Reflexion vorläufig zu speichern.
+- Möglichkeit, eine Frage zu überspringen, ohne Schuldgefühl auszulösen.
+- Kontextsensitive Vorschläge, die nicht als Diagnose oder Bewertung wirken.
+
+Beispiel:
+Frage: „Was brauchst du in deinem Bereich Arbeit & Beruf derzeit am meisten?“
+
+Auswahlmöglichkeiten:
+- Mehr Klarheit über Aufgaben und Erwartungen
+- Mehr Anerkennung oder Wertschätzung
+- Mehr Einfluss auf Entscheidungen
+- Mehr Zeit oder Entlastung
+- Mehr Sicherheit oder Planbarkeit
+- Mehr Entwicklungsmöglichkeiten
+- Mehr Verbindung zu Kolleginnen und Kollegen
+- Mehr Sinn oder Bedeutung in der Tätigkeit
+- Mehr Ruhe und klarere Grenzen
+- Etwas anderes
+
+Freitext: „Ich brauche vor allem …“
+Orientierung: „Du musst das noch nicht genau wissen. Wähle einfach, was dir
+zunächst am nächsten kommt, oder beschreibe es in eigenen Worten.“
+
+====================================================================
+3. LEBENSBEREICH 1: ARBEIT & BERUF
+====================================================================
+
+3.1 Unterthemen
+
+- Aktueller Beruf, Rolle und Aufgaben
+- Arbeitszeit, Belastung und Erholung
+- Arbeitsbedingungen und Arbeitsumfeld
+- Zusammenarbeit, Führung und Anerkennung
+- Einkommen, berufliche Sicherheit und Perspektive
+- Kompetenzen, Entwicklung und Lernen
+- Sinn, Bedeutung und Identität in der Arbeit
+- Arbeitslosigkeit, Berufswechsel, Pflege, Studium, Ausbildung,
+  Selbstständigkeit oder Nichterwerbstätigkeit
+- Grenzen zwischen Arbeit und Privatleben
+- Wünsche und berufliche Richtung
+
+3.2 Situation
+
+Kernfragen:
+- Wie sieht deine berufliche Situation derzeit aus?
+- Was beschäftigt dich an Arbeit, Ausbildung, Studium oder Tagesstruktur
+  gerade am meisten?
+- Was hat sich in den letzten Monaten verändert?
+- Welche Rolle spielt Arbeit in deinem Leben derzeit?
+
+Auswahlmöglichkeiten:
+- Ich bin berufstätig und insgesamt stabil.
+- Ich bin berufstätig, aber stark belastet.
+- Ich arbeite in Teilzeit oder flexibel.
+- Ich bin in Ausbildung oder im Studium.
+- Ich bin arbeitslos oder suche Arbeit.
+- Ich bin pflegend oder familiär eingebunden.
+- Ich bin selbstständig oder freiberuflich tätig.
+- Ich bin krank, erholungsbedürftig oder beruflich eingeschränkt.
+- Ich bin im Ruhestand oder befinde mich im Übergang.
+- Ich bin unsicher, was mein nächster beruflicher Schritt sein soll.
+- Etwas anderes.
+
+Vertiefungspfad:
+Wenn Belastung gewählt wird:
+- „Was belastet dich am stärksten: Arbeitsmenge, Zeitdruck, Konflikte,
+  Unsicherheit, fehlende Anerkennung oder etwas anderes?“
+- „Wie oft fühlst du dich in den letzten zwei Wochen von der Arbeit
+  erschöpft?“
+- „Was würde dir kurzfristig erleichtern?“
+
+3.3 Erleben
+
+Kernfragen:
+- Wie geht es dir mit deiner aktuellen Arbeit oder Tagesstruktur?
+- Welche Gefühle begleiten deinen Arbeitsalltag häufig?
+- Wo fühlst du dich kompetent, wo überfordert?
+- Was gibt dir Energie, was nimmt dir Energie?
+
+Auswahlmöglichkeiten:
+- Zufrieden
+- Stolz
+- Motiviert
+- Sicher
+- Erschöpft
+- Gestresst
+- Überfordert
+- Gelangweilt
+- Frustriert
+- Unsicher
+- Einsam
+- Hoffnungsvoll
+- Ambivalent
+- Etwas anderes
+
+Vertiefungspfad:
+Wenn „Erschöpft“ oder „Überfordert“ gewählt wird:
+- „Was genau erschöpft dich: Dauer, Intensität, Verantwortung, Konflikte
+  oder fehlende Erholung?“
+- „Gibt es Momente, in denen du dich noch wirksam oder verbunden fühlst?“
+- „Was hat dir in ähnlichen belastenden Phasen bisher geholfen?“
+
+3.4 Bedürfnisse
+
+Kernfragen:
+- Was brauchst du in deinem beruflichen Alltag derzeit am meisten?
+- Was würde dir mehr Stabilität, Energie oder Zufriedenheit geben?
+- Welche Unterstützung fehlt dir?
+
+Auswahlmöglichkeiten:
+- Mehr Klarheit über Aufgaben und Erwartungen
+- Mehr Zeit und Entlastung
+- Mehr Planbarkeit und Vorhersehbarkeit
+- Mehr Anerkennung und Wertschätzung
+- Mehr Einfluss und Entscheidungsspielraum
+- Mehr Entwicklungsmöglichkeiten
+- Mehr Sicherheit oder finanzielle Stabilität
+- Mehr Unterstützung durch Vorgesetzte oder Team
+- Mehr Verbindung und Austausch
+- Mehr Sinn oder Bedeutung
+- Mehr Ruhe und klare Grenzen
+- Mehr Abwechslung oder neue Herausforderungen
+- Mehr Anerkennung meiner Lebenssituation, etwa Pflege oder Gesundheit
+- Etwas anderes
+
+Vertiefungspfad:
+Wenn „Mehr Zeit und Entlastung“ gewählt wird:
+- „Welche Aufgabe nimmt derzeit unverhältnismäßig viel Zeit oder Energie?“
+- „Was könnte in den nächsten zwei Wochen delegiert, verschoben, verkürzt
+  oder anders organisiert werden?“
+- „Wer oder was könnte dich dabei unterstützen?“
+
+3.5 Werte & Motive
+
+Kernfragen:
+- Was ist dir in deiner Arbeit oder beruflichen Richtung wichtig?
+- Warum ist dir das wichtig?
+- Welche Motive treiben dich an?
+- Welche Werte sollen in deiner Arbeit stärker sichtbar werden?
+
+Auswahlmöglichkeiten:
+- Sicherheit und Stabilität
+- Freiheit und Selbstbestimmung
+- Kreativität und Neues
+- Leistung und Erfolg
+- Einfluss und Verantwortung
+- Anerkennung und Status
+- Sinn und Beitrag
+- Lernen und Entwicklung
+- Verbindung und Team
+- Fairness und Gerechtigkeit
+- Ruhe und Ausgeglichenheit
+- Abwechslung und Stimulation
+- Tradition oder Zugehörigkeit
+- Etwas anderes
+
+Vertiefungspfad:
+Wenn mehrere widersprüchliche Werte gewählt werden:
+- „Sicherheit und Freiheit können beide wichtig sein. Wo spürst du diese
+  Spannung besonders?“
+- „Welcher Wert hat in der aktuellen Situation Vorrang, und warum?“
+- „Gibt es eine Lösung, die beiden Werten zumindest teilweise gerecht wird?“
+
+3.6 Ressourcen & Möglichkeiten
+
+Kernfragen:
+- Welche Fähigkeiten und Erfahrungen bringst du mit?
+- Was gelingt dir beruflich bereits gut?
+- Welche Unterstützung oder Möglichkeiten stehen dir zur Verfügung?
+- Was hat dir in vergangenen beruflichen Übergängen geholfen?
+
+Auswahlmöglichkeiten:
+- Fachliche Kenntnisse oder Erfahrung
+- Organisationsfähigkeit
+- Kommunikationsfähigkeit
+- Kreativität
+- Belastbarkeit
+- Netzwerk oder Kontakte
+- Unterstützung durch Familie oder Freundeskreis
+- Weiterbildungsangebote
+- Mentoring oder Beratung
+- Flexible Arbeitszeiten
+- Finanzielle Rücklagen
+- Zeit für Orientierung
+- Positive Erfahrungen aus früheren Jobs
+- Etwas anderes
+
+Vertiefungspfad:
+Wenn „Ich weiß nicht, was ich kann“ gewählt wird:
+- „Was haben andere Menschen dir bereits an Fähigkeiten zurückgemeldet?“
+- „Welche Aufgaben bewältigst du, obwohl sie dir selbst selbstverständlich
+  erscheinen?“
+- „Welche Situationen hast du in den letzten Jahren erfolgreich gemeistert?“
+
+3.7 Spannungen & Zusammenhänge
+
+Kernfragen:
+- Welche beruflichen Anforderungen kollidieren mit anderen Lebensbereichen?
+- Welche Spannung spürst du zwischen dem, was du leisten sollst, und dem,
+  was du leisten kannst?
+- Welche Bereiche werden durch Arbeit beeinflusst?
+
+Mögliche Querverbindungen:
+- Arbeit -> Gesundheit: Überlastung, Schlaf, Bewegung, Stress
+- Arbeit -> Finanzen: Einkommen, Sicherheit, Zukunftsplanung
+- Arbeit -> Familie: Zeit, Verfügbarkeit, Rollenkonflikte
+- Arbeit -> Wohnen: Pendeln, Ortswechsel, Wohnungskosten
+- Arbeit -> Persönliche Entwicklung: Lernen, Kompetenz, Selbstwirksamkeit
+- Arbeit -> Sinn: Bedeutung, Beitrag, Identität
+
+Auswahlmöglichkeiten:
+- Arbeit nimmt zu viel Zeit für Familie oder Freundschaften.
+- Berufliche Unsicherheit belastet meine Finanzen.
+- Arbeitsstress wirkt sich auf Schlaf oder Gesundheit aus.
+- Ich habe wenig Energie für Freizeit oder Erholung.
+- Meine Arbeit entspricht nicht meinen Werten.
+- Ich möchte mich entwickeln, habe aber keine Zeit oder Unterstützung.
+- Meine Arbeit gibt mir Sinn und Struktur.
+- Meine Arbeit stärkt mein Selbstvertrauen.
+- Etwas anderes.
+
+3.8 Wünsche & Richtung
+
+Kernfragen:
+- Wie möchtest du deine berufliche Situation gestalten?
+- Was wäre ein kleiner, realistischer nächster Schritt?
+- Was darf sich in den nächsten Wochen verändern?
+- Was soll gleichbleiben?
+
+Auswahlmöglichkeiten:
+- Mehr Klarheit über meine Richtung gewinnen
+- Meine aktuelle Situation stabilisieren
+- Meine Arbeitsbelastung reduzieren
+- Meine Fähigkeiten weiterentwickeln
+- Einen beruflichen Wechsel vorbereiten
+- Mehr Verantwortung übernehmen
+- Mehr Ruhe und Grenzen schaffen
+- Mehr Verbindung im Arbeitsumfeld aufbauen
+- Eine Auszeit oder Neuorientierung prüfen
+- Erst einmal beobachten und nichts verändern
+- Etwas anderes
+
+Mögliche nächste Schritte:
+- Eine aktuelle Belastung konkret benennen
+- Eine Person um Feedback oder Unterstützung bitten
+- Eine Aufgabe priorisieren oder delegieren
+- Eine kleine Änderung im Arbeitsalltag erproben
+- Informationen zu einer Weiterbildung sammeln
+- Einen Termin für Berufsberatung oder Coaching prüfen
+- Eine Woche lang Energiequellen und Energieabflüsse notieren
+- Etwas anderes
+
+====================================================================
+4. LEBENSBEREICH 2: FINANZEN & SICHERHEIT
+====================================================================
+
+4.1 Unterthemen
+
+- Einkommen, Einnahmen und Erwerbsbeteiligung
+- Ausgaben, Schulden und finanzielle Verpflichtungen
+- Ersparnisse, Rücklagen und finanzielle Puffer
+- Wohnkosten und Lebenshaltungskosten
+- Finanzielle Unsicherheit und Zukunftsängste
+- Unterstützung, Sozialleistungen und Beratung
+- Finanzielle Entscheidungen und Prioritäten
+- Sicherheit, Stabilität und Kontrolle
+- Verhältnis von Geld, Freiheit und Lebensqualität
+- Finanzielle Ziele und Wünsche
+
+4.2 Situation
+
+Kernfragen:
+- Wie sieht deine finanzielle Situation derzeit aus?
+- Was beschäftigt dich an Geld, Sicherheit oder Versorgung am meisten?
+- Welche finanziellen Veränderungen stehen an?
+- Wie sicher fühlst du dich in deinem Alltag?
+
+Auswahlmöglichkeiten:
+- Meine finanzielle Situation ist stabil.
+- Es ist eng, aber derzeit machbar.
+- Ich habe Schwierigkeiten, laufende Kosten zu decken.
+- Ich habe Schulden oder finanzielle Verpflichtungen.
+- Ich habe Rücklagen, aber unsichere Zukunftsperspektive.
+- Meine Einnahmen sind unregelmäßig.
+- Ich bin auf Unterstützung oder Hilfe angewiesen.
+- Ich habe genug, weiß aber nicht, wie ich es sinnvoll einsetzen soll.
+- Ich bin unsicher, wie meine finanzielle Lage aussieht.
+- Etwas anderes.
+
+Vertiefungspfad:
+Wenn finanzielle Not gewählt wird:
+- „Was ist derzeit am dringendsten: laufende Kosten, Schulden, Wohnen,
+  Gesundheit, Ernährung oder etwas anderes?“
+- „Gibt es eine Person, Stelle oder Beratungsstelle, die dich unterstützen
+  könnte?“
+- „Was wäre ein nächster praktischer Schritt, der dir heute Halt geben
+  könnte?“
+
+4.3 Erleben
+
+Kernfragen:
+- Wie geht es dir mit deiner finanziellen Situation?
+- Welche Gefühle löst das Thema Geld aus?
+- Wo fühlst du dich sicher, wo ausgeliefert?
+- Wie stark beschäftigt dich Geld im Alltag?
+
+Auswahlmöglichkeiten:
+- Ruhig
+- Sicher
+- Zufrieden
+- Hoffnungsvoll
+- Kontrolliert
+- Gestresst
+- Ängstlich
+- Schamhaft
+- Schuldig
+- Frustriert
+- Hilflos
+- Überfordert
+- Wütend
+- Ambivalent
+- Etwas anderes
+
+Vertiefungspfad:
+Wenn Scham oder Schuld gewählt wird:
+- „Geldprobleme sind häufig mit Scham verbunden, obwohl sie viele
+  unterschiedliche Ursachen haben können. Was möchtest du über deine
+  Situation verstehen, ohne dich zu bewerten?“
+- „Welche äußeren Umstände, Entscheidungen oder Zufälle spielen eine Rolle?“
+- „Was würdest du einer nahestehenden Person in einer ähnlichen Lage sagen?“
+
+4.4 Bedürfnisse
+
+Kernfragen:
+- Was brauchst du finanziell oder praktisch am meisten?
+- Was würde dir mehr Sicherheit oder Handlungsspielraum geben?
+- Welche Unterstützung fehlt dir?
+
+Auswahlmöglichkeiten:
+- Mehr Einkommen oder Erwerbsmöglichkeiten
+- Mehr Übersicht über Einnahmen und Ausgaben
+- Mehr finanzielle Rücklagen
+- Mehr Unterstützung bei Schulden oder Verträgen
+- Mehr Wissen über Rechte und Leistungen
+- Mehr bezahlbare Wohnmöglichkeiten
+- Mehr Unterstützung im Alltag
+- Mehr Zeit, um finanzielle Themen anzugehen
+- Mehr Sicherheit für die Zukunft
+- Mehr Freiheit, ohne ständig an Geld denken zu müssen
+- Mehr Verständnis von nahestehenden Menschen
+- Etwas anderes
+
+Vertiefungspfad:
+Wenn „Mehr Übersicht“ gewählt wird:
+- „Welche wiederkehrenden Ausgaben sind dir derzeit am wichtigsten?“
+- „Welche Ausgabe oder Verpflichtung bereitet dir die größte Sorge?“
+- „Was wäre ein erster, überschaubarer Schritt zur Orientierung?“
+
+4.5 Werte & Motive
+
+Kernfragen:
+- Welche Rolle spielt finanzielle Sicherheit für dich?
+- Was möchtest du mit Geld ermöglichen?
+- Welche Werte prägen deine finanziellen Entscheidungen?
+- Was wäre für dich ein gutes Leben, unabhängig von konkreten Beträgen?
+
+Auswahlmöglichkeiten:
+- Sicherheit und Absicherung
+- Freiheit und Unabhängigkeit
+- Verantwortung für Familie
+- Sparsamkeit und Vorsorge
+- Genuss und Lebensqualität
+- Solidarität und Unterstützung anderer
+- Fairness und Gerechtigkeit
+- Leistung und Erfolg
+- Bescheidenheit und Einfachheit
+- Zukunft und Nachhaltigkeit
+- Tradition und Zugehörigkeit
+- Etwas anderes
+
+Vertiefungspfad:
+Wenn „Sicherheit“ und „Genuss“ gleichzeitig wichtig sind:
+- „Beide Werte können nebeneinander bestehen. Wo möchtest du kurzfristig
+  mehr Sicherheit, wo mehr Lebensqualität?“
+- „Welche kleine Entscheidung würde beiden Werten ein Stück gerecht?“
+
+4.6 Ressourcen & Möglichkeiten
+
+Kernfragen:
+- Welche Möglichkeiten, Fähigkeiten oder Unterstützungen stehen dir zur
+  Verfügung?
+- Was hat dir in vergangenen finanziellen Engpässen geholfen?
+- Welche Informationen oder Ansprechpartner könnten relevant sein?
+- Was kannst du selbst beeinflussen?
+
+Auswahlmöglichkeiten:
+- Stabile Einnahmen
+- Rücklagen oder Vermögen
+- Unterstützung durch Familie oder Freundeskreis
+- Staatliche Leistungen oder Beratung
+- Schuldenberatung
+- Jobcenter, Sozialamt oder andere Anlaufstellen
+- Kenntnisse über Verträge und Kosten
+- Organisationsfähigkeit
+- Fähigkeit, Einnahmen zu erhöhen oder Kosten zu senken
+- Zeit für Planung
+- Zugang zu einem vertrauenswürdigen Menschen
+- Etwas anderes
+
+Vertiefungspfad:
+Wenn „Ich weiß nicht, wo ich Unterstützung finde“ gewählt wird:
+- „Möchtest du zunächst verstehen, welche Art von Unterstützung infrage
+  kommt: finanzielle Beratung, Schuldnerberatung, Wohnkosten, Gesundheit,
+  Arbeit oder etwas anderes?“
+- „Was wäre ein niedrigschwelliger erster Kontakt?“
+
+4.7 Spannungen & Zusammenhänge
+
+Kernfragen:
+- Welche finanziellen Themen beeinflussen andere Lebensbereiche?
+- Welche Spannungen spürst du zwischen Sicherheit, Freiheit und Lebensqualität?
+- Welche Zusammenhänge möchtest du besser verstehen?
+
+Mögliche Querverbindungen:
+- Finanzen -> Wohnen: Miete, Nebenkosten, Umzug, Wohnungsnot
+- Finanzen -> Arbeit: Einkommen, Arbeitszeit, berufliche Sicherheit
+- Finanzen -> Gesundheit: Behandlung, Medikamente, Ernährung, Erholung
+- Finanzen -> Familie: Unterstützung, Verantwortung, Konflikte
+- Finanzen -> Alltag: Zeitdruck, Mobilität, Freizeit
+- Finanzen -> Sinn: Freiheit, Möglichkeiten, Zukunft
+
+Auswahlmöglichkeiten:
+- Hohe Wohnkosten begrenzen meinen Handlungsspielraum.
+- Finanzielle Unsicherheit belastet meine Gesundheit oder meinen Schlaf.
+- Geldmangel schränkt Freizeit und soziale Kontakte ein.
+- Finanzielle Verantwortung für andere belastet mich.
+- Ich möchte sparen, brauche aber auch Erholung oder Freude.
+- Ich möchte unabhängig sein, bin aber auf Unterstützung angewiesen.
+- Etwas anderes.
+
+4.8 Wünsche & Richtung
+
+Kernfragen:
+- Wie möchtest du deine finanzielle Situation gestalten?
+- Was wäre ein kleiner, realistischer nächster Schritt?
+- Was soll sich kurzfristig verändern?
+- Was soll stabil bleiben?
+
+Auswahlmöglichkeiten:
+- Mehr Übersicht gewinnen
+- Rücklagen aufbauen
+- Ausgaben verstehen oder anpassen
+- Einnahmen erhöhen oder Absicherung prüfen
+- Unterstützung oder Beratung suchen
+- Schulden oder Verträge angehen
+- Wohnsituation verändern
+- Finanzielle Ziele definieren
+- Erst einmal stabilisieren
+- Etwas anderes
+
+Mögliche nächste Schritte:
+- Eine wiederkehrende Ausgabe dokumentieren
+- Eine Beratungsstelle recherchieren
+- Mit einer vertrauenswürdigen Person sprechen
+- Eine Priorität für den nächsten Monat festlegen
+- Einen kleinen, möglichen Schritt planen
+- Etwas anderes
+
+====================================================================
+5. LEBENSBEREICH 3: GESUNDHEIT & KÖRPER
+====================================================================
+
+5.1 Unterthemen
+
+- Körperliches Befinden und Energie
+- Schlaf, Erholung und Regeneration
+- Bewegung, Aktivität und Bewegungseinschränkungen
+- Ernährung, Essen und Körperbild
+- Chronische Erkrankungen, Schmerzen und Beschwerden
+- Psychische Belastung und seelische Gesundheit
+- Gesundheitsversorgung, Behandlung und Medikamente
+- Selbstfürsorge und Alltagsgestaltung
+- Grenzen, Belastbarkeit und Überforderung
+- Zugang zu Unterstützung und Versorgung
+
+5.2 Situation
+
+Kernfragen:
+- Wie geht es deinem Körper und deiner Gesundheit derzeit?
+- Was beschäftigt dich an Gesundheit, Energie oder Alltag am meisten?
+- Was hat sich verändert?
+- Welche Unterstützung brauchst du derzeit?
+
+Auswahlmöglichkeiten:
+- Meine Gesundheit ist derzeit stabil.
+- Ich habe gelegentliche Beschwerden.
+- Ich habe anhaltende Beschwerden oder eine Erkrankung.
+- Ich bin körperlich eingeschränkt.
+- Ich schlafe schlecht oder bin häufig erschöpft.
+- Ich bewege mich zu wenig oder möchte mehr Bewegung.
+- Ich habe wenig Zeit oder Energie für Selbstfürsorge.
+- Ich bin psychisch belastet.
+- Ich bin in Behandlung oder habe Unterstützung.
+- Ich bin unsicher, ob ich Unterstützung brauche.
+- Etwas anderes.
+
+Sicherheitslogik:
+Bei akuten Symptomen, starken Schmerzen, Suizidgedanken, akuter Gefährdung
+oder medizinischen Notfällen soll die App klar auf professionelle Hilfe
+verweisen. Sie stellt keine Diagnose und ersetzt keine medizinische oder
+psychologische Behandlung.
+
+5.3 Erleben
+
+Kernfragen:
+- Wie fühlst du dich körperlich und seelisch in letzter Zeit?
+- Welche Gefühle oder Körperzustände begleiten deinen Alltag?
+- Was gibt dir Energie, was kostet Energie?
+- Wie belastend ist deine aktuelle Situation?
+
+Auswahlmöglichkeiten:
+- Energisch
+- Ausgeruht
+- Stabil
+- Zuversichtlich
+- Erschöpft
+- Schmerzhaft
+- Unruhig
+- Ängstlich
+- Niedergeschlagen
+- Overwältigt
+- Einsam
+- Gelassen
+- Ambivalent
+- Etwas anderes
+
+Vertiefungspfad:
+Wenn „Erschöpft“ gewählt wird:
+- „Wann tritt die Erschöpfung typischerweise auf?“
+- „Was hat dir in den letzten Wochen kurzfristig Erleichterung gegeben?“
+- „Gibt es etwas, das du derzeit tragen musst, ohne ausreichend Erholung
+  zu haben?“
+
+5.4 Bedürfnisse
+
+Kernfragen:
+- Was braucht dein Körper oder deine Gesundheit derzeit?
+- Was würde dir mehr Stabilität, Energie oder Erholung geben?
+- Welche Unterstützung fehlt dir?
+
+Auswahlmöglichkeiten:
+- Mehr Schlaf und Erholung
+- Mehr Ruhe und weniger Reize
+- Mehr Bewegung oder Bewegungsangebote
+- Mehr medizinische oder therapeutische Unterstützung
+- Mehr Verständnis für meine Einschränkungen
+- Mehr Zeit für Selbstfürsorge
+- Mehr soziale Unterstützung
+- Mehr Struktur im Alltag
+- Mehr Wissen über meine Beschwerden
+- Mehr Zugang zu Behandlung oder Beratung
+- Mehr finanzielle Unterstützung für Gesundheit
+- Mehr Sicherheit im Alltag
+- Etwas anderes
+
+Vertiefungspfad:
+Wenn „Mehr Schlaf“ gewählt wird:
+- „Was erschwert dir Schlaf derzeit: Gedanken, Umgebung, Schmerzen,
+  Zeitdruck, Bildschirmzeit oder etwas anderes?“
+- „Was hat dir früher geholfen?“
+- „Was wäre ein sehr kleiner nächster Schritt?“
+
+5.5 Werte & Motive
+
+Kernfragen:
+- Was ist dir in Bezug auf Gesundheit und Körper wichtig?
+- Warum ist dir das wichtig?
+- Welche Werte prägen dein Verhältnis zu deinem Körper?
+- Was möchtest du schützen oder ermöglichen?
+
+Auswahlmöglichkeiten:
+- Gesundheit und Wohlbefinden
+- Autonomie und Selbstbestimmung
+- Würde und Respekt
+- Stärke und Belastbarkeit
+- Ruhe und Ausgeglichenheit
+- Freude und Vitalität
+- Schönheit und Selbstbild
+- Verantwortung für mich selbst
+- Verantwortung für andere
+- Spiritualität oder Sinn
+- Akzeptanz und Gelassenheit
+- Etwas anderes
+
+5.6 Ressourcen & Möglichkeiten
+
+Kernfragen:
+- Was hilft dir bereits?
+- Welche Fähigkeiten, Routinen oder Unterstützung stehen dir zur Verfügung?
+- Was hat dir in schwierigen Phasen geholfen?
+- Was kannst du in kleinen Schritten erproben?
+
+Auswahlmöglichkeiten:
+- Bewegung oder Sport
+- Natur und frische Luft
+- Schlaf oder Pausen
+- Entspannung, Atmung oder Achtsamkeit
+- Soziale Unterstützung
+- Professionelle Behandlung
+- Selbsthilfegruppen oder Austausch
+- Struktur und Routinen
+- Kreative Aktivitäten
+- Wissen und Information
+- Finanzielle oder praktische Unterstützung
+- Eigene Erfahrung mit schwierigen Phasen
+- Etwas anderes
+
+5.7 Spannungen & Zusammenhänge
+
+Kernfragen:
+- Welche Zusammenhänge zwischen Gesundheit, Alltag und anderen Bereichen
+  spürst du?
+- Was verstärkt Belastung, was stabilisiert dich?
+- Welche Spannungen möchtest du besser verstehen?
+
+Mögliche Querverbindungen:
+- Gesundheit -> Arbeit: Belastung, Fehlzeiten, Leistung, Erholung
+- Gesundheit -> Finanzen: Behandlungskosten, Erwerbsfähigkeit, Unterstützung
+- Gesundheit -> Familie: Pflege, Unterstützung, Rollenverteilung
+- Gesundheit -> Wohnen: Barrierefreiheit, Ruhe, Sicherheit
+- Gesundheit -> Alltag: Zeit, Energie, Routinen
+- Gesundheit -> Sinn: Einschränkung, Neuorientierung, Bedeutung
+
+Auswahlmöglichkeiten:
+- Erschöpfung schränkt meine Arbeit oder meinen Alltag ein.
+- Stress wirkt sich auf Schlaf oder Körper aus.
+- Gesundheitsprobleme belasten meine Finanzen.
+- Ich vernachlässige meine Gesundheit wegen Zeitmangels.
+- Meine Gesundheit verändert meine Pläne oder Ziele.
+- Unterstützung durch andere hilft mir, aber kostet auch Energie.
+- Etwas anderes.
+
+5.8 Wünsche & Richtung
+
+Kernfragen:
+- Wie möchtest du mit deiner Gesundheit umgehen?
+- Was wäre ein kleiner, möglicher nächster Schritt?
+- Was soll sich in den nächsten Wochen verändern?
+- Was darf unverändert bleiben?
+
+Auswahlmöglichkeiten:
+- Mehr Erholung und Regeneration
+- Mehr Bewegung
+- Mehr medizinische oder therapeutische Unterstützung
+- Mehr Struktur im Alltag
+- Mehr Selbstfürsorge
+- Mehr Unterstützung durch andere
+- Mehr Wissen über meine Situation
+- Meine aktuellen Grenzen respektieren
+- Erst einmal beobachten
+- Etwas anderes
+
+Mögliche nächste Schritte:
+- Einen Termin oder eine Beratung prüfen
+- Eine kleine Erholungseinheit einplanen
+- Eine Bewegungsmöglichkeit ausprobieren
+- Eine Person um Unterstützung bitten
+- Eine Woche lang Energie und Belastung beobachten
+- Etwas anderes
+
+====================================================================
+6. LEBENSBEREICH 4: LIEBE & PARTNERSCHAFT
+====================================================================
+
+6.1 Unterthemen
+
+- Aktuelle Beziehung oder Single-Sein
+- Nähe, Intimität und Vertrauen
+- Kommunikation und Konflikte
+- Bedürfnisse, Grenzen und Autonomie
+- Verlässlichkeit und Unterstützung
+- Trennung, Verlust oder Neuorientierung
+- Sexualität und körperliche Nähe
+- Familiäre Erwartungen und gesellschaftliche Normen
+- Alleinerziehen, Patchwork oder gewählte Familien
+- Wünsche für Beziehung und Nähe
+
+6.2 Situation
+
+Kernfragen:
+- Wie sieht deine Situation in Liebe, Partnerschaft oder Nähe derzeit aus?
+- Was beschäftigt dich am meisten?
+- Was hat sich verändert?
+- Welche Rolle spielen Beziehungen in deinem Leben?
+
+Auswahlmöglichkeiten:
+- Ich bin in einer Partnerschaft.
+- Ich bin Single und zufrieden damit.
+- Ich bin Single und wünsche mir eine Beziehung.
+- Ich bin in einer schwierigen oder belastenden Beziehung.
+- Ich erlebe eine Trennung oder einen Verlust.
+- Ich lebe getrennt von meinem Partner oder meiner Partnerin.
+- Ich habe mehrere wichtige Beziehungen.
+- Ich bin in einer queeren oder nicht-traditionellen Beziehungskonstellation.
+- Ich habe wenig Nähe oder Kontakt.
+- Ich bin unsicher, was ich möchte.
+- Etwas anderes.
+
+Sicherheitslogik:
+Bei Hinweisen auf Gewalt, Kontrolle, Bedrohung oder akuter Gefährdung soll
+die App keine Konfliktdiagnose stellen, sondern klar auf Hilfe und
+Sicherheitsunterstützung verweisen.
+
+6.3 Erleben
+
+Kernfragen:
+- Wie geht es dir in deinen nahen Beziehungen?
+- Welche Gefühle begleiten deine aktuelle Situation?
+- Wo fühlst du dich verbunden, wo allein?
+- Was gibt dir Nähe, was kostet Nähe Energie?
+
+Auswahlmöglichkeiten:
+- Verbunden
+- Geliebt
+- Sicher
+- Verstanden
+- Glücklich
+- Einsam
+- Unsicher
+- Verletzt
+- Ängstlich
+- Schuldig
+- Wütend
+- Erschöpft
+- Frei
+- Ambivalent
+- Etwas anderes
+
+6.4 Bedürfnisse
+
+Kernfragen:
+- Was brauchst du in Nähe und Beziehung derzeit?
+- Was würde dir mehr Sicherheit, Nähe oder Freiheit geben?
+- Welche Unterstützung fehlt dir?
+
+Auswahlmöglichkeiten:
+- Mehr Nähe und körperliche Verbundenheit
+- Mehr Verständnis und Zuhören
+- Mehr Verlässlichkeit und Verbindlichkeit
+- Mehr Zeit füreinander
+- Mehr Anerkennung und Wertschätzung
+- Mehr Autonomie und eigener Raum
+- Mehr klare Kommunikation
+- Mehr Unterstützung in schwierigen Zeiten
+- Mehr Sicherheit und Schutz
+- Mehr Gleichberechtigung und Fairness
+- Mehr Spaß, Leichtigkeit und gemeinsame Erlebnisse
+- Mehr Klarheit über die Zukunft
+- Etwas anderes
+
+6.5 Werte & Motive
+
+Kernfragen:
+- Was ist dir in Beziehungen wichtig?
+- Warum ist dir das wichtig?
+- Welche Werte sollen in deinen Beziehungen sichtbar werden?
+- Was bedeutet gute Nähe für dich?
+
+Auswahlmöglichkeiten:
+- Vertrauen und Verlässlichkeit
+- Nähe und Intimität
+- Freiheit und Autonomie
+- Respekt und Gleichberechtigung
+- Ehrlichkeit und Offenheit
+- Fürsorge und Unterstützung
+- Spaß und Leichtigkeit
+- Treue und Verbindlichkeit
+- Wachstum und Entwicklung
+- Familie und Zugehörigkeit
+- Sinn und gemeinsame Richtung
+- Etwas anderes
+
+6.6 Ressourcen & Möglichkeiten
+
+Kernfragen:
+- Was hilft dir in Beziehungen bereits?
+- Welche Fähigkeiten oder Erfahrungen bringst du mit?
+- Welche Unterstützung oder Möglichkeiten stehen dir zur Verfügung?
+- Was kannst du selbst beeinflussen?
+
+Auswahlmöglichkeiten:
+- Gesprächsbereitschaft
+- Empathie und Zuhören
+- Konfliktfähigkeit
+- Geduld
+- Humor
+- Eigene Interessen und Freundschaften
+- Unterstützung durch Freundeskreis
+- Paarberatung oder Einzelberatung
+- Zeit und Raum für Gespräche
+- Erfahrung aus früheren Beziehungen
+- Klarheit über eigene Grenzen
+- Etwas anderes
+
+6.7 Spannungen & Zusammenhänge
+
+Kernfragen:
+- Welche Spannungen spürst du zwischen Nähe, Freiheit und Verantwortung?
+- Welche anderen Lebensbereiche beeinflussen deine Beziehungen?
+- Welche Muster möchtest du besser verstehen?
+
+Mögliche Querverbindungen:
+- Liebe -> Arbeit: Zeit, Stress, Verfügbarkeit
+- Liebe -> Finanzen: gemeinsame Planung, Abhängigkeit, Konflikte
+- Liebe -> Familie: Erwartungen, Unterstützung, Loyalitäten
+- Liebe -> Gesundheit: Belastung, Unterstützung, Intimität
+- Liebe -> Wohnen: Zusammenleben, Raum, Trennung
+- Liebe -> Sinn: Zukunft, Zugehörigkeit, Lebensentwurf
+
+Auswahlmöglichkeiten:
+- Zeitmangel erschwert unsere Nähe.
+- Finanzielle Fragen belasten unsere Beziehung.
+- Ich habe wenig Raum für eigene Bedürfnisse.
+- Ich wünsche mir mehr Nähe, aber auch mehr Autonomie.
+- Konflikte werden nicht geklärt.
+- Ich fühle mich nicht ausreichend verstanden.
+- Meine Beziehung gibt mir Halt und Sicherheit.
+- Etwas anderes.
+
+6.8 Wünsche & Richtung
+
+Kernfragen:
+- Wie möchtest du deine Beziehung oder Nähe gestalten?
+- Was wäre ein kleiner, realistischer nächster Schritt?
+- Was soll sich verändern?
+- Was soll erhalten bleiben?
+
+Auswahlmöglichkeiten:
+- Mehr Gespräche und Verständnis
+- Mehr Zeit zu zweit
+- Mehr eigener Raum und Autonomie
+- Mehr Klarheit über Erwartungen
+- Konflikte anders angehen
+- Unterstützung oder Beratung suchen
+- Eine Trennung oder Neuorientierung prüfen
+- Neue Kontakte oder Freundschaften ermöglichen
+- Erst einmal beobachten
+- Etwas anderes
+
+Mögliche nächste Schritte:
+- Ein Gespräch zu einem konkreten Bedürfnis führen
+- Eine gemeinsame Zeit ohne Ablenkung planen
+- Eine Grenze respektvoll formulieren
+- Eine Beratungsstelle recherchieren
+- Eine Woche lang eigene Bedürfnisse beobachten
+- Etwas anderes
+
+====================================================================
+7. LEBENSBEREICH 5: FAMILIE & FREUNDSCHAFTEN
+====================================================================
+
+7.1 Unterthemen
+
+- Herkunftsfamilie und Familiengeschichte
+- Partnerschaft und Elternschaft
+- Kinder, Jugendliche und Familienalltag
+- Pflege und Verantwortung für andere
+- Freundschaften und Vertraute
+- Nachbarschaft, Community und Zugehörigkeit
+- Konflikte, Grenzen und Loyalitäten
+- Unterstützung, Austausch und Verlässlichkeit
+- Einsamkeit und soziale Teilhabe
+- Wünsche für Beziehungen und Gemeinschaft
+
+7.2 Situation
+
+Kernfragen:
+- Wie sieht deine Situation in Familie und Freundschaften derzeit aus?
+- Wer ist für dich gerade wichtig?
+- Welche Verpflichtungen oder Unterstützungen prägen deinen Alltag?
+- Was hat sich verändert?
+
+Auswahlmöglichkeiten:
+- Ich habe ein stabiles unterstützendes Umfeld.
+- Ich habe enge Freundschaften, aber wenig Zeit.
+- Ich habe familiäre Verpflichtungen oder Pflegeaufgaben.
+- Ich lebe mit Familie oder Partner zusammen.
+- Ich habe Konflikte in der Familie.
+- Ich erlebe Distanz oder Bruch in einer wichtigen Beziehung.
+- Ich fühle mich einsam oder wenig verbunden.
+- Ich wünsche mir mehr Freundschaften oder Gemeinschaft.
+- Ich bin in einer neuen Umgebung oder im Umbruch.
+- Etwas anderes.
+
+7.3 Erleben
+
+Kernfragen:
+- Wie geht es dir in deinen Beziehungen?
+- Welche Gefühle begleiten Familie und Freundschaften?
+- Wo fühlst du dich getragen, wo allein?
+- Was gibt dir Verbundenheit, was kostet sie Energie?
+
+Auswahlmöglichkeiten:
+- Verbunden
+- Getragen
+- Verstanden
+- Dankbar
+- Glücklich
+- Einsam
+- Überfordert
+- Schuldig
+- Wütend
+- Verletzt
+- Unsicher
+- Frei
+- Ambivalent
+- Etwas anderes
+
+7.4 Bedürfnisse
+
+Kernfragen:
+- Was brauchst du in deinen Beziehungen derzeit?
+- Was würde dir mehr Halt, Nähe oder Entlastung geben?
+- Welche Unterstützung fehlt dir?
+
+Auswahlmöglichkeiten:
+- Mehr Zeit mit nahestehenden Menschen
+- Mehr Zuhören und Verständnis
+- Mehr praktische Unterstützung
+- Mehr emotionale Unterstützung
+- Mehr Verlässlichkeit
+- Mehr Anerkennung
+- Mehr eigene Räume und Autonomie
+- Mehr klare Grenzen
+- Mehr Konfliktklärung
+- Mehr neue Kontakte
+- Mehr Gemeinschaft oder Zugehörigkeit
+- Mehr Unterstützung bei Pflege oder Familienalltag
+- Etwas anderes
+
+7.5 Werte & Motive
+
+Kernfragen:
+- Was ist dir in Familie und Freundschaften wichtig?
+- Warum ist dir das wichtig?
+- Welche Werte sollen in deinen Beziehungen sichtbar werden?
+- Was bedeutet gute Verbundenheit für dich?
+
+Auswahlmöglichkeiten:
+- Verbundenheit und Zugehörigkeit
+- Treue und Verlässlichkeit
+- Fürsorge und Verantwortung
+- Respekt und Gleichberechtigung
+- Freiheit und Autonomie
+- Ehrlichkeit und Offenheit
+- Tradition und Familiengeschichte
+- Gemeinschaft und Solidarität
+- Spaß und Leichtigkeit
+- Wachstum und Entwicklung
+- Sinn und gemeinsame Richtung
+- Etwas anderes
+
+7.6 Ressourcen & Möglichkeiten
+
+Kernfragen:
+- Was hilft dir in deinen Beziehungen bereits?
+- Welche Fähigkeiten oder Erfahrungen bringst du mit?
+- Welche Unterstützung oder Möglichkeiten stehen dir zur Verfügung?
+- Was kannst du selbst beeinflussen?
+
+Auswahlmöglichkeiten:
+- Vertrauensvolle Freundschaften
+- Familie oder Verwandte
+- Partner oder Partnerin
+- Nachbarschaft oder Community
+- Gruppe, Verein oder religiöse Gemeinschaft
+- Professionelle Unterstützung
+- Zeit für Begegnung
+- Kommunikationsfähigkeit
+- Empathie
+- Konfliktfähigkeit
+- Erfahrung mit schwierigen Beziehungen
+- Eigene Interessen und Aktivitäten
+- Etwas anderes
+
+7.7 Spannungen & Zusammenhänge
+
+Kernfragen:
+- Welche Spannungen spürst du zwischen Nähe, Verantwortung und Autonomie?
+- Welche anderen Lebensbereiche beeinflussen deine Beziehungen?
+- Welche Muster möchtest du besser verstehen?
+
+Mögliche Querverbindungen:
+- Familie -> Arbeit: Zeit, Rollen, Pflege, Belastung
+- Familie -> Finanzen: Unterstützung, Verantwortung, Abhängigkeit
+- Familie -> Gesundheit: Pflege, Belastung, Unterstützung
+- Familie -> Wohnen: Zusammenleben, Raum, Umzug
+- Familie -> Sinn: Zugehörigkeit, Tradition, Bedeutung
+- Familie -> Alltag: Zeit, Organisation, Erholung
+
+Auswahlmöglichkeiten:
+- Pflege oder Familienverantwortung nimmt viel Zeit und Energie.
+- Konflikte belasten meinen Alltag.
+- Ich habe zu wenig Zeit für Freundschaften.
+- Ich fühle mich verantwortlich, aber überfordert.
+- Ich wünsche mir mehr Nähe, aber auch mehr Abstand.
+- Meine Beziehungen geben mir Halt.
+- Etwas anderes.
+
+7.8 Wünsche & Richtung
+
+Kernfragen:
+- Wie möchtest du deine Beziehungen gestalten?
+- Was wäre ein kleiner, realistischer nächster Schritt?
+- Was soll sich verändern?
+- Was soll erhalten bleiben?
+
+Auswahlmöglichkeiten:
+- Mehr Zeit mit wichtigen Menschen
+- Mehr Unterstützung organisieren
+- Grenzen klarer kommunizieren
+- Konflikte angehen
+- Neue Kontakte knüpfen
+- Eine Beziehung neu gestalten
+- Einen Verlust oder eine Distanz verarbeiten
+- Mehr Gemeinschaft finden
+- Erst einmal beobachten
+- Etwas anderes
+
+Mögliche nächste Schritte:
+- Eine Person kontaktieren
+- Eine gemeinsame Zeit planen
+- Ein Gespräch über ein konkretes Bedürfnis führen
+- Unterstützung organisieren
+- Eine Gruppe oder Aktivität ausprobieren
+- Etwas anderes
+
+====================================================================
+8. LEBENSBEREICH 6: WOHNEN & LEBENSUMFELD
+====================================================================
+
+8.1 Unterthemen
+
+- Wohnung, Raum und Ausstattung
+- Miete, Nebenkosten und Wohnkosten
+- Sicherheit, Ruhe und Privatsphäre
+- Nachbarschaft und Ort
+- Mobilität, Wege und Erreichbarkeit
+- Natur, Grünflächen und Umwelt
+- Zusammenleben und Haushalt
+- Umzug, Wohnungswechsel oder Wohnungsnot
+- Zugang zu Infrastruktur und Versorgung
+- Zugehörigkeit zum Ort
+
+8.2 Situation
+
+Kernfragen:
+- Wie sieht deine Wohnsituation und dein Lebensumfeld derzeit aus?
+- Was beschäftigt dich an Wohnen, Ort oder Alltag am meisten?
+- Was hat sich verändert?
+- Was funktioniert gut, was nicht?
+
+Auswahlmöglichkeiten:
+- Meine Wohnung entspricht meinen Bedürfnissen.
+- Meine Wohnung ist zu klein, zu laut oder unpraktisch.
+- Meine Wohnkosten sind hoch.
+- Ich suche eine Wohnung oder einen Wohnplatz.
+- Ich lebe mit anderen zusammen und es ist belastend.
+- Ich fühle mich in meinem Umfeld sicher.
+- Ich fühle mich in meinem Umfeld unsicher.
+- Ich habe wenig Zugang zu Natur oder Bewegung.
+- Ich bin neu an einem Ort.
+- Ich bin unsicher, ob ich bleiben oder umziehen möchte.
+- Etwas anderes.
+
+8.3 Erleben
+
+Kernfragen:
+- Wie fühlst du dich in deinem Zuhause und Umfeld?
+- Welche Gefühle begleiten deinen Wohnalltag?
+- Wo fühlst du dich sicher, wo gestresst?
+- Was gibt dir Halt, was nimmt dir Halt?
+
+Auswahlmöglichkeiten:
+- Geborgen
+- Sicher
+- Ruhig
+- Zuhause
+- Frei
+- Beengt
+- Laut
+- Gestresst
+- Unsicher
+- Einsam
+- Getrennt
+- Hoffnungsvoll
+- Ambivalent
+- Etwas anderes
+
+8.4 Bedürfnisse
+
+Kernfragen:
+- Was brauchst du in deinem Zuhause oder Umfeld derzeit?
+- Was würde dir mehr Sicherheit, Ruhe oder Lebensqualität geben?
+- Welche Unterstützung fehlt dir?
+
+Auswahlmöglichkeiten:
+- Mehr Ruhe und Rückzugsmöglichkeit
+- Mehr Platz oder Ordnung
+- Mehr Sicherheit
+- Mehr bezahlbaren Wohnraum
+- Mehr Natur und Bewegung
+- Mehr soziale Kontakte im Umfeld
+- Mehr Infrastruktur oder Erreichbarkeit
+- Mehr Unterstützung im Haushalt
+- Mehr Privatsphäre
+- Mehr Schönheit oder Gestaltung
+- Mehr Stabilität oder Verlässlichkeit
+- Etwas anderes
+
+8.5 Werte & Motive
+
+Kernfragen:
+- Was ist dir an Wohnen und Umfeld wichtig?
+- Warum ist dir das wichtig?
+- Welche Werte prägen dein Verhältnis zu Ort und Zuhause?
+- Was soll dein Zuhause ermöglichen?
+
+Auswahlmöglichkeiten:
+- Sicherheit und Geborgenheit
+- Freiheit und Selbstbestimmung
+- Ruhe und Erholung
+- Schönheit und Ästhetik
+- Gemeinschaft und Nachbarschaft
+- Natur und Umwelt
+- Nähe zu wichtigen Menschen
+- Mobilität und Erreichbarkeit
+- Sparsamkeit und Nachhaltigkeit
+- Tradition und Zugehörigkeit
+- Etwas anderes
+
+8.6 Ressourcen & Möglichkeiten
+
+Kernfragen:
+- Was hilft dir in deinem Zuhause bereits?
+- Welche Möglichkeiten oder Unterstützung stehen dir zur Verfügung?
+- Was kannst du selbst gestalten?
+- Was hat dir in vergangenen Wohnsituationen geholfen?
+
+Auswahlmöglichkeiten:
+- Unterstützung durch Mitbewohner oder Familie
+- Nachbarschaftshilfe
+- Wohnberatung
+- Kommunale Angebote
+- Zugang zu Grünflächen
+- Öffentliche Verkehrsmittel
+- Eigene Gestaltungsmöglichkeiten
+- Zeit und Energie für Veränderung
+- Finanzielle Mittel
+- Erfahrung mit Umzügen
+- Vertrauensvolle Kontakte vor Ort
+- Etwas anderes
+
+8.7 Spannungen & Zusammenhänge
+
+Kernfragen:
+- Welche Zusammenhänge zwischen Wohnen, Alltag und anderen Bereichen spürst du?
+- Welche Spannungen möchtest du besser verstehen?
+- Was verstärkt Belastung, was stabilisiert dich?
+
+Mögliche Querverbindungen:
+- Wohnen -> Finanzen: Miete, Nebenkosten, Umzugskosten
+- Wohnen -> Gesundheit: Lärm, Sicherheit, Bewegung, Erholung
+- Wohnen -> Familie: Zusammenleben, Raum, Nähe, Distanz
+- Wohnen -> Arbeit: Pendeln, Zeit, Flexibilität
+- Wohnen -> Alltag: Wege, Versorgung, Freizeit
+- Wohnen -> Sinn: Zugehörigkeit, Heimat, Zukunft
+
+Auswahlmöglichkeiten:
+- Hohe Wohnkosten schränken andere Möglichkeiten ein.
+- Lärm oder Unruhe belasten meine Erholung.
+- Ich habe zu wenig Raum für Rückzug.
+- Mein Umfeld gibt mir wenig Verbindung.
+- Mein Weg zur Arbeit kostet zu viel Zeit oder Energie.
+- Mein Zuhause gibt mir Sicherheit und Halt.
+- Etwas anderes.
+
+8.8 Wünsche & Richtung
+
+Kernfragen:
+- Wie möchtest du dein Zuhause oder Umfeld gestalten?
+- Was wäre ein kleiner, realistischer nächster Schritt?
+- Was soll sich verändern?
+- Was soll erhalten bleiben?
+
+Auswahlmöglichkeiten:
+- Mehr Ruhe schaffen
+- Raum neu gestalten
+- Wohnkosten prüfen
+- Unterstützung organisieren
+- Nachbarschaft oder Community stärken
+- Umzug oder Wohnungswechsel prüfen
+- Mehr Natur und Bewegung ermöglichen
+- Erst einmal stabilisieren
+- Etwas anderes
+
+Mögliche nächste Schritte:
+- Eine kleine Veränderung im Zuhause umsetzen
+- Eine Wohnberatung oder Unterstützung recherchieren
+- Einen Spaziergang oder neuen Ort ausprobieren
+- Mit Nachbarn oder Mitbewohnern sprechen
+- Eine Priorität für den nächsten Monat festlegen
+- Etwas anderes
+
+====================================================================
+9. LEBENSBEREICH 7: FREIZEIT & ERLEBEN
+====================================================================
+
+9.1 Unterthemen
+
+- Freizeit, Pausen und Erholung
+- Hobbys, Interessen und Kreativität
+- Bewegung, Sport und Natur
+- Kultur, Medien und Unterhaltung
+- Reisen und neue Erfahrungen
+- Soziale Aktivitäten und Gemeinschaft
+- Spiel, Spaß und Leichtigkeit
+- Ruhe, Stille und Kontemplation
+- Digitale Freizeit und Medienkonsum
+- Zeitautonomie und Lebensrhythmus
+
+9.2 Situation
+
+Kernfragen:
+- Wie sieht deine Freizeit und dein Alltag derzeit aus?
+- Was beschäftigt dich an Freizeit, Erleben oder Zeit am meisten?
+- Was hat sich verändert?
+- Was fehlt dir, was ist ausreichend?
+
+Auswahlmöglichkeiten:
+- Ich habe genug Zeit für Erholung und Interessen.
+- Ich habe wenig Freizeit oder wenig Energie.
+- Ich weiß nicht, was mir guttun würde.
+- Ich verbringe viel Zeit mit Bildschirmen oder Medien.
+- Ich wünsche mir mehr Bewegung oder Natur.
+- Ich wünsche mir mehr soziale Aktivitäten.
+- Ich wünsche mir mehr Kreativität oder Neues.
+- Ich habe viele Möglichkeiten, aber wenig Orientierung.
+- Ich bin in einer Übergangsphase.
+- Etwas anderes.
+
+9.3 Erleben
+
+Kernfragen:
+- Wie geht es dir in deiner Freizeit?
+- Welche Gefühle begleiten deine freie Zeit?
+- Was gibt dir Energie, Freude oder Ruhe?
+- Was fühlt sich leer, verpflichtend oder belastend an?
+
+Auswahlmöglichkeiten:
+- Freude
+- Leichtigkeit
+- Neugier
+- Kreativität
+- Ruhe
+- Verbundenheit
+- Stolz
+- Langeweile
+- Erschöpfung
+- Schuldgefühl
+- Unruhe
+- Einsamkeit
+- Überforderung
+- Ambivalent
+- Etwas anderes
+
+9.4 Bedürfnisse
+
+Kernfragen:
+- Was brauchst du in deiner Freizeit derzeit?
+- Was würde dir mehr Erholung, Freude oder Sinn geben?
+- Welche Unterstützung fehlt dir?
+
+Auswahlmöglichkeiten:
+- Mehr Ruhe und Pausen
+- Mehr Bewegung und Natur
+- Mehr Kreativität
+- Mehr soziale Kontakte
+- Mehr Abwechslung und Neues
+- Mehr Sinn oder Bedeutung
+- Mehr Zeit für mich
+- Mehr Struktur oder Rhythmus
+- Mehr Leichtigkeit und Spaß
+- Mehr digitale Entlastung
+- Mehr finanzielle Möglichkeiten
+- Etwas anderes
+
+9.5 Werte & Motive
+
+Kernfragen:
+- Was ist dir in deiner Freizeit wichtig?
+- Warum ist dir das wichtig?
+- Welche Werte sollen in deinem Alltag mehr Raum bekommen?
+- Was bedeutet gutes Erleben für dich?
+
+Auswahlmöglichkeiten:
+- Freude und Genuss
+- Ruhe und Gelassenheit
+- Neugier und Entdeckung
+- Kreativität und Selbstausdruck
+- Bewegung und Vitalität
+- Verbundenheit und Gemeinschaft
+- Sinn und Bedeutung
+- Freiheit und Spontaneität
+- Leistung und Entwicklung
+- Tradition und Zugehörigkeit
+- Natur und Nachhaltigkeit
+- Etwas anderes
+
+9.6 Ressourcen & Möglichkeiten
+
+Kernfragen:
+- Was hilft dir bereits?
+- Welche Fähigkeiten, Interessen oder Möglichkeiten stehen dir zur Verfügung?
+- Was hast du früher genossen?
+- Was könntest du in kleinen Schritten erproben?
+
+Auswahlmöglichkeiten:
+- Sport oder Bewegung
+- Natur und Spaziergänge
+- Musik, Kunst oder Kreativität
+- Lesen, Lernen oder Medien
+- Kochen, Essen oder Genuss
+- Reisen oder Ausflüge
+- Freunde oder Gruppe
+- Verein oder Community
+- Ruhe, Meditation oder Spiritualität
+- Zeit oder Pausen
+- Finanzielle Möglichkeiten
+- Etwas anderes
+
+9.7 Spannungen & Zusammenhänge
+
+Kernfragen:
+- Welche Zusammenhänge zwischen Freizeit, Alltag und anderen Bereichen spürst du?
+- Welche Spannungen möchtest du besser verstehen?
+- Was verstärkt Belastung, was stabilisiert dich?
+
+Mögliche Querverbindungen:
+- Freizeit -> Arbeit: Zeit, Energie, Erholung
+- Freizeit -> Gesundheit: Bewegung, Schlaf, Regeneration
+- Freizeit -> Finanzen: Kosten, Zugang, Prioritäten
+- Freizeit -> Familie: gemeinsame Zeit, Verpflichtungen
+- Freizeit -> Sinn: Freude, Bedeutung, Identität
+- Freizeit -> Wohnen: Raum, Natur, Umgebung
+
+Auswahlmöglichkeiten:
+- Ich habe zu wenig Zeit für Erholung.
+- Ich habe Energie, aber keine passenden Möglichkeiten.
+- Freizeit kostet Geld, das ich nicht ausgeben möchte.
+- Ich fühle mich verpflichtet, produktiv zu sein.
+- Ich wünsche mir mehr Verbindung, aber habe wenig Zugang.
+- Meine Freizeit gibt mir Energie und Freude.
+- Etwas anderes.
+
+9.8 Wünsche & Richtung
+
+Kernfragen:
+- Wie möchtest du deine Freizeit gestalten?
+- Was wäre ein kleiner, realistischer nächster Schritt?
+- Was soll sich verändern?
+- Was soll erhalten bleiben?
+
+Auswahlmöglichkeiten:
+- Mehr Ruhe und Pausen
+- Mehr Bewegung oder Natur
+- Mehr Kreativität
+- Mehr soziale Aktivitäten
+- Mehr Neues ausprobieren
+- Mehr Zeit für mich
+- Mehr Struktur schaffen
+- Medienkonsum anpassen
+- Erst einmal beobachten
+- Etwas anderes
+
+Mögliche nächste Schritte:
+- Eine kleine Aktivität in den nächsten Tagen einplanen
+- Eine Person zu einer gemeinsamen Aktivität einladen
+- Eine alte Interessen wieder aufnehmen
+- Eine neue Aktivität ausprobieren
+- Eine Woche lang Energiequellen beobachten
+- Etwas anderes
+
+====================================================================
+10. LEBENSBEREICH 8: PERSÖNLICHE ENTWICKLUNG
+====================================================================
+
+10.1 Unterthemen
+
+- Selbstbild, Selbstakzeptanz und Selbstwert
+- Stärken, Fähigkeiten und Kompetenzen
+- Lernen, Bildung und Weiterentwicklung
+- Gewohnheiten, Routinen und Verhaltensänderung
+- Entscheidungen und Selbstvertrauen
+- Grenzen, Schutz und Selbstfürsorge
+- Identität, Lebensphase und Wandel
+- Kreativität und Selbstausdruck
+- Umgang mit Rückschlägen und Unsicherheit
+- Ziele, Prioritäten und persönliche Richtung
+
+10.2 Situation
+
+Kernfragen:
+- Wie sieht deine persönliche Entwicklung derzeit aus?
+- Was beschäftigt dich an dir selbst, deinen Fähigkeiten oder deinem Weg
+  am meisten?
+- Was hat sich verändert?
+- Was möchtest du verstehen oder entwickeln?
+
+Auswahlmöglichkeiten:
+- Ich entwickle mich in eine Richtung, die mir passt.
+- Ich stehe an einem Übergang oder Wendepunkt.
+- Ich möchte meine Fähigkeiten weiterentwickeln.
+- Ich habe wenig Vertrauen in meine Fähigkeiten.
+- Ich bin unsicher, was ich möchte.
+- Ich möchte Gewohnheiten oder Routinen verändern.
+- Ich stehe unter Druck, besser oder erfolgreicher zu sein.
+- Ich möchte mich besser abgrenzen.
+- Ich möchte mich besser kennenlernen.
+- Etwas anderes.
+
+10.3 Erleben
+
+Kernfragen:
+- Wie geht es dir mit dir selbst?
+- Welche Gefühle begleiten deine Entwicklung?
+- Wo fühlst du dich stark, wo verunsichert?
+- Was gibt dir Zuversicht, was nimmt sie?
+
+Auswahlmöglichkeiten:
+- Zuversichtlich
+- Stolz
+- Neugierig
+- Kreativ
+- Verbunden
+- Ruhig
+- Unsicher
+- Selbstkritisch
+- Überfordert
+- Frustriert
+- Schamhaft
+- Ängstlich
+- Frei
+- Ambivalent
+- Etwas anderes
+
+10.4 Bedürfnisse
+
+Kernfragen:
+- Was brauchst du für deine Entwicklung?
+- Was würde dir mehr Vertrauen, Klarheit oder Selbstwirksamkeit geben?
+- Welche Unterstützung fehlt dir?
+
+Auswahlmöglichkeiten:
+- Mehr Klarheit über meine Richtung
+- Mehr Selbstvertrauen
+- Mehr Fähigkeiten oder Wissen
+- Mehr Struktur und Routinen
+- Mehr Feedback und Anerkennung
+- Mehr Unterstützung oder Mentoring
+- Mehr Zeit für Entwicklung
+- Mehr Ruhe und Selbstmitgefühl
+- Mehr Mut, Neues zu erproben
+- Mehr Grenzen und Schutz
+- Mehr Verbindung zu Menschen
+- Etwas anderes
+
+10.5 Werte & Motive
+
+Kernfragen:
+- Was ist dir in deiner Entwicklung wichtig?
+- Warum ist dir das wichtig?
+- Welche Werte sollen in deinem Leben sichtbar werden?
+- Was bedeutet gelingende Entwicklung für dich?
+
+Auswahlmöglichkeiten:
+- Selbstbestimmung und Freiheit
+- Wachstum und Lernen
+- Kompetenz und Können
+- Kreativität und Selbstausdruck
+- Leistung und Erfolg
+- Sinn und Bedeutung
+- Verbundenheit und Beitrag
+- Fairness und Gerechtigkeit
+- Ruhe und Ausgeglichenheit
+- Authentizität und Integrität
+- Sicherheit und Stabilität
+- Etwas anderes
+
+10.6 Ressourcen & Möglichkeiten
+
+Kernfragen:
+- Was kannst du bereits?
+- Was hat dir in vergangenen Entwicklungen geholfen?
+- Welche Unterstützung oder Möglichkeiten stehen dir zur Verfügung?
+- Was kannst du in kleinen Schritten erproben?
+
+Auswahlmöglichkeiten:
+- Fachliche oder praktische Fähigkeiten
+- Kreativität
+- Kommunikationsfähigkeit
+- Durchhaltevermögen
+- Anpassungsfähigkeit
+- Erfahrung mit Veränderung
+- Unterstützung durch Familie oder Freunde
+- Mentoring, Coaching oder Beratung
+- Bildung oder Weiterbildung
+- Zeit und Raum
+- Finanzielle Mittel
+- Netzwerk oder Community
+- Etwas anderes
+
+10.7 Spannungen & Zusammenhänge
+
+Kernfragen:
+- Welche Spannungen spürst du zwischen Entwicklung, Sicherheit und Alltag?
+- Welche anderen Lebensbereiche beeinflussen deine Entwicklung?
+- Welche Muster möchtest du besser verstehen?
+
+Mögliche Querverbindungen:
+- Entwicklung -> Arbeit: Kompetenz, Karriere, Sinn
+- Entwicklung -> Finanzen: Bildung, Einkommen, Investitionen
+- Entwicklung -> Gesundheit: Energie, Belastung, Selbstfürsorge
+- Entwicklung -> Familie: Erwartungen, Rollen, Unterstützung
+- Entwicklung -> Sinn: Werte, Richtung, Bedeutung
+- Entwicklung -> Alltag: Zeit, Routinen, Prioritäten
+
+Auswahlmöglichkeiten:
+- Ich möchte mich entwickeln, habe aber wenig Zeit.
+- Ich vergleiche mich häufig mit anderen.
+- Ich weiß nicht, welche Richtung zu mir passt.
+- Ich habe hohe Ansprüche an mich selbst.
+- Ich möchte mehr Selbstbestimmung, fühle mich aber fremdbestimmt.
+- Meine Entwicklung gibt mir Energie und Sinn.
+- Etwas anderes.
+
+10.8 Wünsche & Richtung
+
+Kernfragen:
+- Wie möchtest du dich entwickeln?
+- Was wäre ein kleiner, realistischer nächster Schritt?
+- Was soll sich verändern?
+- Was soll erhalten bleiben?
+
+Auswahlmöglichkeiten:
+- Eine Fähigkeit entwickeln
+- Eine Richtung klären
+- Selbstvertrauen stärken
+- Gewohnheiten verändern
+- Mehr abgrenzen
+- Mehr Neues erproben
+- Unterstützung suchen
+- Erst einmal beobachten
+- Etwas anderes
+
+Mögliche nächste Schritte:
+- Eine kleine Fähigkeit üben
+- Eine Person um Feedback bitten
+- Einen Kurs oder ein Buch ausprobieren
+- Eine Gewohnheit für eine Woche testen
+- Eine Richtung mit konkreten Fragen untersuchen
+- Etwas anderes
+
+====================================================================
+11. LEBENSBEREICH 9: SINN & INNERE AUSRICHTUNG
+====================================================================
+
+11.1 Unterthemen
+
+- Sinn, Bedeutung und Lebensrichtung
+- Werte, Überzeugungen und Haltung
+- Spiritualität, Religion und Transzendenz
+- Ethik, Verantwortung und Beitrag
+- Identität, Zugehörigkeit und Weltbild
+- Hoffnung, Vertrauen und Zuversicht
+- Verlust, Krise und Neuorientierung
+- Zukunft, Ziele und Lebensentwurf
+- Verbundenheit mit Natur, Gemeinschaft oder etwas Größerem
+- Wünsche für ein gelingendes Leben
+
+11.2 Situation
+
+Kernfragen:
+- Wie sieht deine innere Ausrichtung derzeit aus?
+- Was beschäftigt dich an Sinn, Werten oder Zukunft am meisten?
+- Was hat sich verändert?
+- Was gibt dir derzeit Halt?
+
+Auswahlmöglichkeiten:
+- Ich habe ein klares Gefühl für meine Richtung.
+- Ich suche nach mehr Sinn oder Orientierung.
+- Ich stehe an einem Wendepunkt.
+- Ich erlebe Zweifel oder Verlust an Orientierung.
+- Ich bin religiös oder spirituell verbunden.
+- Ich bin nicht religiös, suche aber Sinn.
+- Ich engagiere mich für etwas, das mir wichtig ist.
+- Ich fühle mich mit Natur oder Gemeinschaft verbunden.
+- Ich bin unsicher, was ich glauben oder wünschen soll.
+- Etwas anderes.
+
+11.3 Erleben
+
+Kernfragen:
+- Wie geht es dir mit Sinn und Richtung?
+- Welche Gefühle begleiten deine innere Ausrichtung?
+- Wo fühlst du dich verbunden, wo getrennt?
+- Was gibt dir Hoffnung, was nimmt sie?
+
+Auswahlmöglichkeiten:
+- Sinnvoll
+- Verbunden
+- Hoffnungsvoll
+- Dankbar
+- Ruhig
+- Inspiriert
+- Zweifelnd
+- Leer
+- Getrennt
+- Ängstlich
+- Traurig
+- Wütend
+- Überfordert
+- Ambivalent
+- Etwas anderes
+
+11.4 Bedürfnisse
+
+Kernfragen:
+- Was brauchst du für Sinn und innere Ausrichtung?
+- Was würde dir mehr Orientierung, Halt oder Verbundenheit geben?
+- Welche Unterstützung fehlt dir?
+
+Auswahlmöglichkeiten:
+- Mehr Klarheit über meine Werte
+- Mehr Sinn oder Bedeutung
+- Mehr Hoffnung und Zuversicht
+- Mehr Verbundenheit
+- Mehr Raum für Spiritualität oder Kontemplation
+- Mehr Beitrag oder Engagement
+- Mehr Zeit für Reflexion
+- Mehr Unterstützung im Umgang mit Verlust
+- Mehr Zukunftsperspektive
+- Mehr Kreativität oder Selbstausdruck
+- Etwas anderes
+
+11.5 Werte & Motive
+
+Kernfragen:
+- Was ist dir im Leben wichtig?
+- Warum ist dir das wichtig?
+- Welche Werte sollen dein Handeln prägen?
+- Wofür möchtest du stehen?
+
+Auswahlmöglichkeiten:
+- Sinn und Bedeutung
+- Wahrhaftigkeit und Integrität
+- Freiheit und Selbstbestimmung
+- Verantwortung und Beitrag
+- Fairness und Gerechtigkeit
+- Verbundenheit und Zugehörigkeit
+- Fürsorge und Mitgefühl
+- Kreativität und Schönheit
+- Wissen und Wahrheit
+- Tradition und Kontinuität
+- Natur und Nachhaltigkeit
+- Sicherheit und Stabilität
+- Etwas anderes
+
+11.6 Ressourcen & Möglichkeiten
+
+Kernfragen:
+- Was gibt dir bereits Halt?
+- Welche Erfahrungen, Menschen oder Praktiken unterstützen dich?
+- Was hat dir in schwierigen Zeiten geholfen?
+- Was könntest du erproben?
+
+Auswahlmöglichkeiten:
+- Spiritualität oder Religion
+- Natur und Stille
+- Kunst, Musik oder Literatur
+- Philosophie oder Reflexion
+- Gemeinschaft oder Engagement
+- Familie oder Freundschaften
+- Professionelle Begleitung
+- Erfahrung mit Krisen
+- Hoffnung und Zuversicht
+- Kreativität
+- Wissen und Lernen
+- Etwas anderes
+
+11.7 Spannungen & Zusammenhänge
+
+Kernfragen:
+- Welche Spannungen spürst du zwischen Sinn, Alltag und äußeren Anforderungen?
+- Welche anderen Lebensbereiche beeinflussen deine innere Ausrichtung?
+- Welche Muster möchtest du besser verstehen?
+
+Mögliche Querverbindungen:
+- Sinn -> Arbeit: Beruf, Beitrag, Identität
+- Sinn -> Familie: Verantwortung, Zugehörigkeit, Tradition
+- Sinn -> Gesundheit: Belastung, Hoffnung, Akzeptanz
+- Sinn -> Finanzen: Sicherheit, Freiheit, Lebensqualität
+- Sinn -> Freizeit: Freude, Kreativität, Erleben
+- Sinn -> Entwicklung: Wachstum, Richtung, Identität
+
+Auswahlmöglichkeiten:
+- Ich habe wenig Zeit für das, was mir wichtig ist.
+- Meine Werte kollidieren mit äußeren Anforderungen.
+- Ich fühle mich von meinem Alltag entfremdet.
+- Ich suche nach neuer Richtung.
+- Ich erlebe Verlust oder Krise.
+- Mein Leben gibt mir Sinn und Halt.
+- Etwas anderes.
+
+11.8 Wünsche & Richtung
+
+Kernfragen:
+- Wie möchtest du Sinn und Richtung gestalten?
+- Was wäre ein kleiner, realistischer nächster Schritt?
+- Was soll sich verändern?
+- Was soll erhalten bleiben?
+
+Auswahlmöglichkeiten:
+- Mehr Klarheit über Werte
+- Mehr Zeit für Reflexion
+- Mehr Engagement oder Beitrag
+- Mehr Spiritualität oder Kontemplation
+- Mehr Verbundenheit
+- Mehr Kreativität
+- Eine Krise oder einen Verlust verarbeiten
+- Eine neue Richtung erproben
+- Erst einmal beobachten
+- Etwas anderes
+
+Mögliche nächste Schritte:
+- Eine Frage zur eigenen Richtung notieren
+- Eine Praxis für Stille oder Reflexion ausprobieren
+- Mit einer vertrauenswürdigen Person sprechen
+- Eine Engagementmöglichkeit recherchieren
+- Eine Woche lang Momente von Sinn beobachten
+- Etwas anderes
+
+====================================================================
+12. LEBENSBEREICH 10: ALLTAG & LEBENSGESTALTUNG
+====================================================================
+
+12.1 Unterthemen
+
+- Tagesstruktur, Zeit und Rhythmus
+- Haushalt, Organisation und Verantwortung
+- Energie, Belastung und Erholung
+- Routinen, Gewohnheiten und Selbstfürsorge
+- Prioritäten und Entscheidungen
+- Digitale Gewohnheiten und Ablenkung
+- Mobilität, Wege und Logistik
+- Verantwortung für andere
+- Flexibilität und Spontaneität
+- Wünsche für einen gelingenden Alltag
+
+12.2 Situation
+
+Kernfragen:
+- Wie sieht dein Alltag derzeit aus?
+- Was beschäftigt dich an Zeit, Organisation oder Alltag am meisten?
+- Was hat sich verändert?
+- Was funktioniert gut, was nicht?
+
+Auswahlmöglichkeiten:
+- Mein Alltag ist stabil und gut organisiert.
+- Mein Alltag ist voll und hektisch.
+- Ich habe wenig Struktur oder Rhythmus.
+- Ich habe zu viele Verpflichtungen.
+- Ich habe zu wenig Zeit für mich.
+- Ich habe viel unstrukturierte Zeit und fehle Orientierung.
+- Ich bin in einem Übergang oder Umbruch.
+- Ich lebe mit anderen zusammen und koordiniere viel.
+- Ich bin unsicher, wie ich meinen Alltag gestalten möchte.
+- Etwas anderes.
+
+12.3 Erleben
+
+Kernfragen:
+- Wie geht es dir mit deinem Alltag?
+- Welche Gefühle begleiten deinen Tagesrhythmus?
+- Wo fühlst du dich souverän, wo überfordert?
+- Was gibt dir Struktur, was nimmt dir Energie?
+
+Auswahlmöglichkeiten:
+- Ruhig
+- Strukturiert
+- Souverän
+- Zufrieden
+- Energisch
+- Gestresst
+- Überfordert
+- Erschöpft
+- Unruhig
+- Gelangweilt
+- Einsam
+- Hoffnungsvoll
+- Ambivalent
+- Etwas anderes
+
+12.4 Bedürfnisse
+
+Kernfragen:
+- Was brauchst du in deinem Alltag derzeit?
+- Was würde dir mehr Ruhe, Struktur oder Handlungsspielraum geben?
+- Welche Unterstützung fehlt dir?
+
+Auswahlmöglichkeiten:
+- Mehr Zeit für mich
+- Mehr Ruhe und Pausen
+- Mehr Struktur und Rhythmus
+- Mehr Flexibilität
+- Mehr Unterstützung im Haushalt
+- Mehr Klarheit über Prioritäten
+- Mehr Bewegung und Natur
+- Mehr soziale Kontakte
+- Mehr Erholung
+- Mehr Kreativität
+- Mehr digitale Entlastung
+- Etwas anderes
+
+12.5 Werte & Motive
+
+Kernfragen:
+- Was ist dir in deinem Alltag wichtig?
+- Warum ist dir das wichtig?
+- Welche Werte sollen deinen Alltag prägen?
+- Was soll dein Alltag ermöglichen?
+
+Auswahlmöglichkeiten:
+- Ruhe und Gelassenheit
+- Struktur und Verlässlichkeit
+- Freiheit und Spontaneität
+- Produktivität und Wirksamkeit
+- Verbundenheit und Gemeinschaft
+- Gesundheit und Wohlbefinden
+- Kreativität und Freude
+- Sinn und Bedeutung
+- Verantwortung und Verlässlichkeit
+- Einfachheit und Bescheidenheit
+- Etwas anderes
+
+12.6 Ressourcen & Möglichkeiten
+
+Kernfragen:
+- Was hilft dir bereits?
+- Welche Fähigkeiten oder Unterstützung stehen dir zur Verfügung?
+- Was hat dir in vergangenen belastenden Phasen geholfen?
+- Was kannst du in kleinen Schritten verändern?
+
+Auswahlmöglichkeiten:
+- Organisationstalent
+- Zeitmanagement
+- Priorisierung
+- Unterstützung durch Familie oder Freunde
+- Haushaltshilfe oder Dienstleistung
+- Flexible Arbeitszeiten
+- Digitale Tools
+- Routinen und Gewohnheiten
+- Zugang zu Natur oder Bewegung
+- Finanzielle Mittel
+- Zeit und Energie
+- Etwas anderes
+
+12.7 Spannungen & Zusammenhänge
+
+Kernfragen:
+- Welche Zusammenhänge zwischen Alltag und anderen Bereichen spürst du?
+- Welche Spannungen möchtest du besser verstehen?
+- Was verstärkt Belastung, was stabilisiert dich?
+
+Mögliche Querverbindungen:
+- Alltag -> Arbeit: Zeit, Belastung, Erholung
+- Alltag -> Gesundheit: Schlaf, Bewegung, Ernährung
+- Alltag -> Familie: Verantwortung, Unterstützung, Zeit
+- Alltag -> Finanzen: Kosten, Zeit, Prioritäten
+- Alltag -> Wohnen: Haushalt, Raum, Organisation
+- Alltag -> Sinn: Raum für Wichtiges, Freude, Reflexion
+
+Auswahlmöglichkeiten:
+- Zu viele Verpflichtungen lassen wenig Raum für mich.
+- Zeitmangel belastet Gesundheit oder Beziehungen.
+- Ich habe zu wenig Struktur und verliere Orientierung.
+- Ich habe zu viel Struktur und wenig Spontaneität.
+- Mein Alltag gibt mir Sicherheit und Rhythmus.
+- Etwas anderes.
+
+12.8 Wünsche & Richtung
+
+Kernfragen:
+- Wie möchtest du deinen Alltag gestalten?
+- Was wäre ein kleiner, realistischer nächster Schritt?
+- Was soll sich verändern?
+- Was soll erhalten bleiben?
+
+Auswahlmöglichkeiten:
+- Mehr Ruhe schaffen
+- Struktur verbessern
+- Verpflichtungen reduzieren
+- Unterstützung organisieren
+- Mehr Zeit für Wichtiges
+- Mehr Bewegung und Erholung
+- Mehr Freude und Leichtigkeit
+- Erst einmal beobachten
+- Etwas anderes
+
+Mögliche nächste Schritte:
+- Eine Priorität für die nächste Woche festlegen
+- Eine Aufgabe streichen, verschieben oder delegieren
+- Eine kleine Erholungspause einplanen
+- Eine Routine für eine Woche testen
+- Eine Person um Unterstützung bitten
+- Etwas anderes
+
+====================================================================
+13. VERTIEFUNGS- UND ORIENTIERUNGSPFADE
+====================================================================
+
+13.1 Prinzip: Vertiefung ohne Endlosschleife
+
+Die App soll nicht alle Nutzer durch alle Fragen führen. Stattdessen bietet
+sie kontextsensitive Pfade an:
+
+- Schnellstart: Ein Lebensbereich, zwei bis vier Fragen, ein möglicher
+  nächster Schritt.
+- Themenstart: Nutzer wählt einen Bereich, der gerade beschäftigt.
+- Querverbindungsstart: Nutzer wählt zwei Bereiche und untersucht deren
+  Wechselwirkung.
+- Ressourcenstart: Fokus auf Fähigkeiten, Unterstützung und gelungene
+  Erfahrungen.
+- Spannungsstart: Fokus auf Widersprüche und Konflikte.
+- Zukunftsstart: Fokus auf Wünsche, Prioritäten und nächste Schritte.
+- Offene Reflexion: Freitext mit optionalen Impulsen.
+
+13.2 Standardpfad: Ein Lebensbereich in fünf Schritten
+
+1. Situation erfassen
+2. Erleben benennen
+3. Bedürfnis oder Wert erkennen
+4. Ressource oder Möglichkeit finden
+5. Kleinen nächsten Schritt formulieren
+
+Nicht jede Frage muss beantwortet werden. Nach jedem Schritt kann der Nutzer
+abbrechen, speichern oder später fortfahren.
+
+13.3 Pfad: „Ich weiß nicht, was mich beschäftigt“
+
+Ziel: Orientierung ohne Druck.
+
+Schritte:
+1. „Welcher Bereich fühlt sich derzeit am unruhigsten an?“
+2. „Was ist daran unklar, unruhig oder verändert?“
+3. „Welches Gefühl begleitet das am häufigsten?“
+4. „Was wäre ein kleiner, möglicher nächster Schritt?“
+
+Auswahlmöglichkeiten für Schritt 1:
+- Arbeit & Beruf
+- Finanzen & Sicherheit
+- Gesundheit & Körper
+- Liebe & Partnerschaft
+- Familie & Freundschaften
+- Wohnen & Lebensumfeld
+- Freizeit & Erleben
+- Persönliche Entwicklung
+- Sinn & innere Ausrichtung
+- Alltag & Lebensgestaltung
+- Ich weiß es noch nicht
+
+Bei „Ich weiß es noch nicht“:
+- „Möchtest du mit einem Gefühl beginnen, einem aktuellen Ereignis oder
+  einer kleinen Alltagsbeobachtung?“
+
+13.4 Pfad: „Ich bin überfordert“
+
+Ziel: Belastung anerkennen, ohne Diagnose oder Leistungsdruck.
+
+Schritte:
+1. „Was ist derzeit am belastendsten?“
+2. „Wie wirkt sich das auf deinen Alltag aus?“
+3. „Was brauchst du am dringendsten?“
+4. „Was wäre ein sehr kleiner, möglicher nächster Schritt?“
+
+Auswahlmöglichkeiten für Schritt 3:
+- Ruhe
+- Unterstützung
+- Klarheit
+- Zeit
+- Abstand
+- Sicherheit
+- Verbindung
+- Behandlung oder Beratung
+- Praktische Hilfe
+- Nichts davon / Ich weiß es noch nicht
+
+13.5 Pfad: „Ich stehe an einem Wendepunkt“
+
+Ziel: Übergänge strukturieren, ohne eine Entscheidung zu erzwingen.
+
+Schritte:
+1. „Was verändert sich oder steht zur Entscheidung?“
+2. „Was ist dir daran wichtig?“
+3. „Was spräche dafür, was dagegen?“
+4. „Was müsste klar sein, bevor du entscheidest?“
+5. „Was wäre ein kleiner, reversibler nächster Schritt?“
+
+13.6 Pfad: „Ich möchte mich besser kennenlernen“
+
+Ziel: Werte, Bedürfnisse und Muster entdecken.
+
+Schritte:
+1. „Welche Situationen geben dir Energie?“
+2. „Welche Situationen kosten dich Energie?“
+3. „Was ist dir in diesen Situationen wichtig?“
+4. „Welches Bedürfnis steckt dahinter?“
+5. „Was möchtest du daraus mitnehmen?“
+
+13.7 Pfad: „Ich möchte Zusammenhänge verstehen“
+
+Ziel: Wechselwirkungen zwischen Lebensbereichen sichtbar machen.
+
+Schritte:
+1. „Welche zwei Bereiche stehen derzeit in Spannung?“
+2. „Wie beeinflussen sie sich gegenseitig?“
+3. „Was verstärkt die Spannung?“
+4. „Was könnte sie mildern?“
+5. „Was wäre ein kleiner, möglicher nächster Schritt?“
+
+Beispiele:
+- Arbeit und Gesundheit
+- Finanzen und Wohnen
+- Familie und Alltag
+- Sinn und Arbeit
+- Liebe und Autonomie
+- Entwicklung und Zeit
+
+13.8 Pfad: „Ich möchte handeln, aber weiß nicht wie“
+
+Ziel: Vage Wünsche in kleine, mögliche Schritte übersetzen.
+
+Schritte:
+1. „Was möchtest du verändern?“
+2. „Was wäre ein erstes Zeichen dafür, dass es sich verbessert?“
+3. „Was könntest du in den nächsten sieben Tagen ausprobieren?“
+4. „Was könnte dich dabei unterstützen?“
+5. „Was würdest du als Erfolg werten, unabhängig vom Ergebnis?“
+
+====================================================================
+14. ERKENNTNISSE, MUSTER UND HYPOTHESEN
+====================================================================
+
+14.1 Arten von Erkenntnissen
+
+Der Lebenskompass kann folgende Erkenntnisarten anbieten:
+
+- Bedürfnishypothesen: „Möglicherweise ist dir derzeit vor allem … wichtig.“
+- Wertehypothesen: „Möglicherweise spielen in diesem Bereich Werte wie …
+  eine Rolle.“
+- Ressourcenhypothesen: „Du hast bereits Erfahrungen oder Fähigkeiten wie …
+  genannt.“
+- Spannungshypothesen: „Es könnte eine Spannung zwischen … und … bestehen.“
+- Zusammenhänge: „Du hast mehrfach … mit … verbunden.“
+- Wiederkehrende Themen: „In mehreren Bereichen taucht … auf.“
+- Entwicklungsperspektiven: „Mögliche Richtungen könnten sein …“
+
+14.2 Formulierungsregeln
+
+Alle Erkenntnisse müssen:
+
+- Als Hypothese formuliert sein.
+- Quellenbezogen sein, etwa: „Du hast erwähnt …“
+- Veränderbar sein.
+- Keine Diagnose, keine Persönlichkeitsbewertung und keine Prognose enthalten.
+- Keine moralische Bewertung enthalten.
+- Keine automatische Handlungsempfehlung ohne Nutzerentscheidung enthalten.
+
+Gute Formulierungen:
+- „Du hast in mehreren Bereichen von Erschöpfung gesprochen. Möchtest du
+  untersuchen, welche Zusammenhänge du siehst?“
+- „Du hast sowohl Sicherheit als auch Freiheit genannt. Möchtest du diese
+  Spannung genauer anschauen?“
+- „Du hast Unterstützung durch Freunde erwähnt. Soll das als mögliche
+  Ressource gespeichert werden?“
+
+Schlechte Formulierungen:
+- „Du bist erschöpft, weil du nicht gut genug organisierst.“
+- „Du hast ein Bindungsproblem.“
+- „Du solltest deinen Job wechseln.“
+- „Dein Wohlbefinden ist niedrig.“
+- „Du bist ein risikofreudiger Mensch.“
+
+14.3 Nutzerkontrolle
+
+Für jede erzeugte Erkenntnis sollte es mindestens geben:
+
+- Bestätigen
+- Präzisieren
+- Umformulieren
+- Verwerfen
+- Als privat markieren
+- Später erneut prüfen
+- Kontext hinzufügen
+- Löschen
+
+====================================================================
+15. UX-PRINZIPIEN FÜR DIE UMSETZUNG
+====================================================================
+
+15.1 Offenheit mit Orientierung
+
+Die App soll nicht voraussetzen, dass Nutzer wissen, was sie brauchen. Sie
+soll leicht, intuitiv und unbeschwert funktionieren.
+
+Dafür:
+
+- Kurze, alltagsverständliche Fragen.
+- Keine Fachbegriffe ohne Erklärung.
+- Keine Pflichtfelder.
+- Keine Bewertung von Antworten.
+- Keine Vergleichswerte mit anderen Nutzern.
+- Keine Diagnosen.
+- Keine automatischen Lebensentscheidungen.
+- Keine endlosen Frageketten.
+- Klare Möglichkeit, jederzeit zu pausieren oder abzubrechen.
+
+15.2 Drei Zugänge je Frage
+
+1. Auswahl aus passenden Vorschlägen.
+2. Eigene Formulierung per Freitext.
+3. „Ich weiß es noch nicht“ beziehungsweise Unterstützung bei der Orientierung.
+
+Zusätzlich:
+
+- Mehrfachauswahl, wo inhaltlich sinnvoll.
+- Optionaler Schweregrad oder zeitliche Einordnung.
+- Möglichkeit, Antworten später zu ändern.
+- Möglichkeit, Vorschläge als unpassend zu markieren.
+- Möglichkeit, eigene Begriffe zu speichern.
+
+15.3 Fortschritt ohne Druck
+
+Fortschritt sollte nicht als Prozentanzeige, Punktestand oder Vollständigkeit
+dargestellt werden. Sinnvoller sind:
+
+- „Du hast einen ersten Überblick erstellt.“
+- „Du kannst jederzeit weitermachen.“
+- „Du hast zwei mögliche Zusammenhänge markiert.“
+- „Du kannst diese Reflexion später fortsetzen.“
+
+15.4 Sprache und Ton
+
+Die App sollte:
+
+- Du-Form verwenden, sofern zur Zielgruppe passend.
+- Einfache, konkrete Sprache verwenden.
+- Keine pathologisierenden Begriffe verwenden.
+- Keine pseudowissenschaftlichen Behauptungen verwenden.
+- Keine Schuldzuweisungen verwenden.
+- Vielfalt und unterschiedliche Lebensformen anerkennen.
+- Kulturelle, soziale und finanzielle Unterschiede berücksichtigen.
+
+====================================================================
+16. DATENSCHUTZ, SICHERHEIT UND GRENZEN
+====================================================================
+
+16.1 Sensible Daten
+
+Reflexionen können hochsensible Informationen enthalten: Gesundheit,
+Beziehungen, Geld, Gewalterfahrungen, psychische Belastung, religiöse
+Überzeugungen, sexuelle Orientierung und familiäre Konflikte.
+
+Daher:
+
+- Datenminimierung.
+- Transparente Speicherung und Löschung.
+- Klare Trennung zwischen optionaler Speicherung und temporärer Reflexion.
+- Keine Weitergabe an Dritte ohne ausdrückliche Einwilligung.
+- Keine Nutzung für Werbung, Scoring, Profilbildung oder automatisierte
+  Entscheidungen.
+- Klare Kommunikation, wer Zugriff auf Daten hat.
+- Lösch- und Exportmöglichkeiten.
+
+16.2 Krisen- und Sicherheitslogik
+
+Die App soll bei Hinweisen auf akute Gefahr, Suizidgedanken, Gewalt,
+medizinische Notfälle oder schwerer psychischer Belastung:
+
+- Keine Diagnose stellen.
+- Keine Konfliktschlichtung erzwingen.
+- Keine Speicherung voraussetzen.
+- Klar auf professionelle Hilfe verweisen.
+- Regionale oder nationale Hilfsangebote anbieten.
+- Notfallnummern zugänglich machen.
+- Nutzer nicht alleinlassen, aber auch nicht überfordern.
+
+16.3 Grenzen der App
+
+Der Lebenskompass ist kein Ersatz für:
+
+- Psychotherapie
+- Ärztliche Behandlung
+- Rechtsberatung
+- Schuldnerberatung
+- Sozialberatung
+- Krisenintervention
+- Finanzplanung
+- Coaching mit verbindlicher Verantwortung
+- Professionelle Lebensberatung
+
+====================================================================
+17. VORGESCHLAGENE KERNFRAGEN FÜR EINEN ERSTEN PROTOTYP
+====================================================================
+
+Diese Fragen sind als Startpunkt gedacht, nicht als abschließendes
+Fragebogen-Set.
+
+1. „Wie geht es dir derzeit insgesamt?“
+2. „Welcher Lebensbereich beschäftigt dich gerade am meisten?“
+3. „Was ist daran unklar, unruhig oder verändert?“
+4. „Wie fühlst du dich dabei?“
+5. „Was brauchst du in diesem Bereich am meisten?“
+6. „Was ist dir dabei wichtig?“
+7. „Was steht dir bereits zur Verfügung?“
+8. „Welche anderen Bereiche hängen damit zusammen?“
+9. „Was wäre ein kleiner, möglicher nächster Schritt?“
+10. „Möchtest du diese Erkenntnis speichern, verändern oder verwerfen?“
+
+====================================================================
+18. OFFENE PRODUKTFRAGEN FÜR VALIDIERUNG
+====================================================================
+
+- Verstehen Nutzer die zehn Lebensbereiche intuitiv?
+- Fehlen relevante Bereiche, etwa Bildung, Politik, Engagement, Kultur,
+  Digitalität, Sexualität, Pflege oder Migration?
+- Sind die sieben Perspektiven verständlich oder zu abstrakt?
+- Welche Fragen erzeugen Orientierung statt Überforderung?
+- Welche Vorschläge sind kulturell, sozial und altersgerecht?
+- Wie lässt sich Mehrfachauswahl ohne Überforderung umsetzen?
+- Wie können Zusammenhänge sichtbar gemacht werden, ohne falsche Kausalität
+  zu suggerieren?
+- Welche Vertiefungspfade sind tatsächlich hilfreich?
+- Wie oft sollten Nutzer reflektieren?
+- Welche Erkenntnisse sind nützlich, welche erzeugen nur Rauschen?
+- Wie kann man Hypothesen sichtbar von Fakten unterscheiden?
+- Wie kann man belastbare, aber nicht klinische Selbstreflexion ermöglichen?
+- Wie können Nutzer Erkenntnisse sicher löschen, korrigieren oder exportieren?
+- Wie kann die App Menschen in Krisen erkennen, ohne Überwachung oder
+  Fehlalarme zu erzeugen?
+
+====================================================================
+19. QUELLEN UND EINORDNUNG
+====================================================================
+
+- OECD Guidelines on Measuring Subjective Well-being (2025 Update):
+  Multidimensionales Wohlbefinden; Lebensbewertung, Affekt und Eudaimonie.
+  https://www.oecd.org/en/publications/oecd-guidelines-on-measuring-subjective-well-being-2025-update_9203632a-en.html
+
+- OECD Well-being Framework:
+  Materielle Bedingungen, Lebensqualität sowie relationale und umweltbezogene
+  Aspekte; subjektives Wohlbefinden als eigenständige Dimension.
+  https://www.oecd.org/en/publications/oecd-guidelines-on-measuring-subjective-well-being-2025-update_9203632a-en/full-report/measuring-subjective-well-being_b4b53f27.html
+
+- WHOQOL:
+  Lebensqualität als individuelle Wahrnehmung im kulturellen und
+  wertbezogenen Kontext; Domänen für physische Gesundheit, psychisches
+  Wohlbefinden, Unabhängigkeit, soziale Beziehungen, Umwelt und
+  Spiritualität.
+  https://iris.who.int/server/api/core/bitstreams/4c5cd94a-599e-450f-9141-4a21a7b74849/content
+
+- Ryff Psychological Well-Being:
+  Sechs Dimensionen: Selbstakzeptanz, positive Beziehungen, Autonomie,
+  Umweltbewältigung, persönliches Wachstum und Sinn im Leben.
+  https://ppc.sas.upenn.edu/resources/questionnaires-researchers/psychological-well-being-scales
+
+- Self-Determination Theory (Deci & Ryan):
+  Grundbedürfnisse nach Autonomie, Kompetenz und Verbundenheit; Zusammenhang
+  mit Motivation, Entwicklung und Wohlbefinden.
+  https://selfdeterminationtheory.org/topics/application-basic-psychological-needs/
+
+- Schwartz Theory of Basic Human Values:
+  Zehn Grundwerte, darunter Selbstbestimmung, Stimulation, Hedonismus,
+  Leistung, Macht, Sicherheit, Konformität, Tradition, Wohlwollen und
+  Universalismus.
+
+Hinweis: Diese Quellen begründen die grundsätzliche Mehrdimensionalität und
+die Relevanz von Bedürfnissen, Werten, Ressourcen und Sinn. Sie validieren
+nicht das spezifische Lebenskompass-Modell, dessen zehn Bereiche, die
+sieben Perspektiven, die konkreten Formulierungen oder die angenommenen
+Nutzungspfade. Diese müssen durch Nutzerforschung, Usability-Tests,
+Pilotierungen und gegebenenfalls qualitative sowie quantitative Studien
+geprüft werden.

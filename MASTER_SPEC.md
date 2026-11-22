@@ -10,7 +10,7 @@
 > - **v1.0** (2026-08-08): Ausgangsfassung „Product, UX, AI & Technical Architecture“.
 > - **v1.1** (2026-11-21/22): Strategische Neuausrichtung. Lebenskompass als Reflexionsmodell, primärer JTBD, Free (ohne KI, lokal) und Plus (KI-Begleitung), „Heute“ als ruhiger Einstiegspunkt, ethische Designprinzipien statt Neuromarketing, Limbic® Map entfernt. Technische Details wurden nach [`ARCHITECTURE.md`](./ARCHITECTURE.md) verschoben; die betroffenen Abschnitte bleiben als Verweis erhalten, damit die Nummerierung stabil bleibt.
 >
-> **Dokumentstruktur:** Diese Spezifikation beschreibt die **Produktlogik** und ist die fachliche Source of Truth. Ergänzend gelten [`PSYCHOLOGICAL_FOUNDATION.md`](./PSYCHOLOGICAL_FOUNDATION.md) (wissenschaftliche Grundlage und Methodik), [`ARCHITECTURE.md`](./ARCHITECTURE.md) (technische Umsetzung), [`DECISIONS.md`](./DECISIONS.md) (Entscheidungshistorie) und [`CLAUDE.md`](./CLAUDE.md) (Arbeitsanweisung).
+> **Dokumentstruktur:** Diese Spezifikation beschreibt die **Produktlogik** und ist die fachliche Source of Truth. Ergänzend gelten [`PSYCHOLOGICAL_FOUNDATION.md`](./PSYCHOLOGICAL_FOUNDATION.md) (wissenschaftliche Grundlage und Methodik), [`docs/methodik/`](./docs/methodik/README.md) (Reflexionsmodell, Inhaltskatalog, Nutzerführung, Erkenntnislogik, Möglichkeitenentwicklung), [`ARCHITECTURE.md`](./ARCHITECTURE.md) (technische Umsetzung), [`DECISIONS.md`](./DECISIONS.md) (Entscheidungshistorie) und [`CLAUDE.md`](./CLAUDE.md) (Arbeitsanweisung).
 
 ---
 
@@ -196,7 +196,14 @@ Zuordnung der Schritte zu Reflexionsperspektiven, Bereichen der App und JTBD: Ab
 
 # 6. LEBENSKOMPASS – REFLEXIONSMODELL
 
-**Status:** vorläufige Struktur, Stand 2026-11-22. Konkrete Unterthemen, Fragen, Antwortvorschläge und Vertiefungspfade werden noch gemeinsam ausgearbeitet. Dieses Modell **ersetzt** die bisherigen „sieben Ebenen“ (Überführung siehe 6.7).
+**Status:** vorläufige Struktur, Stand 2026-11-22. Dieses Modell **ersetzt** die bisherigen „sieben Ebenen“ (Überführung siehe 6.7).
+
+**Ausarbeitung** (Entwurf, mit Festlegungen, Vorschlägen und offenen Punkten gekennzeichnet) in [`docs/methodik/`](./docs/methodik/README.md):
+- Inhaltskatalog (Unterthemen, Fragen, Antwortoptionen, Vertiefungspfade, Querverbindungen, nächste Schritte): `lebenskompass_methodik_recherche.txt`
+- Struktur, Lebenssituationen, Antwort-Metadaten, ergänzte Vertiefungspfade und Schutzlogik: `REFLEXIONSMODELL.md`
+- wie die App den nächsten Schritt wählt (zu 6.4–6.6): `NUTZERFUEHRUNG.md`
+- wann und wie Erkenntnisse entstehen (zu 6.3): `ERKENNTNISLOGIK.md`
+- wie aus Erkenntnissen Möglichkeiten werden (zu §9, §62): `MOEGLICHKEITEN.md`
 
 Das Modell verbindet **äußere Lebensrealität** mit **innerem Erleben** in drei Ebenen:
 
@@ -222,17 +229,19 @@ Zehn Lebensbereiche (vorerst festgelegt, 2026-11-22):
 | 5 | Familie & Freundschaften | – |
 | 6 | Wohnen & Lebensumfeld | – |
 | 7 | Freizeit & Erleben | – |
-| 8 | **Persönliche Entwicklung** | Lernen, Wachstum, Entfaltung, Kompetenzen, Selbstbild, persönliche Veränderung |
+| 8 | **Persönliche Entwicklung** | Lernen, Wachstum, Entfaltung, Kompetenzen und Fähigkeiten, Selbstbild und Identität, persönliche Veränderung |
 | 9 | **Sinn & innere Ausrichtung** | Bedeutung, persönliche Orientierung, Werte, Beitrag, die Frage, wofür ich meine Zeit und Energie einsetzen möchte |
 | 10 | Alltag & Lebensgestaltung | – |
 
-„–“ = Arbeitsbeschreibung noch offen; wird bei der inhaltlichen Ausarbeitung ergänzt.
+„–“ = Arbeitsbeschreibung noch nicht festgelegt. Ein Vorschlag auf Grundlage der Unterthemen der Recherche steht in `docs/methodik/REFLEXIONSMODELL.md` §2.1.
 
 Festlegungen:
 
 * Die Bereiche sind ein konzeptioneller Vorschlag und **nicht validiert.** Sie sollen viele Lebenssituationen abbilden, ohne Menschen in starre Kategorien einzuteilen.
 * **Gemeinschaft und Engagement** erhalten vorerst **keinen eigenen Bereich.** Sie werden als übergreifende Themen in passenden Bereichen berücksichtigt (konkrete Zuordnung: bei der inhaltlichen Ausarbeitung).
 * **Werte und Bedürfnisse sind keine Lebensbereiche,** sondern übergreifende Reflexionsperspektiven (6.2). Das gilt auch für den Bereich „Sinn & innere Ausrichtung“: Er betrachtet, wofür jemand Zeit und Energie einsetzen möchte; Werte selbst werden über die Perspektive „Werte & Motive“ in allen Bereichen erkundet.
+* **Lebenssituationen** wie Elternschaft, Pflege, Trennung, Trauer, Ruhestand oder berufliche Neuorientierung werden **bereichsübergreifend** berücksichtigt, nicht als eigene Bereiche (Ausgestaltung als Vorschlag: `docs/methodik/REFLEXIONSMODELL.md` §4).
+* Interessen, Stärken, Fähigkeiten und Selbstverständnis werden ohne Persönlichkeitstypologie und ohne eigenen Bereich berücksichtigt (Vorschlag „Was ich mitbringe“: `docs/methodik/REFLEXIONSMODELL.md` §5).
 * Jeder Bereich ist optional. „Trifft gerade nicht zu“ ist eine gültige Antwort.
 * Bereich 3 umfasst ausdrücklich **psychisches Wohlbefinden** und ist damit ein **sensibler Bereich** (Abschnitt 39, `PSYCHOLOGICAL_FOUNDATION.md` §6).
 * Neue oder anders zugeschnittene Bereiche müssen ohne Architekturänderung möglich sein (Abschnitt 70).
@@ -338,7 +347,7 @@ Die bisherige Struktur „Ebene 1–7“ (v1.0) ist durch das Reflexionsmodell e
 
 | Bisherige Ebene | Geht auf in | Anmerkung |
 |---|---|---|
-| 1 – Was macht mich aus? (Eigenschaften, Interessen, Stärken, Erfahrungen, Muster, Energiegeber/-räuber) | Ressourcen & Möglichkeiten; Erleben; Erkenntnisse (wiederkehrende Muster); teilweise Bereich „Persönliche Entwicklung“ (Selbstbild) | **Offen:** ob Eigenschaften und Interessen einen eigenen bereichsübergreifenden Ort brauchen |
+| 1 – Was macht mich aus? (Eigenschaften, Interessen, Stärken, Erfahrungen, Muster, Energiegeber/-räuber) | Ressourcen & Möglichkeiten; Erleben; Erkenntnisse (wiederkehrende Muster); teilweise Bereich „Persönliche Entwicklung“ (Selbstbild) | Vorschlag: bereichsübergreifende Sammlung „Was ich mitbringe“ ohne Typologie (`docs/methodik/REFLEXIONSMODELL.md` §5); **offen:** ob sie als eigener Ort in der App sichtbar wird |
 | 2 – Was ist mir wichtig? | Werte & Motive | pro Bereich erfragt, auf Ebene 3 bereichsübergreifend zusammengeführt |
 | 3 – Was brauche ich? | Bedürfnisse | bisherige Beispiellisten überschneiden sich mit Werten; werden nach Begriffsabgrenzung neu sortiert |
 | 4 – Was wünsche ich mir? | Wünsche & Richtung | Abschnitt 7 gilt unverändert |
@@ -1720,7 +1729,7 @@ Iteratives Vorgehen, keine vollständige App in einem Schritt. Nach jeder Phase:
 | Phase | Inhalt | Stufe | Status |
 |---|---|---|---|
 | **0 – Free-Grundgerüst** | Flutter-Projekt, Architektur, Theme, Routing, lokale Persistenz, erste Screens (Onboarding, Heute, Lebenskompass, Wege, Entwicklung, Profil) ohne Konto und ohne KI | Free | weitgehend umgesetzt (Stand Code 2026-11-22); muss an das Reflexionsmodell angepasst werden |
-| **1 – Methodik und Inhalte** | Unterthemen, Fragen, Antwortvorschläge, Vertiefungspfade, Free-Muster, Übungen; Schutz- und Verweisregeln; fachliche Prüfung sensibler Inhalte | Free | offen; **keine Implementierung** |
+| **1 – Methodik und Inhalte** | Unterthemen, Fragen, Antwortvorschläge, Vertiefungspfade, Free-Muster, Übungen; Nutzerführung, Erkenntnislogik, Möglichkeitenentwicklung; Antwort-Metadaten; Schutz- und Verweisregeln; fachliche Prüfung sensibler Inhalte | Free | **in Arbeit:** Entwürfe in `docs/methodik/` (Stand 2026-11-22), Freigaben offen; **keine Implementierung** |
 | **2 – Reflexionsmodell (Free)** | lokales Datenmodell, beide Einstiege, Landkarte, Reflexion mit drei Zugängen und Tiefenleitplanke, Erkenntnisse mit Status | Free | offen |
 | **3 – Wege und Experimente** | Wege aus dem Modell, Vergleich, Experimente mit optionalem Wenn-dann-Plan und Auswertung | Free | offen |
 | **4 – Heute und Entwicklung** | ruhiger Einstieg, Aufgreifen offener Experimente/Fragen, Rückblick | Free | offen |

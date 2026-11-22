@@ -240,6 +240,8 @@ Ihre Befriedigung fördert Wohlbefinden, ihre aktive *Frustration* fördert Bela
 
 > **Status:** Eigene konzeptionelle Synthese, vorläufig. Die Struktur (Lebensbereiche, Perspektiven) ist noch nicht mit Nutzern geprüft und nicht wissenschaftlich validiert. Konkrete Unterthemen, Fragen, Antwortvorschläge und Vertiefungspfade werden noch gemeinsam ausgearbeitet.
 
+> **Konkrete Ausarbeitung:** Inhaltskatalog, Struktur, Nutzerführung, Erkenntnislogik und Möglichkeitenentwicklung stehen in [`docs/methodik/`](./docs/methodik/README.md). Dieser Abschnitt beschreibt die methodischen Grundsätze; die Methodikdokumente setzen sie um und verweisen für Evidenz hierher.
+
 ### 3.1 Überblick
 
 ```text
@@ -543,6 +545,8 @@ Vorgeschlagener Ablauf ([A], noch nicht festgelegt):
 ---
 
 ## 9. Offene methodische Fragen und zu prüfende Annahmen
+
+> Stand 2026-11-22: Zu mehreren der folgenden Punkte gibt es inzwischen **Vorschläge** in `docs/methodik/` (u. a. Muster für Free in `ERKENNTNISLOGIK.md` §3, Vertiefungstiefe in `NUTZERFUEHRUNG.md` §6, Lebenssituationen und „Was ich mitbringe“ in `REFLEXIONSMODELL.md` §4–5). Sie bleiben offen, bis sie freigegeben sind. Eine vollständige Liste der offenen Punkte der Methodik steht in `docs/methodik/BESTANDSAUFNAHME.md` §5 und am Ende jedes Methodikdokuments.
 
 **Am 2026-11-22 entschieden** (eingearbeitet in 3.1, 3.2, 3.4, 3.5, 4.4, 7):
 - Lebensbereiche bleiben bei zehn; Gemeinschaft/Engagement übergreifend; Bereich 3 „Gesundheit & Wohlbefinden“; Abgrenzung „Persönliche Entwicklung“ / „Sinn & innere Ausrichtung“

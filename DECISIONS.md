@@ -352,6 +352,8 @@ JTBD Engine, erweiterte Personalisierung, Recommendation Engine, Push Engine und
 
 **Begründung:** Keine doppelten oder widersprüchlichen Definitionen; klare Zuständigkeit je Dokument.
 
+**Status-Update 2026-11-22 (Ergänzung):** Das konkrete Reflexionsmodell liegt in `docs/methodik/` (Inhaltskatalog als Recherche-TXT mit unverändertem Original, `REFLEXIONSMODELL.md`, `NUTZERFUEHRUNG.md`, `ERKENNTNISLOGIK.md`, `MOEGLICHKEITEN.md`, `BESTANDSAUFNAHME.md`). Rang in der Hierarchie: unterhalb von `PSYCHOLOGICAL_FOUNDATION.md`, oberhalb von `ARCHITECTURE.md` (`CLAUDE.md` §1). Die Inhalte dieser Dokumente sind überwiegend **Vorschläge** und bis zur Freigabe nicht verbindlich.
+
 ---
 
 ## ADR-017: Schutzlogik auch ohne KI
