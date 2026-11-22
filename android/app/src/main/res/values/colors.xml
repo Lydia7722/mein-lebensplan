@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Platzhalter: bestehende Theme-Seed-Farbe (app_theme.dart 0xFF3A5A7A),
+         kein finales Branding. Nur für den nativen Splash-Hintergrund vor
+         dem ersten Flutter-Frame. -->
+    <color name="launch_background">#FF3A5A7A</color>
+</resources>
