@@ -52,3 +52,6 @@ app.*.map.json
 android/key.properties
 *.jks
 *.keystore
+
+# Gradle-Build-Ausgabe unter android/
+/android/build/
