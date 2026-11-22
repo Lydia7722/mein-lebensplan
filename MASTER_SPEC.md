@@ -2,37 +2,37 @@
 
 # MEIN LEBENSPLAN
 
-## Product, UX, AI & Technical Architecture
+## Produkt, Methodik und UX
 
-### Version 1.0, in Überarbeitung (Version 1.1 in Arbeit)
+### Version 1.1 (Stand 2026-11-22)
 
-> **Überarbeitungsstand 2026-11-21.** Die strategische Neuausrichtung läuft. Bereits überarbeitet: Abschnitt 5/6 (Lebenskompass als Reflexionsmodell) und Abschnitt 9a (Möglichkeiten im Alltag, geplante Ausbaustufe). Neu ergänzend: [`PSYCHOLOGICAL_FOUNDATION.md`](./PSYCHOLOGICAL_FOUNDATION.md). Abschnitte, die noch an das Reflexionsmodell oder die Free-/Plus-Strategie angepasst werden müssen, sind mit „⚠ Anpassung ausstehend“ markiert. Weitere Abschnitte (u. a. Monetarisierung §69, MVP-Definition §85, Phasenplan §75) werden nach Klärung der offenen Entscheidungen überarbeitet.
+> **Änderungshistorie**
+> - **v1.0** (2026-08-08): Ausgangsfassung „Product, UX, AI & Technical Architecture“.
+> - **v1.1** (2026-11-21/22): Strategische Neuausrichtung. Lebenskompass als Reflexionsmodell, primärer JTBD, Free (ohne KI, lokal) und Plus (KI-Begleitung), „Heute“ als ruhiger Einstiegspunkt, ethische Designprinzipien statt Neuromarketing, Limbic® Map entfernt. Technische Details wurden nach [`ARCHITECTURE.md`](./ARCHITECTURE.md) verschoben; die betroffenen Abschnitte bleiben als Verweis erhalten, damit die Nummerierung stabil bleibt.
+>
+> **Dokumentstruktur:** Diese Spezifikation beschreibt die **Produktlogik** und ist die fachliche Source of Truth. Ergänzend gelten [`PSYCHOLOGICAL_FOUNDATION.md`](./PSYCHOLOGICAL_FOUNDATION.md) (wissenschaftliche Grundlage und Methodik), [`ARCHITECTURE.md`](./ARCHITECTURE.md) (technische Umsetzung), [`DECISIONS.md`](./DECISIONS.md) (Entscheidungshistorie) und [`CLAUDE.md`](./CLAUDE.md) (Arbeitsanweisung).
 
 ---
 
-# 0. SYSTEM INSTRUCTION FOR CLAUDE CODE
+# 0. GRUNDREGELN
 
-Du entwickelst die App **„Mein Lebensplan“** auf Grundlage dieses Dokuments.
+Die operative Arbeitsanweisung für Claude Code steht in [`CLAUDE.md`](./CLAUDE.md). Die folgenden Regeln gelten für alle Produktentscheidungen:
 
-Dieses Dokument ist die zentrale fachliche und technische **Source of Truth**.
-
-## Absolute Regeln
-
-1. Verändere keine grundlegenden Produktentscheidungen eigenständig.
-2. Wenn technische Entscheidungen notwendig sind, wähle die einfachste robuste Lösung.
-3. Architektur muss modular und später erweiterbar sein.
-4. Keine KI-Funktion darf als separater „KI-Bereich“ im UI erscheinen.
-5. KI ist eine unsichtbare, allgegenwärtige Intelligenzschicht.
+1. Grundlegende Produktentscheidungen werden nicht eigenständig verändert.
+2. Bei technischen Entscheidungen wird die einfachste robuste Lösung gewählt.
+3. Das Produkt ist modular und später erweiterbar.
+4. Es gibt keinen separaten „KI-Bereich“ im UI.
+5. **Free ist ein vollständiges, eigenständig wertvolles Produkt ohne KI.** KI ist in Plus eine Begleitung *innerhalb* der bestehenden Produktlogik.
 6. Der Lebenskompass ist das methodische Zentrum der Anwendung.
-7. Jede Funktion muss mindestens auf einen definierten JTBD einzahlen.
-8. Personalisierung darf Nutzer niemals statisch klassifizieren.
+7. Jede Funktion zahlt auf mindestens einen definierten JTBD ein.
+8. Niemand wird statisch klassifiziert.
 9. „Alles ist möglich“ ist ein zentrales Produktprinzip.
-10. Die App soll Möglichkeiten eröffnen, nicht Lebensentscheidungen für den Nutzer treffen.
+10. Die App eröffnet Möglichkeiten und trifft keine Lebensentscheidungen für den Nutzer.
 11. Datenschutz und Nutzerkontrolle sind Architekturprinzipien, keine nachträglichen Features.
-12. Keine API Keys, Secrets oder personenbezogenen Daten hardcoden.
-13. Bei unklaren technischen Details zuerst die bestehende Architektur prüfen und dann eine möglichst reversible Entscheidung treffen.
+12. Keine API-Keys, Secrets oder personenbezogenen Daten im Code.
+13. Bei unklaren Details zuerst die bestehende Architektur prüfen und eine möglichst reversible Entscheidung treffen.
 14. Vor größeren Änderungen die Auswirkungen auf bestehende Module prüfen.
-15. Schreibe sauberen, modularen, dokumentierten und testbaren Code.
+15. Psychologische Inhalte folgen der Methodik und den Qualitätskriterien aus `PSYCHOLOGICAL_FOUNDATION.md`.
 
 ---
 
@@ -42,21 +42,34 @@ Dieses Dokument ist die zentrale fachliche und technische **Source of Truth**.
 
 **Mein Lebensplan**
 
-## Produktidee
+## Positionierung
 
-Mein Lebensplan ist eine persönliche digitale Begleitung, die Menschen dabei unterstützt,
+**Eine App, die Menschen dabei hilft, sich selbst immer besser zu verstehen, die Zusammenhänge zwischen ihren Wünschen, Bedürfnissen und Lebensentscheidungen sichtbar macht und ihnen dadurch neue Möglichkeiten eröffnet.**
 
-* sich selbst besser zu verstehen,
-* eigene Bedürfnisse und Wünsche zu erkennen,
-* Möglichkeiten zu entdecken,
-* verschiedene Lebenswege sichtbar zu machen,
-* Entscheidungen bewusster zu treffen,
-* konkrete nächste Schritte zu entwickeln,
-* und sich langfristig weiterzuentwickeln.
+Mein Lebensplan ist ein **persönlicher Orientierungsraum.**
 
-Die App soll kein klassischer To-do-, Ziel- oder Coaching-Tracker sein.
+## Produkthierarchie
 
-Sie ist ein **dynamisches persönliches Orientierungssystem**.
+| Ebene | Inhalt |
+|---|---|
+| **Ziel der App** | Menschen dabei unterstützen, ihr Leben bewusster zu gestalten. |
+| **Kernleistung** | Klarheit über persönliche Möglichkeiten schaffen und neue Perspektiven eröffnen. |
+| **Erster Schritt** | Sich selbst, die eigenen Bedürfnisse, Werte und Motive und die aktuelle Lebenssituation besser verstehen. |
+
+Selbstverständnis ist **kein Selbstzweck,** sondern die Grundlage für neue Perspektiven und eine bewusstere Lebensgestaltung.
+
+## Für wen
+
+Die Zielgruppe wird **nicht primär über Alter, Geschlecht oder Beruf** definiert, sondern über Lebenssituation und Orientierungsbedürfnis (Details: Abschnitt 14). Die App richtet sich an Menschen, die sich neu orientieren möchten oder das Gefühl haben, dass etwas nicht ganz passt.
+
+## Was die App nicht ist
+
+* keine Therapie und kein Ersatz für Therapie; keine Diagnosen
+* kein Fitness- oder Produktivitätstracker
+* keine klassische To-do-App
+* kein gewöhnlicher KI-Chatbot
+
+Sie soll Menschen **nicht optimieren,** sondern ihnen helfen, ihr Leben bewusster und selbstbestimmter zu gestalten.
 
 ---
 
@@ -83,19 +96,23 @@ Stattdessen:
 
 Der Lebenskompass beschreibt den aktuellen Menschen, nicht dessen endgültige Identität.
 
+Die App bietet **Hypothesen und Perspektiven an, keine endgültigen Wahrheiten.** Sie behauptet nicht, den Nutzer besser zu kennen als dieser sich selbst.
+
 ---
 
 # 3. DAS ZENTRALE PRODUKTVERSPRECHEN
 
 Der Nutzer soll nach längerer Nutzung sagen können:
 
-> „Ich weiß besser, was mir wichtig ist, welche Möglichkeiten ich habe und welche 2–4 Wege ich konkret einschlagen könnte, um mich weiterzuentwickeln.“
+> „Ich verstehe besser, was mir wichtig ist und was ich brauche, sehe Möglichkeiten, die ich vorher nicht gesehen habe, und weiß, was ich als Nächstes ausprobieren möchte, um mein Leben bewusster zu gestalten.“
 
-Die App soll nicht die eine richtige Antwort liefern.
+Die App liefert nicht die eine richtige Antwort.
 
 Sie soll:
 
-> **Klarheit schaffen, Möglichkeiten eröffnen und Selbstwirksamkeit stärken.**
+> **Klarheit schaffen, Perspektiven und Möglichkeiten eröffnen und Selbstwirksamkeit stärken.**
+
+**Ehrliches Wirkversprechen:** Die App verspricht eine Methode zur Orientierung und Selbstklärung, **keine** Steigerung von Glück oder Wohlbefinden. Die Forschung zeigt für selbstgesteuerte Wohlbefindensinterventionen im Mittel kleine Effekte (`PSYCHOLOGICAL_FOUNDATION.md` §2.10).
 
 ---
 
@@ -123,7 +140,9 @@ Das Gefühl haben, das eigene Leben gestalten und beeinflussen zu können.
 
 Diese Punkte sind kein Score, den die App ständig bewertet.
 
-Sie sind ein **Gestaltungsprinzip** für Produkt, UX und Coach.
+Sie sind ein **Gestaltungsprinzip** für Produkt, UX und (in Plus) die KI-Begleitung.
+
+Wissenschaftliche Einordnung: Selbstakzeptanz und Selbstwirksamkeit sind an etablierte Modelle anschließbar; für Präsenz und Genussfähigkeit ist die Forschungsgrundlage noch nicht aufgearbeitet (`PSYCHOLOGICAL_FOUNDATION.md` §2.2, §9).
 
 ---
 
@@ -135,7 +154,7 @@ Er ist kein statisches Persönlichkeitsprofil und kein Fragebogen.
 
 Er ist ein **dynamisches Erkenntnisinstrument**: Er hilft Menschen, ihre aktuelle Lebenssituation differenziert zu erfassen, besser zu verstehen und daraus eigene Möglichkeiten für die Zukunft abzuleiten.
 
-> Methodische und wissenschaftliche Begründung: [`PSYCHOLOGICAL_FOUNDATION.md`](./PSYCHOLOGICAL_FOUNDATION.md). Das dort beschriebene Reflexionsmodell ist eine **eigene konzeptionelle Synthese** auf Basis etablierter Forschung. Es ist **nicht wissenschaftlich validiert** und wird auch nicht als validiert dargestellt.
+> Methodische und wissenschaftliche Begründung: [`PSYCHOLOGICAL_FOUNDATION.md`](./PSYCHOLOGICAL_FOUNDATION.md). Das Reflexionsmodell ist eine **eigene konzeptionelle Synthese** auf Basis etablierter Forschung. Es ist **nicht wissenschaftlich validiert** und wird auch nicht als validiert dargestellt.
 
 ## Kernfunktion
 
@@ -151,11 +170,33 @@ Der Lebenskompass hilft dem Nutzer zu verstehen:
 * Welche Möglichkeiten ergeben sich daraus – auch ganz konkret im Alltag (Abschnitt 9a)?
 * Was lerne ich durch meine Erfahrungen?
 
+## Die Erkenntnis-Schleife
+
+Das Produkt ermöglicht einen kontinuierlichen Erkenntnisprozess. Diese Schleife ist der Kern des Produkts:
+
+```text
+1. Wahrnehmen              Was beschäftigt mich gerade? Was fühlt sich stimmig oder unstimmig an?
+        ↓
+2. Verstehen               Welche Werte, Bedürfnisse, Wünsche und Motive könnten dahinterliegen?
+        ↓
+3. Zusammenhänge erkennen  Wo passen Wünsche und Lebensrealität zusammen? Wo entstehen Spannungen?
+        ↓
+4. Möglichkeiten entdecken Welche unterschiedlichen Wege könnte ich einschlagen?
+        ↓
+5. Erproben                Was kann ich im Kleinen ausprobieren?
+        ↓
+6. Integrieren             Was habe ich über mich gelernt? Was verändert sich dadurch?
+        ↓
+   (zurück zu 1)
+```
+
+Zuordnung der Schritte zu Reflexionsperspektiven, Bereichen der App und JTBD: Abschnitt 6.2, 12 und 21.
+
 ---
 
 # 6. LEBENSKOMPASS – REFLEXIONSMODELL
 
-**Status:** vorläufige Struktur, Stand 2026-11-21. Konkrete Unterthemen, Fragen, Antwortvorschläge und Vertiefungspfade werden noch gemeinsam ausgearbeitet. Dieses Modell **ersetzt** die bisherigen „sieben Ebenen“ (Überführung siehe 6.5).
+**Status:** vorläufige Struktur, Stand 2026-11-22. Konkrete Unterthemen, Fragen, Antwortvorschläge und Vertiefungspfade werden noch gemeinsam ausgearbeitet. Dieses Modell **ersetzt** die bisherigen „sieben Ebenen“ (Überführung siehe 6.7).
 
 Das Modell verbindet **äußere Lebensrealität** mit **innerem Erleben** in drei Ebenen:
 
@@ -166,44 +207,58 @@ EBENE 1 – LEBENSWELT    ×    EBENE 2 – PERSPEKTIVEN    →    EBENE 3 – E
                                                               oder verworfen)
 ```
 
-Das Modell ist eine **Landkarte, kein Pensum.** Nutzer wählen die Bereiche, die sie gerade beschäftigen, und vertiefen dort so weit, wie es für sie sinnvoll ist. Nicht jeder Nutzer durchläuft alle Ebenen.
+Das Modell ist eine **Landkarte, kein Pensum.** Nutzer betrachten die Bereiche, die sie gerade beschäftigen, und vertiefen dort so weit, wie es für sie sinnvoll ist. Nicht jeder Nutzer durchläuft alle Ebenen.
 
 ## 6.1 Ebene 1 – Lebenswelt
 
-Vorläufig zehn Lebensbereiche:
+Zehn Lebensbereiche (vorerst festgelegt, 2026-11-22):
 
-1. Arbeit & Beruf
-2. Finanzen & Sicherheit
-3. Gesundheit & Körper
-4. Liebe & Partnerschaft
-5. Familie & Freundschaften
-6. Wohnen & Lebensumfeld
-7. Freizeit & Erleben
-8. Persönliche Entwicklung
-9. Sinn & innere Ausrichtung
-10. Alltag & Lebensgestaltung
+| # | Lebensbereich | Umfasst (Arbeitsbeschreibung) |
+|---|---|---|
+| 1 | Arbeit & Beruf | – |
+| 2 | Finanzen & Sicherheit | – |
+| 3 | **Gesundheit & Wohlbefinden** | körperliche Gesundheit, psychisches Wohlbefinden, Energie, Vitalität, Schlaf, Regeneration, Bewegung, Ernährung, Selbstfürsorge |
+| 4 | Liebe & Partnerschaft | – |
+| 5 | Familie & Freundschaften | – |
+| 6 | Wohnen & Lebensumfeld | – |
+| 7 | Freizeit & Erleben | – |
+| 8 | **Persönliche Entwicklung** | Lernen, Wachstum, Entfaltung, Kompetenzen, Selbstbild, persönliche Veränderung |
+| 9 | **Sinn & innere Ausrichtung** | Bedeutung, persönliche Orientierung, Werte, Beitrag, die Frage, wofür ich meine Zeit und Energie einsetzen möchte |
+| 10 | Alltag & Lebensgestaltung | – |
 
-Die Bereiche sind ein konzeptioneller Vorschlag und **noch nicht validiert.** Sie sollen möglichst viele Lebenssituationen abbilden, ohne Menschen in starre Kategorien einzuteilen.
+„–“ = Arbeitsbeschreibung noch offen; wird bei der inhaltlichen Ausarbeitung ergänzt.
 
+Festlegungen:
+
+* Die Bereiche sind ein konzeptioneller Vorschlag und **nicht validiert.** Sie sollen viele Lebenssituationen abbilden, ohne Menschen in starre Kategorien einzuteilen.
+* **Gemeinschaft und Engagement** erhalten vorerst **keinen eigenen Bereich.** Sie werden als übergreifende Themen in passenden Bereichen berücksichtigt (konkrete Zuordnung: bei der inhaltlichen Ausarbeitung).
+* **Werte und Bedürfnisse sind keine Lebensbereiche,** sondern übergreifende Reflexionsperspektiven (6.2). Das gilt auch für den Bereich „Sinn & innere Ausrichtung“: Er betrachtet, wofür jemand Zeit und Energie einsetzen möchte; Werte selbst werden über die Perspektive „Werte & Motive“ in allen Bereichen erkundet.
 * Jeder Bereich ist optional. „Trifft gerade nicht zu“ ist eine gültige Antwort.
+* Bereich 3 umfasst ausdrücklich **psychisches Wohlbefinden** und ist damit ein **sensibler Bereich** (Abschnitt 39, `PSYCHOLOGICAL_FOUNDATION.md` §6).
 * Neue oder anders zugeschnittene Bereiche müssen ohne Architekturänderung möglich sein (Abschnitt 70).
-* Abgleich mit OECD, WHOQOL und Cummins sowie bekannte Lücken und Überschneidungen: `PSYCHOLOGICAL_FOUNDATION.md` Abschnitt 3.2.
+* Abgleich mit OECD, WHOQOL und Cummins: `PSYCHOLOGICAL_FOUNDATION.md` §3.2.
 
 ## 6.2 Ebene 2 – Reflexionsperspektiven
 
 Jeder Lebensbereich kann aus sieben Perspektiven betrachtet werden:
 
-1. **Situation:** Wie sieht meine aktuelle Situation aus?
-2. **Erleben:** Wie geht es mir damit?
-3. **Bedürfnisse:** Was brauche ich?
-4. **Werte & Motive:** Was ist mir wirklich wichtig – und warum?
-5. **Ressourcen & Möglichkeiten:** Was steht mir zur Verfügung?
-6. **Spannungen & Zusammenhänge:** Was passt zusammen, was widerspricht sich?
-7. **Wünsche & Richtung:** Wie möchte ich meine Situation gestalten?
+| # | Perspektive | Leitfrage | Schritt der Erkenntnis-Schleife |
+|---|---|---|---|
+| 1 | **Situation** | Wie sieht meine aktuelle Situation aus? | Wahrnehmen |
+| 2 | **Erleben** | Wie geht es mir damit? | Wahrnehmen |
+| 3 | **Bedürfnisse** | Was brauche ich? | Verstehen |
+| 4 | **Werte & Motive** | Was ist mir wirklich wichtig – und warum? | Verstehen |
+| 5 | **Ressourcen & Möglichkeiten** | Was steht mir zur Verfügung? | Möglichkeiten entdecken |
+| 6 | **Spannungen & Zusammenhänge** | Was passt zusammen, was widerspricht sich? | Zusammenhänge erkennen |
+| 7 | **Wünsche & Richtung** | Wie möchte ich meine Situation gestalten? | Möglichkeiten entdecken |
 
-Die Reihenfolge ist eine sinnvolle Standardreihenfolge (beschreiben → verstehen → gestalten), **keine Pflicht.** Der Einstieg ist bei jeder Perspektive möglich.
+Erproben und Integrieren geschehen über Wege, Experimente und Erkenntnisse (Abschnitte 6.3, 62, 63).
 
-Die Abgrenzung zwischen Situation, Erleben, Bedürfnis, Wert, Motiv, Wunsch, Richtung, Ziel, Ressource und Möglichkeit ist für alle Inhalte **verbindlich** (`PSYCHOLOGICAL_FOUNDATION.md` Abschnitt 3.4). Wünsche sind nicht automatisch Ziele (Abschnitt 7).
+Die Reihenfolge ist eine sinnvolle Standardreihenfolge (beschreiben → verstehen → gestalten), **keine Pflicht.**
+
+**Begriffe:** Die Abgrenzung zwischen Situation, Erleben, Bedürfnis, Wert, Motiv, Wunsch, Richtung, Ziel, Ressource und Möglichkeit ist für alle Inhalte **verbindlich** (`PSYCHOLOGICAL_FOUNDATION.md` §3.4). Wünsche sind nicht automatisch Ziele (Abschnitt 7).
+
+**Bedürfnisse und Werte:** Die Selbstbestimmungstheorie (SDT) und die Wertetheorie nach Schwartz dienen als **theoretische Grundlage.** Die Oberfläche verwendet **verständliche Alltagssprache.** Bedürfnisse und Werte werden methodisch sauber unterschieden. Eine von uns zusammengestellte Begriffsliste darf **nicht** als wissenschaftlich einheitliche Bedürfnis- oder Werteliste bezeichnet werden.
 
 ## 6.3 Ebene 3 – Erkenntnisse
 
@@ -216,15 +271,49 @@ Aus der Reflexion entstehen persönliche Erkenntnisse, insbesondere:
 * Wünsche und persönliche Prioritäten
 * mögliche Entwicklungsrichtungen
 
-Regeln:
+Grundregeln (Free und Plus):
 
 * Erkenntnisse werden **nicht** als Tatsachen oder stabile Persönlichkeitsmerkmale behandelt.
 * Jede vorgeschlagene Erkenntnis ist eine **Hypothese,** die der Nutzer **bestätigen, verändern oder verwerfen** kann. Auch bestätigte Erkenntnisse beschreiben den aktuellen Stand.
-* Jede vorgeschlagene Erkenntnis macht nachvollziehbar, aus welchen Antworten sie abgeleitet ist.
-* **Free:** vom Nutzer selbst formulierte Erkenntnisse und einfache, regelbasierte, transparente Muster (z. B. „Freiheit taucht in drei Bereichen auf“), ohne KI.
-* **Plus:** zusätzlich KI-gestützte Hypothesen, nach denselben Regeln.
+* Die **Grundlage** jeder vorgeschlagenen Erkenntnis ist nachvollziehbar („Du hast bei Arbeit und Partnerschaft ‚Zeit‘ genannt“).
 
-## 6.4 UX-Prinzip: Offenheit mit Orientierung
+### Erkenntnisse in Free
+
+Free bietet selbst formulierte Erkenntnisse und **einfache, transparente Muster und Verknüpfungen.** Dafür gilt (Festlegung 2026-11-22):
+
+1. Nur **ausdrücklich angegebene** Informationen werden verknüpft.
+2. **Keine** Persönlichkeitsmerkmale oder psychologischen Hintergründe aus wenigen Antworten ableiten.
+3. Hypothesen werden ausdrücklich als **Möglichkeiten** gekennzeichnet.
+4. Die **Grundlage** jeder Verknüpfung ist nachvollziehbar.
+5. **Keine Scheinerkenntnisse.**
+6. Komplexe psychologische Interpretationen werden **nicht** als automatische Free-Erkenntnisse ausgegeben.
+
+### Erkenntnisse in Plus
+
+Zusätzlich KI-gestützte Hypothesen (Abschnitt 29), nach denselben Grundregeln.
+
+## 6.4 Einstieg
+
+Es gibt **zwei gleichwertige Einstiege:**
+
+1. **Offener Einstieg:** „Was beschäftigt dich gerade?“
+2. **Bereichsbezogener Einstieg:** „Welchen Bereich deines Lebens möchtest du näher betrachten?“
+
+Der Nutzer muss nicht bereits wissen, worum es ihm geht.
+
+## 6.5 Reflexionstiefe
+
+Die Reflexion erfolgt flexibel und freiwillig. UX-Leitplanke:
+
+* **eine Ausgangsfrage,**
+* anschließend **höchstens zwei bis drei gezielte Vertiefungen,** sofern diese sinnvoll sind,
+* weitere Lebensbereiche **nur bei plausiblen Zusammenhängen** einbeziehen,
+* jederzeit **überspringen, pausieren und beenden,**
+* **keine endlosen Warum-Fragen** oder künstlichen Frageketten.
+
+> **Eine gute Erkenntnis ist wichtiger als eine große Anzahl von Fragen.**
+
+## 6.6 UX-Prinzip: Offenheit mit Orientierung
 
 Die Reflexion muss leicht, intuitiv und unbeschwert funktionieren.
 
@@ -238,55 +327,47 @@ Regeln:
 
 * Die App setzt **niemals** voraus, dass ein Nutzer bereits weiß, was ihn beschäftigt oder was er braucht.
 * Antwortvorschläge passen zur jeweiligen Frage und Perspektive, schließen sich nicht gegenseitig aus und erlauben Mehrfachauswahl, wo das inhaltlich sinnvoll ist.
-* Die Reflexion wird schrittweise vertieft. Die App bietet sinnvolle Vertiefung an, erzeugt aber **keine endlosen Frageketten.** Jede Vertiefung hat einen natürlichen Endpunkt.
 * „Ich weiß es noch nicht“ und „für heute genug“ sind gültige Zustände, kein Scheitern.
+* Keine Vollständigkeitsanzeige über alle Bereiche und Perspektiven.
 
-Details, auch zur Orientierung ohne KI: `PSYCHOLOGICAL_FOUNDATION.md` Abschnitt 4.
+Details, auch zur Orientierung ohne KI: `PSYCHOLOGICAL_FOUNDATION.md` §4.
 
-## 6.5 Überführung der bisherigen sieben Ebenen (überholt)
+## 6.7 Überführung der bisherigen sieben Ebenen (überholt)
 
-Die bisherige Struktur „Ebene 1–7“ (MASTER_SPEC v1.0) ist durch das Reflexionsmodell ersetzt. Ihre Inhalte gehen wie folgt auf:
+Die bisherige Struktur „Ebene 1–7“ (v1.0) ist durch das Reflexionsmodell ersetzt:
 
 | Bisherige Ebene | Geht auf in | Anmerkung |
 |---|---|---|
-| 1 – Was macht mich aus? (Eigenschaften, Interessen, Stärken, Erfahrungen, Muster, Energiegeber/-räuber) | Ressourcen & Möglichkeiten (Stärken, Interessen, Erfahrungen); Erleben (was Energie gibt/nimmt); Erkenntnisse (wiederkehrende Muster) | **Offen:** Es gibt keinen eigenen, bereichsübergreifenden Ort für Eigenschaften und Interessen. |
-| 2 – Was ist mir wichtig? | Werte & Motive | Werte werden pro Bereich erfragt und auf Ebene 3 bereichsübergreifend zusammengeführt. |
-| 3 – Was brauche ich? | Bedürfnisse | Bisherige Beispiellisten überschneiden sich mit den Werten (Sicherheit, Ruhe, Anerkennung). Sie werden nach der Begriffsabgrenzung neu sortiert. |
-| 4 – Was wünsche ich mir? | Wünsche & Richtung | Abschnitt 7 gilt unverändert. |
-| 5 – Wie möchte ich leben? | Wünsche & Richtung; bereichsübergreifend auf Ebene 3 | – |
-| 6 – Wie möchte ich nicht leben? | Wünsche & Richtung (Einstieg über Abgrenzung) | Bleibt als ausdrücklicher Zugang erhalten. Eine Umformulierung in eine Annäherungsrichtung wird angeboten, nicht erzwungen. |
-| 7 – Was möchte ich bewirken? | Lebensbereich „Sinn & innere Ausrichtung“; Werte & Motive | Weiterhin gilt: „ZDE“ nicht im UI, kein Pflichtkonzept, der Nutzer muss keinen Zweck definieren. |
+| 1 – Was macht mich aus? (Eigenschaften, Interessen, Stärken, Erfahrungen, Muster, Energiegeber/-räuber) | Ressourcen & Möglichkeiten; Erleben; Erkenntnisse (wiederkehrende Muster); teilweise Bereich „Persönliche Entwicklung“ (Selbstbild) | **Offen:** ob Eigenschaften und Interessen einen eigenen bereichsübergreifenden Ort brauchen |
+| 2 – Was ist mir wichtig? | Werte & Motive | pro Bereich erfragt, auf Ebene 3 bereichsübergreifend zusammengeführt |
+| 3 – Was brauche ich? | Bedürfnisse | bisherige Beispiellisten überschneiden sich mit Werten; werden nach Begriffsabgrenzung neu sortiert |
+| 4 – Was wünsche ich mir? | Wünsche & Richtung | Abschnitt 7 gilt unverändert |
+| 5 – Wie möchte ich leben? | Wünsche & Richtung; Ebene 3 | – |
+| 6 – Wie möchte ich nicht leben? | Wünsche & Richtung (Einstieg über Abgrenzung) | bleibt als Zugang erhalten; Umformulierung in eine Annäherungsrichtung wird angeboten, nicht erzwungen |
+| 7 – Was möchte ich bewirken? | Bereich „Sinn & innere Ausrichtung“ (Beitrag); Werte & Motive | Der Nutzer muss keinen Zweck definieren. Der frühere Begriff „ZDE“ ist **ausschließlich interne historische Inspiration** – kein Produktbegriff, keine wissenschaftliche Theorie, nicht im UI. |
 
-Die bisherigen Beispiellisten (Werte, Bedürfnisse, Wünsche, Negativdefinitionen) bleiben **Rohmaterial für Antwortvorschläge.** Sie werden bei der inhaltlichen Ausarbeitung nach den Qualitätskriterien (`PSYCHOLOGICAL_FOUNDATION.md` Abschnitt 7) geprüft.
+Die bisherigen Beispiellisten bleiben **Rohmaterial für Antwortvorschläge** und werden nach den Qualitätskriterien (`PSYCHOLOGICAL_FOUNDATION.md` §7) geprüft.
 
 ---
 
 # 7. WÜNSCHE SIND NICHT AUTOMATISCH ZIELE
 
-Die KI muss zwischen oberflächlichem Wunsch und tieferliegendem Bedürfnis unterscheiden.
+Hinter einem Wunsch steht oft ein tieferliegendes Bedürfnis oder Motiv.
 
 Beispiel:
 
-USER:
-„Ich möchte reich sein.“
-
-COACH:
-
-„Was würde sich in deinem Leben verändern, wenn du reich wärst?“
-
-USER:
-„Ich müsste nicht mehr in meinem Job arbeiten.“
-
-COACH:
-
-„Was fehlt dir in deinem Job?“
-
-USER:
-„Zeit für meine Familie.“
+> Wunsch: „Ich möchte reich sein.“
+> Frage: „Was würde sich in deinem Leben verändern, wenn du reich wärst?“
+> Antwort: „Ich müsste nicht mehr in meinem Job arbeiten.“
+> Frage: „Was fehlt dir in deinem Job?“
+> Antwort: „Zeit für meine Familie.“
 
 Der ursprüngliche Wunsch „reich werden“ ist damit möglicherweise nur ein Mittel.
 
-Die KI darf diesen Zusammenhang vorsichtig sichtbar machen.
+* **Free:** als geführte Fragefolge („Warum-Leiter“) innerhalb der Leitplanke aus 6.5 (höchstens zwei bis drei Vertiefungen); der Zusammenhang wird vom Nutzer selbst formuliert oder als transparente Verknüpfung seiner Antworten angeboten.
+* **Plus:** zusätzlich dialogisch durch die KI-Begleitung, die den Zusammenhang vorsichtig als Hypothese sichtbar machen darf.
+
+Wünsche werden nicht bewertet, sondern erkundet.
 
 ---
 
@@ -329,10 +410,6 @@ Erst danach entstehen konkrete Wege.
 Das ist ein zentrales Produktprinzip.
 
 Bei größeren Entscheidungen soll die App zunächst **2–4 plausible Möglichkeiten** darstellen.
-
-Beispiel:
-
-> „Ich sehe aktuell vier mögliche Wege.“
 
 Für jeden Weg:
 
@@ -398,7 +475,7 @@ optional zurück in der App: Idee als kleines Experiment übernehmen (Abschnitt 
 * **Thematische Passung:** Vorschläge ergeben sich aus Lebensbereich und erkannter Richtung, nicht aus kommerziellen Interessen.
 * **Keine Scheinprüfung:** Kein Anbieter wird als geprüft, empfohlen oder „passend für dich“ bezeichnet, wenn keine entsprechende Prüfung erfolgt ist.
 * **Keine bezahlten Platzierungen oder Affiliate-Links** ohne gesonderte Produktentscheidung. Das ist eine Monetarisierungsfrage und erfordert Freigabe (`CLAUDE.md` §5).
-* **Sensible Suchen:** Bei Suchbegriffen mit Bezug zu Gesundheit, psychischer Belastung, Finanzen in Notlagen o. Ä. weist die App darauf hin, dass der Suchbegriff an den externen Dienst übertragen wird. **Krisen- und Hilfeangebote** bleiben feste, deterministische Hinweise der Safety-Schicht und werden nicht über eine Kartensuche vermittelt.
+* **Sensible Suchen:** Bei Suchbegriffen mit Bezug zu Gesundheit, psychischer Belastung, Finanzen in Notlagen o. Ä. weist die App darauf hin, dass der Suchbegriff an den externen Dienst übertragen wird. **Krisen- und Hilfeangebote** bleiben feste, deterministische Hinweise der Schutzlogik (Abschnitt 39) und werden nicht über eine Kartensuche vermittelt.
 * **Free und Plus (Vorschlag):** Free enthält die redaktionellen Ideen und den Absprung zur Kartensuche (keine KI, keine API-Kosten, kein Backend). Plus kann Ideen zusätzlich per KI auf die persönliche Situation zuschneiden. Die Ortssuche bleibt gleich.
 
 ## Beispielhafte Zuordnung zu Lebensbereichen
@@ -407,7 +484,7 @@ Nur zur Illustration, keine finalen Inhalte:
 
 | Lebensbereich | Beispiele | Kostenlose / niedrigschwellige Beispiele |
 |---|---|---|
-| Gesundheit & Körper | Yoga, Fitness, Schwimmen | Spaziergänge, Lauftreffs, Outdoor-Fitnessgeräte im Park |
+| Gesundheit & Wohlbefinden | Yoga, Fitness, Schwimmen | Spaziergänge, Lauftreffs, Outdoor-Fitnessgeräte im Park |
 | Persönliche Entwicklung | Workshops, Kurse, Weiterbildung | Bibliotheken, offene Vorträge, Online-Kurse |
 | Freizeit & Erleben | Veranstaltungen, Kultur, Naturangebote | Wanderwege, kostenlose Museumstage, Parks |
 | Familie & Freundschaften | Familienangebote, Vereine, Freizeitaktivitäten | Spielplätze, Familienzentren, Nachbarschaftstreffs |
@@ -416,7 +493,7 @@ Nur zur Illustration, keine finalen Inhalte:
 
 ## Zuordnung (Entwicklungsregel, Abschnitt 76)
 
-* **JTBD:** 3 – Möglichkeiten entdecken; 5 – Gestaltung
+* **JTBD:** primärer JTBD; Teil-JTBD 3 – Möglichkeiten entdecken; 5 – Gestaltung
 * **Lebenskompass:** Perspektiven „Ressourcen & Möglichkeiten“ und „Wünsche & Richtung“; Ebene 3 (Entwicklungsrichtungen)
 * **Emotion:** „Ich sehe, dass ich konkret etwas tun kann.“ (Zuversicht, Selbstwirksamkeit)
 * **KI:** in Free nicht nötig; in Plus optional zur Personalisierung der Ideen
@@ -442,17 +519,18 @@ Die App zeigt mehrere plausible Wege.
 
 Wenn der Nutzer einen Weg wählt:
 
-→ nächster konkreter Schritt.
+→ nächster konkreter Schritt (kleines Experiment, optional mit Wenn-dann-Plan).
 
 ## Stufe 3 – Nutzer bittet um Orientierung
 
 Wenn der Nutzer sagt:
 
-> „Ich kann mich nicht entscheiden. Was würdest du tun?“
+> „Ich kann mich nicht entscheiden.“
 
-darf die KI stärker einordnen.
+* **Free:** Die App hilft beim Abwägen, ohne selbst einzuordnen: Gegenüberstellung der Wege anhand der eigenen Antworten (welche Bedürfnisse und Werte jeder Weg anspricht, welche Spannungen bestehen, welcher kleine Test möglich wäre).
+* **Plus:** Die KI-Begleitung darf auf ausdrücklichen Wunsch stärker einordnen.
 
-Beispiel:
+Beispiel (Plus):
 
 > „Wenn ich das zusammennehme, was du bisher über deine Bedürfnisse, Werte und Erfahrungen erzählt hast, erscheint mir Weg B momentan am stimmigsten, vor allem weil …“
 
@@ -460,7 +538,7 @@ Danach:
 
 > „Das ist keine objektiv richtige Entscheidung. Weg A würde stärker auf Sicherheit einzahlen, Weg C stärker auf Freiheit.“
 
-Die KI unterstützt die Entscheidung, übernimmt sie aber nicht.
+Die App unterstützt die Entscheidung, übernimmt sie aber nicht.
 
 ---
 
@@ -484,39 +562,33 @@ Informationen müssen daher zeitlich veränderbar sein.
 
 Keine zentrale Information darf als unveränderliche Identität behandelt werden.
 
+Erkenntnisse sind datiert und dürfen später erneut geprüft, verändert oder verworfen werden (Abschnitt 6.3).
+
 ---
 
-# 12. KERN-JTBD
+# 12. JOBS TO BE DONE
 
-Die folgenden Jobs to Be Done bilden die funktionale Grundlage.
+## Primärer JTBD
 
-## JTBD 1 – Orientierung
+> **„Wenn ich mein Leben bewusster gestalten oder etwas verändern möchte, hilft mir der Lebenskompass, mich selbst und meine Lebenssituation besser zu verstehen, neue Möglichkeiten zu erkennen und herauszufinden, wie ich mein Leben nach meinen Vorstellungen gestalten kann.“**
 
-„Ich möchte verstehen, wo ich gerade im Leben stehe.“
+(Festlegung 2026-11-22)
 
-## JTBD 2 – Selbstverständnis
+## Teil-JTBD
 
-„Ich möchte verstehen, was mir wirklich wichtig ist und warum.“
+Die bisherigen sieben JTBD bleiben als **Teil-Jobs** erhalten. Sie konkretisieren den primären JTBD entlang der Erkenntnis-Schleife:
 
-## JTBD 3 – Möglichkeiten entdecken
+| Teil-JTBD | Formulierung | Schritt der Schleife |
+|---|---|---|
+| 1 – Orientierung | „Ich möchte verstehen, wo ich gerade im Leben stehe.“ | Wahrnehmen |
+| 2 – Selbstverständnis | „Ich möchte verstehen, was mir wirklich wichtig ist und warum.“ | Verstehen, Zusammenhänge erkennen |
+| 3 – Möglichkeiten entdecken | „Ich möchte Möglichkeiten sehen, auf die ich allein vielleicht nicht gekommen wäre.“ | Möglichkeiten entdecken |
+| 4 – Entscheidung | „Ich möchte verschiedene Wege abwägen und bewusst entscheiden.“ | Möglichkeiten entdecken |
+| 5 – Gestaltung | „Ich möchte mein Leben aktiv gestalten und konkrete Schritte gehen.“ | Erproben |
+| 6 – Entwicklung | „Ich möchte aus meinen Erfahrungen lernen und mich weiterentwickeln.“ | Integrieren |
+| 7 – Begleitung | „Ich möchte über längere Zeit einen verlässlichen Ort haben, an dem ich meine Entwicklung reflektieren kann.“ | gesamte Schleife; in Plus zusätzlich individuelle Begleitung |
 
-„Ich möchte Möglichkeiten sehen, auf die ich allein vielleicht nicht gekommen wäre.“
-
-## JTBD 4 – Entscheidung
-
-„Ich möchte verschiedene Wege abwägen und bewusst entscheiden.“
-
-## JTBD 5 – Gestaltung
-
-„Ich möchte mein Leben aktiv gestalten und konkrete Schritte gehen.“
-
-## JTBD 6 – Entwicklung
-
-„Ich möchte aus meinen Erfahrungen lernen und mich weiterentwickeln.“
-
-## JTBD 7 – Begleitung
-
-„Ich möchte über längere Zeit einen verlässlichen Ort haben, an dem ich meine Entwicklung reflektieren kann.“
+Die Hierarchie aus Abschnitt 1 gilt auch hier: Selbstverständnis (Teil-JTBD 1–2) ist die Grundlage, nicht das Endziel.
 
 ---
 
@@ -535,53 +607,32 @@ Keine Funktion nur für:
 
 # 14. ZIELGRUPPENMODELL
 
-Die Zielgruppe wird nicht über starre Personas allein definiert.
+Die Zielgruppe wird **über Lebenssituation und Orientierungsbedürfnis** definiert, nicht primär über Alter, Geschlecht oder Beruf.
 
-Es werden drei Dimensionen kombiniert:
+## Typische Ausgangssituationen
 
-## Dimension A – Lebenssituation
+* berufliche Neuorientierung
+* Suche nach Sinn und persönlicher Erfüllung
+* Wunsch nach Veränderung
+* Unzufriedenheit trotz eigentlich guter Lebensumstände
+* viele Wünsche und Ideen, aber keine klare Richtung
+* wichtige Lebensentscheidungen
+* Wunsch, sich selbst besser kennenzulernen
+* das Gefühl, dass im eigenen Leben noch mehr möglich ist
 
-Beispiele:
+## Ergänzende Dimensionen
 
-* berufliche Veränderung
-* Beziehung
-* Familienphase
-* Neuorientierung
-* Überforderung
-* Aufbruch
-* persönliches Wachstum
-* finanzielle Veränderung
-* Ruhestand
-* Neustart
+Zur Beschreibung von Nutzungssituationen (z. B. für Personas, Abschnitt 17) können zusätzlich kombiniert werden:
 
-## Dimension B – Wunsch / Bedürfnis
+* **Lebenssituation** (v1.0-Dimension A), z. B. berufliche Veränderung, Beziehung, Familienphase, Neuorientierung, Überforderung, Aufbruch, persönliches Wachstum, finanzielle Veränderung, Ruhestand, Neustart
+* **Wunsch / Bedürfnis** (v1.0-Dimension B), z. B. glücklich werden, sich selbst finden, reich werden / finanzielle Freiheit, Freiheit, Sicherheit, berufliche Erfüllung, Beziehungen, Wirkung, Entwicklung
+* **Begleitbedarf** (v1.0-Dimension C), z. B. Orientierung, Inspiration, Struktur, Reflexion, Herausforderung, emotionale Unterstützung, konkrete Handlungsschritte, Möglichkeiten
 
-Beispiele:
+Hinweis: Bei „emotionaler Unterstützung“ und „Überforderung“ gelten die Grenzen aus Abschnitt 37–39 (keine Therapie, Verweis auf Hilfe).
 
-* glücklich werden
-* sich selbst finden
-* reich werden / finanzielle Freiheit
-* Freiheit
-* Sicherheit
-* berufliche Erfüllung
-* Beziehungen
-* Wirkung
-* Entwicklung
+Zielgruppen entstehen aus Kombinationen, nicht aus festen Segmenten.
 
-## Dimension C – UX-/Begleitbedarf
-
-Beispiele:
-
-* Orientierung
-* Inspiration
-* Struktur
-* Reflexion
-* Herausforderung
-* emotionale Unterstützung
-* konkrete Handlungsschritte
-* Möglichkeiten
-
-Zielgruppen entstehen aus Kombinationen dieser Dimensionen.
+**Abgrenzung:** Menschen in akuten psychischen Krisen sind **nicht** Zielgruppe der Methodik. Für sie gelten die Schutz- und Verweisregeln aus Abschnitt 39.
 
 ---
 
@@ -605,11 +656,13 @@ Die wissenschaftliche Grundlage, die abgeleitete Methodik, Übungstypen, Grenzen
 
 ---
 
-# 16. LIMBIC® MAP UND MOTIVATION
+# 16. MOTIVATION OHNE TYPISIERUNG
 
-Die Limbic® Map und weitere Motivationsmodelle dienen als internes Design- und Personalisierungsmodell.
+*(ersetzt „Limbic® Map und Motivation“ aus v1.0)*
 
-Sie dürfen nicht als starres Nutzeretikett verwendet werden.
+**Festlegung 2026-11-22:** Die Limbic® Map wird **nicht** als wissenschaftliche Grundlage, Klassifikationsmodell oder Instrument der Nutzerprofilierung verwendet.
+
+Motivation wird auf Grundlage der in `PSYCHOLOGICAL_FOUNDATION.md` §2.3 und §2.5 beschriebenen Forschung betrachtet (Grundbedürfnisse, intrinsische/extrinsische Ziele, Selbstkonkordanz, Annäherung/Vermeidung) – **situativ, nicht als Eigenschaft.**
 
 Nicht:
 
@@ -619,17 +672,7 @@ Sondern:
 
 > „In dieser Situation scheint Sicherheit für dich gerade eine hohe Bedeutung zu haben.“
 
-Motivationsdimensionen können beispielsweise beeinflussen:
-
-* Sprache
-* Bildwelt
-* UX
-* Impulse
-* Empfehlungen
-* Coach-Verhalten
-* Motivation
-
-Menschen dürfen mehrere und wechselnde Motivationsmuster haben.
+Menschen dürfen mehrere und wechselnde Motive haben. Situative Anpassungen von Sprache und Impulsen folgen den Regeln aus Abschnitt 33/34.
 
 ---
 
@@ -644,7 +687,7 @@ Eine Persona enthält:
 * Bedürfnisse
 * Wünsche
 * Werte
-* Motivationsmuster
+* Motive
 * Barrieren
 * UX-Bedürfnisse
 * typische Fragen
@@ -684,16 +727,17 @@ Personas sind keine statischen Zielgruppen.
 
 ---
 
-# 19. DAILY ANCHOR
+# 19. „HEUTE“ – RUHIGER EINSTIEGSPUNKT
 
-Mein Lebensplan soll ein täglicher Anker sein:
+*(ersetzt „Daily Anchor“ aus v1.0)*
 
-* Ruhepol
-* Motivator
-* Reflexionsraum
-* Orientierungspunkt
+„Heute“ ist ein **ruhiger, jederzeit nutzbarer Einstiegspunkt** (Festlegung 2026-11-22):
 
-Der Nutzer soll nicht das Gefühl haben:
+* **kein** täglicher Anker
+* **keine** tägliche Nutzungspflicht
+* **kein** Druck durch Streaks, Zähler oder ähnliche Mechanismen
+
+Der Nutzer soll nie das Gefühl haben:
 
 > „Ich muss heute eine Aufgabe erledigen.“
 
@@ -701,11 +745,13 @@ Mögliche Zustände:
 
 ### „Heute ist etwas für dich da.“
 
-### „Du kannst heute einfach ankommen.“
+### „Du kannst einfach ankommen.“
 
-### „Heute musst du nichts tun.“
+### „Du musst nichts tun.“
 
-Auch keine Interaktion ist ein gültiger Zustand.
+Auch keine Interaktion – und auch eine längere Pause – ist ein gültiger Zustand. Wer nach Wochen zurückkommt, wird nicht mit Versäumtem konfrontiert.
+
+Gründe, wiederzukommen, entstehen aus dem eigenen Prozess (z. B. ein selbst gewähltes Experiment, eine offene Frage), nicht aus Nutzungsdruck.
 
 ---
 
@@ -719,7 +765,7 @@ und keinen separaten:
 
 > „ChatGPT“
 
-Die KI ist in die gesamte Anwendung integriert.
+Free enthält keine KI. In Plus ist die KI-Begleitung **kontextbezogen** in die bestehenden Bereiche eingebettet und keine eigenständige Chat-Oberfläche im Mittelpunkt.
 
 Der Nutzer erlebt:
 
@@ -733,23 +779,25 @@ nicht:
 
 # 21. HAUPTNAVIGATION
 
-Die finale Navigation muss übersichtlich bleiben.
+Die Navigation bleibt übersichtlich. Kernbereiche und ihre Rolle in der Erkenntnis-Schleife:
 
-Empfohlene Kernbereiche:
+| Bereich | Rolle | Schritt der Schleife |
+|---|---|---|
+| **Heute** | ruhiger Einstieg; offenen Einstieg („Was beschäftigt dich?“) anbieten; laufendes Experiment oder offene Frage aufgreifen | Wahrnehmen |
+| **Lebenskompass** | Landkarte aus Lebensbereichen, Perspektiven und Erkenntnissen; bereichsbezogener Einstieg | Verstehen, Zusammenhänge erkennen |
+| **Wege** | Möglichkeiten, Vergleich, kleine Experimente | Möglichkeiten entdecken, Erproben |
+| **Entwicklung** | Experimente auswerten, Erkenntnisse und Veränderungen über Zeit | Integrieren |
+| **Profil** | eigene Daten, Kontrolle, Einstellungen, Hilfe, Plus | – |
 
-1. **Heute**
-2. **Lebenskompass**
-3. **Meine Wege**
-4. **Entwicklung**
-5. **Profil**
+Die Bezeichnung „Meine Wege“ (v1.0) und „Wege“ (aktuelle App) sind gleichbedeutend; die finale Benennung ist eine UI-Detailentscheidung.
 
-Der Coach erscheint kontextbezogen und ist kein eigener KI-Tab.
+Die KI-Begleitung (Plus) erscheint kontextbezogen und ist kein eigener Tab.
 
 ---
 
 # 22. SCREEN-DOKUMENTATIONSSTANDARD
 
-Jeder Screen muss nach diesem Schema beschrieben werden:
+Jeder Screen wird nach diesem Schema beschrieben:
 
 ### Ziel des Screens
 
@@ -767,15 +815,17 @@ Welche Informationen sieht der Nutzer?
 
 Was kann er tun?
 
-### KI im Hintergrund
+### Free-Verhalten
 
-Welche KI-Funktionen laufen?
+Was leistet der Screen ohne KI, ohne Konto und offline?
+
+### Plus-Ergänzung (KI im Hintergrund)
+
+Welche KI-Funktionen kommen in Plus hinzu, falls überhaupt?
 
 ### Emotion
 
 Welche Emotion soll der Nutzer mitnehmen?
-
-Zusätzlich für die technische Spezifikation:
 
 ### JTBD
 
@@ -783,7 +833,11 @@ Welcher Job wird erfüllt?
 
 ### Lebenskompass-Bezug
 
-Welche Ebene wird genutzt?
+Welche Lebensbereiche, Perspektiven oder Erkenntnisse werden genutzt?
+
+### Schutz und Datenschutz
+
+Welche sensiblen Inhalte können entstehen? Welche Hinweise sind nötig?
 
 ### Success Criteria
 
@@ -791,78 +845,49 @@ Woran erkennen wir, dass der Screen funktioniert?
 
 ---
 
-# 23. KI-ARCHITEKTUR
+# 23. KI-BEGLEITUNG IN PLUS – ÜBERBLICK
 
-Die KI ist modular aufgebaut.
+Die KI ist **ausschließlich Teil von Plus** (Abschnitt 69). Free enthält keine KI-Aufrufe.
 
-```text
-G1 JTBD Engine
-G2 Context Engine
-G3 Memory Engine
-G4 Insight Engine
-G5 Coach Engine
-G6 Recommendation Engine
-G7 Personalization Engine
-G8 Push Engine
-G9 Safety & Boundaries
-```
+Grundsatz:
 
-Diese Module sind interne Architekturkomponenten.
+> **Free gibt dem Nutzer eine gute Methode an die Hand. Plus begleitet ihn individuell durch diese Methode.**
 
-Sie werden nicht als UI sichtbar.
+Die KI ist keine ChatGPT-Kopie, sondern eine Unterstützung innerhalb der bestehenden Produktlogik. Sie folgt derselben Methodik (Abschnitt 6, `PSYCHOLOGICAL_FOUNDATION.md`), denselben Erkenntnisregeln (6.3) und denselben Schutzregeln (Abschnitt 37–39).
+
+Produktseitig beschrieben sind:
+
+* Coach-Verhalten (Abschnitt 30, 31, 65, 66)
+* Memory-Prinzipien (Abschnitt 26–28)
+* KI-gestützte Erkenntnisse (Abschnitt 29)
+* Empfehlungen und Personalisierung (Abschnitt 32–35)
+* Safety (Abschnitt 37–39)
+
+Die **technische Umsetzung** (Pipeline, Module, Provider-Abstraktion, Nutzungslimits) steht in `ARCHITECTURE.md` §7. Die bisher geplanten neun Engines (G1–G9) werden **nicht automatisch alle umgesetzt;** der erste Plus-Prototyp nutzt eine reduzierte Pipeline (`ARCHITECTURE.md` §7.3).
 
 ---
 
 # 24. G1 – JTBD ENGINE
 
-Aufgabe:
-
-Erkennen, welcher persönliche Job aktuell relevant ist.
-
-Input:
-
-* Nutzerinteraktion
-* Lebenskompass
-* Ziele
-* aktuelle Situation
-* Gesprächskontext
-* gespeicherte Insights
-
-Output:
-
-```text
-currentJTBD
-confidence
-reason
-```
+→ **Verschoben** nach `ARCHITECTURE.md` §7.4 (spätere Ausbaustufe, nicht Teil des ersten Plus-Prototyps).
 
 ---
 
 # 25. G2 – CONTEXT ENGINE
 
-Ermittelt den aktuellen Kontext.
-
-Beispiele:
-
-* Tageszeit
-* aktueller Lebensbereich
-* aktive Ziele
-* offene Fragen
-* letzte Interaktion
-* relevante Insights
-* aktuelle Lebenssituation
-
-Context darf nicht automatisch als dauerhafte Memory gespeichert werden.
+→ **Verschoben** nach `ARCHITECTURE.md` §7.3 (Kontextzusammenstellung) und §7.6 (Context Budget). Produktregel bleibt: Kontext wird nicht automatisch als dauerhafte Memory gespeichert.
 
 ---
 
-# 26. G3 – MEMORY ENGINE
+# 26. MEMORY (PLUS)
 
 Grundprinzip:
 
 > Nicht alles speichern. Das Wesentliche bewahren.
 
-Es gibt mehrere Ebenen.
+Persönliche Memory ist eine **Plus-Funktion.** In Free gibt es keine KI-Memory; der Nutzer verwaltet seine Einträge und Erkenntnisse selbst, lokal auf dem Gerät.
+
+Es gibt mehrere Ebenen:
 
 ### Conversation Memory
 
@@ -874,11 +899,13 @@ Relevante langfristige Informationen.
 
 ### Insight Memory
 
-Erkenntnisse über den Nutzer.
+Vom Nutzer bestätigte Erkenntnisse.
 
 ### Development Snapshot
 
 Verdichteter Entwicklungsstand.
+
+Umfang im ersten Plus-Prototyp: `ARCHITECTURE.md` §8.
 
 ---
 
@@ -903,11 +930,13 @@ Er enthält beispielsweise:
 
 Nicht relevante Gesprächsdetails werden nicht dauerhaft übernommen.
 
+Automatisch erzeugte Snapshots sind eine Plus-Funktion (spätere Ausbaustufe). In Free kann der Nutzer selbst zurückblicken (Abschnitt 63).
+
 ---
 
 # 28. MEMORY-PRINZIP
 
-Die KI muss zwischen:
+Die KI muss unterscheiden zwischen:
 
 ### Fakt
 
@@ -925,15 +954,17 @@ Die KI muss zwischen:
 
 „Der Nutzer hat erkannt, dass zeitliche Freiheit wichtiger ist als Status.“
 
-unterscheiden.
-
 Hypothesen dürfen nicht als Fakten behandelt werden.
+
+Der Nutzer kann jede gespeicherte Information einsehen, korrigieren und löschen.
 
 ---
 
-# 29. G4 – INSIGHT ENGINE
+# 29. KI-GESTÜTZTE ERKENNTNISSE (PLUS)
 
-Die Insight Engine erkennt mögliche persönliche Erkenntnisse.
+*(v1.0: „G4 – Insight Engine“)*
+
+In Plus kann die KI mögliche Erkenntnisse vorschlagen, die über die transparenten Free-Muster hinausgehen.
 
 Beispiel:
 
@@ -944,25 +975,26 @@ Der Nutzer sagt mehrfach:
 * Ich möchte weniger arbeiten.
 * Familie ist mir wichtig.
 
-Möglicher Insight:
+Möglicher Vorschlag:
 
 > „Es scheint, dass hinter deinem Wunsch nach finanzieller Freiheit vor allem der Wunsch nach zeitlicher Freiheit steckt.“
 
-Die KI muss dies als Hypothese formulieren:
+Regeln (zusätzlich zu Abschnitt 6.3):
 
-> „Es scheint …“
+* Formulierung als Hypothese („Es scheint …“), nie „Der wahre Grund ist …“.
+* Die Herleitung ist sichtbar.
+* Der Nutzer kann bestätigen, verändern oder verwerfen.
+* Keine Diagnosen, keine klinischen Deutungen.
 
-nicht:
-
-> „Der wahre Grund ist …“
-
-Der Nutzer kann Insight bestätigen, verändern oder verwerfen.
+Technische Umsetzung: `ARCHITECTURE.md` §7.
 
 ---
 
-# 30. G5 – COACH ENGINE
+# 30. KI-COACH (PLUS)
 
-Der Coach ist die zentrale KI-Erfahrung der Plus-Version.
+*(v1.0: „G5 – Coach Engine“)*
+
+Der Coach ist die zentrale KI-Erfahrung der Plus-Version – eingebettet in die Methode, nicht an ihrer Stelle.
 
 Der Coach soll:
 
@@ -984,6 +1016,8 @@ Der Coach darf nicht:
 * professionelle Therapie ersetzen
 * unbegründete Gewissheiten behaupten
 
+Auch für den Coach gilt die Leitplanke zur Reflexionstiefe (Abschnitt 6.5): gezielte Rückfragen statt endloser Frageketten.
+
 ---
 
 # 31. COACH-PRINZIP
@@ -1003,21 +1037,23 @@ Er erkennt, ob zunächst nötig ist:
 
 ---
 
-# 32. G6 – RECOMMENDATION ENGINE
+# 32. EMPFEHLUNGEN UND IMPULSE
 
 Frage:
 
-> „Was könnte diesem Menschen jetzt am meisten helfen?“
+> „Was könnte diesem Menschen jetzt helfen?“
 
 Mögliche Empfehlungen:
 
-* Tagesfokus
 * Impuls
 * Lebensfrage
 * Reflexion
-* Coach-Gespräch
 * nächster Schritt
+* Coach-Gespräch (Plus)
 * nichts
+
+* **Free:** redaktionell entwickelte, kontextbezogene Impulse (z. B. passend zum gewählten Lebensbereich oder laufenden Experiment), regelbasiert und ohne KI.
+* **Plus:** zusätzlich durch KI personalisierte Impulse (spätere Ausbaustufe, nicht Teil des ersten Plus-Prototyps).
 
 Empfehlungen sind nicht engagement-optimiert.
 
@@ -1027,7 +1063,7 @@ Grundregel:
 
 ---
 
-# 33. G7 – PERSONALIZATION ENGINE
+# 33. PERSONALISIERUNG
 
 Personalisierung erfolgt auf drei Ebenen:
 
@@ -1049,13 +1085,15 @@ Personalisierbar:
 * Tiefe
 * Sprache
 * Kommunikationsstil
-* Coach-Verhalten
+* Coach-Verhalten (Plus)
 * Interaktionsform
 * Timing
 * Themen
-* Motivationsansprache
 
 Explizite Präferenzen haben immer Vorrang vor implizit gelernten Präferenzen.
+
+* **Free:** nur explizit vom Nutzer gesetzte Einstellungen, lokal gespeichert.
+* **Plus:** zusätzlich implizit gelernte Präferenzen (spätere Ausbaustufe).
 
 ---
 
@@ -1091,40 +1129,46 @@ Ziel:
 
 **Horizonterweiterung statt Filterblase.**
 
+Die Leitplanke aus 6.5 gilt: weitere Lebensbereiche nur bei plausiblen Zusammenhängen.
+
 ---
 
-# 36. G8 – PUSH ENGINE
+# 36. ERINNERUNGEN UND EINLADUNGEN
 
-Push-Nachrichten sind persönliche Einladungen, keine Engagement-Tricks.
+*(v1.0: „G8 – Push Engine“)*
 
-Mögliche Trigger:
+Erinnerungen sind persönliche Einladungen, keine Engagement-Tricks.
 
-* offene Frage
-* persönlicher Gesprächsfaden
-* vereinbarter nächster Schritt
-* Ziel/Meilenstein
-* relevante Erkenntnis
-* Tagesfokus
-* Wochenreflexion
-* Coach-Impuls
+## Free
+
+* **Nur lokal gespeicherte, vom Nutzer selbst aktivierte Erinnerungen** (Festlegung 2026-11-22), z. B. an ein selbst gewähltes Experiment.
+* **Keine Server-Push-Nachrichten,** keine verpflichtende Kontoerstellung.
+* Standardmäßig ist keine Erinnerung aktiv.
+
+## Plus
+
+* Ob und in welcher Form Plus serverseitige Push-Einladungen erhält, ist **offen.**
+* Mögliche Anlässe aus v1.0 (nur relevant, falls Server-Push entschieden wird): offene Frage, persönlicher Gesprächsfaden, vereinbarter nächster Schritt, Ziel/Meilenstein, relevante Erkenntnis, Wochenreflexion, Coach-Impuls. Der v1.0-Anlass „Tagesfokus“ entfällt (Abschnitt 19).
+
+## Für alle Erinnerungen
 
 Beispiele:
 
-> „Ich habe eine Frage für dich …“
+> „Du wolltest diese Woche etwas ausprobieren. Magst du kurz draufschauen?“
 
-> „Möchtest du heute kurz darauf schauen?“
-
-> „Du wolltest dich noch mit X beschäftigen. Wollen wir dort weitermachen?“
+> „Hast du Lust, dir eine Frage anzuschauen?“
 
 Keine:
 
 > „Du warst schon 7 Tage nicht hier!“
 
-Keine Schuldkommunikation.
+Keine Schuldkommunikation. Keine sensiblen Inhalte im Benachrichtigungstext.
+
+Technik: `ARCHITECTURE.md` §10.
 
 ---
 
-# 37. G9 – SAFETY & BOUNDARIES
+# 37. SAFETY & BOUNDARIES
 
 Priorität:
 
@@ -1150,6 +1194,8 @@ Die App darf nicht:
 * ohne entsprechende Grundlage individuelle Finanzberatung geben
 * Nutzer isolieren
 
+Diese Regeln gelten für **Free und Plus** – für redaktionelle Inhalte ebenso wie für KI-Antworten.
+
 ---
 
 # 38. EMOTIONALE AUTONOMIE
@@ -1166,9 +1212,19 @@ Ziel:
 
 ---
 
-# 39. SAFETY STATES
+# 39. PSYCHOLOGISCHE SICHERHEIT: SCHUTZ- UND VERWEISREGELN
 
-Intern:
+## In Free und Plus
+
+* **Hilfehinweise sind jederzeit erreichbar** – unabhängig von KI, Konto und Internetverbindung. Inhalte (z. B. Kontaktangaben von Hilfsangeboten) sind fest, redaktionell gepflegt und geprüft.
+* **Sensible Inhalte benötigen klare Schutz- und Verweisregeln** (Festlegung 2026-11-22). Das betrifft insbesondere Bereich 3 „Gesundheit & Wohlbefinden“ (psychisches Wohlbefinden), Perspektiven „Erleben“ und „Spannungen“, Partnerschaft, Finanzen in Notlagen.
+* **Sensible Inhalte und Grenzfälle werden vor Veröffentlichung durch qualifizierte psychologische Fachpersonen geprüft.** Ohne diese Prüfung werden sie nicht veröffentlicht.
+* Fragen laden nicht zur Exploration akuter Krisen ein. Belastende Reflexion endet mit Öffnung, Ressource oder Abschluss, nicht mit einer weiteren Problemfrage (`PSYCHOLOGICAL_FOUNDATION.md` §4.4).
+* **Offen:** ob und wie Freitexte in Free lokal auf Signalwörter geprüft werden, um Hilfehinweise kontextbezogen anzuzeigen; konkrete Verweisregeln und Grenzfälle (Ausarbeitung mit Fachpersonen).
+
+## Zusätzlich in Plus (KI)
+
+Interne Safety States:
 
 ```text
 SAFE
@@ -1186,458 +1242,72 @@ Bei Krise:
 * Sicherheit priorisieren
 * empathisch bleiben
 * menschliche/professionelle Hilfe empfehlen
-* keine tiefen explorativen Coaching-Fragen
+* keine tiefen explorativen Fragen
+
+Safety ist niemals allein KI-basiert; deterministische Regeln sind zusätzlich verankert (`ARCHITECTURE.md` §7.5, §9).
 
 ---
 
-# 40. DATENMODELL – USER
+# 40.–51. DATENMODELLE
 
-```text
-User
-- id
-- email
-- displayName
-- createdAt
-- updatedAt
-- onboardingCompleted
-- subscriptionTier
-```
+→ **Verschoben** nach `ARCHITECTURE.md` Anhang A (Stand v1.0, Überarbeitung für das Reflexionsmodell und Local-first ausstehend).
 
----
+| Abschnitt (v1.0) | Modell |
+|---|---|
+| 40 | User |
+| 41 | LifeCompass |
+| 42 | LifeArea |
+| 43 | Goal |
+| 44 | Path |
+| 45 | Insight |
+| 46 | Memory |
+| 47 | DevelopmentSnapshot |
+| 48 | Recommendation |
+| 49 | PersonalizationProfile |
+| 50 | NotificationPreferences |
+| 51 | Conversation |
 
-# 41. DATENMODELL – LIFE COMPASS
+Fachliche Vorgaben, die für die Datenmodelle gelten:
 
-```text
-LifeCompass
-- id
-- userId
-- identitySignals
-- values
-- needs
-- wishes
-- desiredLife
-- undesiredLife
-- boundaries
-- contribution
-- lifeAreas
-- currentPriorities
-- vision
-- updatedAt
-- version
-```
-
-Die Struktur muss versionierbar sein.
+* Lebensbereiche: die zehn Bereiche aus Abschnitt 6.1; neue Bereiche ohne Architekturänderung.
+* Erkenntnisse haben einen Status (vorgeschlagen / bestätigt / verändert / verworfen) und ein Datum (Abschnitt 6.3).
+* Ein Nutzer kann mehrere Wege gleichzeitig betrachten.
+* Datenminimierung: nur speichern, was für die Methode nötig ist (Abschnitt 81).
 
 ---
 
-# 42. DATENMODELL – LIFE AREA
-
-```text
-LifeArea
-- id
-- userId
-- type
-- title
-- relevance
-- status
-- notes
-- createdAt
-- updatedAt
-```
-
-Mögliche Typen:
-
-* Beruf
-* Beziehungen
-* Familie
-* Finanzen
-* Gesundheit
-* Persönlichkeit
-* Freizeit
-* Sinn
-* individuell
-
-Neue Lebensbereiche müssen später ohne Architekturänderung hinzugefügt werden können.
-
-> ⚠ **Anpassung ausstehend:** Fachlich gelten jetzt die zehn Lebensbereiche aus Abschnitt 6.1. Die Typenliste oben ist überholt. Datenmodelle (`LifeCompass` §41, `LifeArea` §42, `Insight` §45) werden bei der Umsetzung des Reflexionsmodells angepasst, u. a. für Einträge pro Lebensbereich × Perspektive und den Status „bestätigt / verändert / verworfen“. Noch keine technische Umsetzung.
-
----
-
-# 43. DATENMODELL – GOAL
-
-```text
-Goal
-- id
-- userId
-- title
-- description
-- lifeAreaId
-- motivation
-- status
-- targetDate
-- progress
-- createdAt
-- updatedAt
-```
-
----
-
-# 44. DATENMODELL – PATH
-
-„Meine Wege“ beschreibt mögliche Wege.
-
-```text
-Path
-- id
-- userId
-- title
-- description
-- relatedWish
-- relatedNeeds
-- relatedValues
-- opportunities
-- challenges
-- openQuestions
-- firstExperiment
-- status
-- createdAt
-- updatedAt
-```
-
-Ein Nutzer kann mehrere Wege gleichzeitig betrachten.
-
----
-
-# 45. DATENMODELL – INSIGHT
-
-```text
-Insight
-- id
-- userId
-- statement
-- category
-- sourceContext
-- confidence
-- userConfirmed
-- createdAt
-- updatedAt
-- expiresAt
-```
-
----
-
-# 46. DATENMODELL – MEMORY
-
-```text
-Memory
-- id
-- userId
-- type
-- content
-- importance
-- confidence
-- source
-- userConfirmed
-- createdAt
-- lastRelevantAt
-- expiresAt
-```
-
----
-
-# 47. DATENMODELL – DEVELOPMENT SNAPSHOT
-
-```text
-DevelopmentSnapshot
-- id
-- userId
-- periodStart
-- periodEnd
-- keyValues
-- keyNeeds
-- keyWishes
-- majorChanges
-- importantInsights
-- activeLifeAreas
-- currentGoals
-- openQuestions
-- developmentDirection
-- generatedAt
-- userConfirmed
-```
-
----
-
-# 48. DATENMODELL – RECOMMENDATION
-
-```text
-Recommendation
-- id
-- userId
-- type
-- title
-- content
-- relatedJTBD
-- relatedLifeArea
-- relatedGoal
-- relatedInsight
-- priority
-- createdAt
-- shownAt
-- interactedAt
-- dismissedAt
-```
-
----
-
-# 49. DATENMODELL – PERSONALIZATION PROFILE
-
-```text
-PersonalizationProfile
-- userId
-- communicationStyle
-- preferredDepth
-- preferredInteractionTypes
-- preferredTimes
-- coachChallengeLevel
-- questionIntensity
-- actionOrientation
-- reflectionPreference
-- topicPreferences
-- motivationalSignals
-- explicitPreferences
-- inferredPreferences
-- updatedAt
-```
-
----
-
-# 50. DATENMODELL – PUSH PREFERENCES
-
-```text
-NotificationPreferences
-- userId
-- pushEnabled
-- preferredTimes
-- preferredTypes
-- frequency
-- coachInvitationsEnabled
-- quietHours
-- updatedAt
-```
-
----
-
-# 51. DATENMODELL – CONVERSATION
-
-```text
-Conversation
-- id
-- userId
-- contextType
-- relatedLifeAreaId
-- relatedGoalId
-- relatedPathId
-- startedAt
-- endedAt
-- summary
-```
-
-Einzelne Nachrichten können technisch kurzfristig verarbeitet werden.
-
-Langfristig wird nur relevanter Kontext verdichtet gespeichert.
-
----
-
-# 52. TECHNISCHE ARCHITEKTUR
-
-## Frontend
-
-**Flutter**
-
-Ziel:
-
-* iOS
-* Android
-* später optional Web
-
-Flutter-Code muss modular aufgebaut werden.
-
----
-
-# 53. EMPFOHLENE FLUTTER-STRUKTUR
-
-```text
-lib/
-  core/
-    config/
-    constants/
-    errors/
-    theme/
-    utils/
-
-  features/
-    onboarding/
-    today/
-    life_compass/
-    paths/
-    development/
-    profile/
-    coach/
-
-  data/
-    models/
-    repositories/
-    services/
-
-  ai/
-    context/
-    memory/
-    insights/
-    coach/
-    recommendations/
-    personalization/
-    safety/
-
-  notifications/
-
-  authentication/
-
-  subscription/
-
-  main.dart
-```
-
-Feature-Module dürfen nicht unnötig voneinander abhängig sein.
-
----
-
-# 54. BACKEND
-
-Die Anwendung benötigt ein Backend für:
-
-* Nutzerkonten
-* Authentifizierung
-* Datenpersistenz
-* sichere API-Kommunikation
-* KI-Aufrufe
-* Push Notifications
-* Subscription Status
-* Memory
-* Entwicklungsstände
-
-Eine Backend-as-a-Service-Lösung wie Supabase ist für die erste Version geeignet, sofern sie die Anforderungen an Auth, Datenbank und Datenschutz erfüllt.
-
-Die Backend-Schicht muss abstrahiert werden, sodass sie später austauschbar bleibt.
-
----
-
-# 55. KI-API
-
-Die KI wird über eine serverseitige API angesprochen.
-
-API Keys dürfen niemals im Flutter Client gespeichert werden.
-
-Architektur:
-
-```text
-Flutter
- ↓
-Backend
- ↓
-AI Service
- ↓
-Model Provider
-```
-
-Der Client kommuniziert niemals direkt mit einem geheimen Server-Key.
-
-Die KI soll gegenüber dem Nutzer nicht als „ChatGPT“ auftreten.
-
-Produktbezeichnung:
-
-> **Coach**
-
----
-
-# 56. KI-CONTEXT PIPELINE
-
-Vor jeder relevanten KI-Anfrage:
-
-```text
-User Input
-↓
-Safety Check
-↓
-Current Context
-↓
-Relevant Memory Retrieval
-↓
-Life Compass Context
-↓
-JTBD
-↓
-Personalization
-↓
-Coach / Recommendation Logic
-↓
-Response Generation
-↓
-Safety Validation
-↓
-Response
-```
-
-Nicht sämtliche Nutzerdaten an jedes Modell senden.
-
-Nur relevanten Kontext.
-
----
-
-# 57. CONTEXT BUDGET
-
-Die KI bekommt nicht:
-
-> „Alles, was wir jemals über den Nutzer wissen.“
-
-Sondern:
-
-> **Minimal necessary context.**
-
-Priorisierung:
-
-1. aktueller Gesprächskontext
-2. aktuelle Lebenssituation
-3. relevanter Lebenskompass
-4. relevante aktive Ziele
-5. relevante Insights
-6. relevante Memory
-7. Personalization
-8. historische Informationen nur bei Bedarf
+# 52.–57. TECHNISCHE ARCHITEKTUR, BACKEND, KI-API, CONTEXT
+
+→ **Verschoben** nach `ARCHITECTURE.md`:
+
+| Abschnitt (v1.0) | Thema | Neu |
+|---|---|---|
+| 52 | Technische Architektur / Frontend | ARCHITECTURE §4, §5 |
+| 53 | Flutter-Struktur | ARCHITECTURE §5.1 |
+| 54 | Backend | ARCHITECTURE §6 |
+| 55 | KI-API | ARCHITECTURE §7.1, §7.2 |
+| 56 | KI-Context-Pipeline | ARCHITECTURE §7.3, §7.4 |
+| 57 | Context Budget | ARCHITECTURE §7.6 |
+
+Produktregeln, die bestehen bleiben: KI wird nur serverseitig angesprochen; keine geheimen Schlüssel im Client; die KI tritt gegenüber dem Nutzer nicht als „ChatGPT“ auf; nur minimal notwendiger Kontext wird an ein Modell übermittelt.
 
 ---
 
 # 58. ONBOARDING
 
-Das Onboarding soll nicht wie ein langer Fragebogen wirken.
-
-Es soll bereits der erste Lebenskompass-Prozess sein.
+Das Onboarding wirkt nicht wie ein Fragebogen. Es ist bereits der erste Lebenskompass-Prozess.
 
 Ziel:
 
-* Motivation verstehen
-* aktuelle Lebenssituation verstehen
-* erste Wünsche erkennen
-* wichtige Werte identifizieren
-* relevante Lebensbereiche erkennen
+* Vertrauen schaffen (keine Kontopflicht, Daten bleiben auf dem Gerät)
+* einen der beiden Einstiege anbieten (Abschnitt 6.4)
+* eine erste Reflexion innerhalb der Leitplanke aus 6.5 ermöglichen
+* ein **erstes nachvollziehbares Aha-Erlebnis** ermöglichen – eine erste Erkenntnis oder Verknüpfung, nicht bloß eine Spiegelung der Antworten
 * erste Möglichkeiten eröffnen
-* Vertrauen schaffen
 
-Fragen müssen adaptiv sein.
+Fragen sind adaptiv: Nicht jeder Nutzer bekommt dieselben Fragen. Jede Frage bietet die drei Zugänge aus 6.6.
 
-Nicht jeder Nutzer bekommt exakt dieselben Fragen.
-
-> ⚠ **Anpassung ausstehend:** Das Onboarding wird an das Reflexionsmodell (Abschnitt 6) angepasst: Einstieg über einen oder wenige Lebensbereiche, drei Zugänge pro Frage (6.4), ein erstes nachvollziehbares Aha-Erlebnis statt bloßer Spiegelung der Antworten. Offene Frage: Einstieg über Lebensbereich, über „Was beschäftigt dich?“ oder beides (`PSYCHOLOGICAL_FOUNDATION.md` §9).
+Wie das Aha-Erlebnis in Free konkret entsteht, wird bei der inhaltlichen Ausarbeitung festgelegt (`PSYCHOLOGICAL_FOUNDATION.md` §9, Annahme A2).
 
 ---
 
@@ -1651,63 +1321,54 @@ Sondern:
 
 > „Lass uns herausfinden, was dich gerade bewegt.“
 
-Die KI darf nachfragen.
+In Plus darf die KI-Begleitung nachfragen.
 
 ---
 
-# 60. HAUPTSCREEN „HEUTE“
+# 60. SCREEN „HEUTE“
 
-Ziel:
-
-Täglicher persönlicher Anker.
+Ziel: ruhiger, jederzeit nutzbarer Einstiegspunkt (Abschnitt 19).
 
 Mögliche Inhalte:
 
 * Begrüßung
-* Tagesfokus
-* persönlicher Impuls
-* Lebensfrage
-* offener Gesprächsfaden
-* nächster Schritt
-* Coach-Einladung
+* offener Einstieg: „Was beschäftigt dich gerade?“
+* laufendes Experiment oder offene Frage aufgreifen
+* nächster selbst gewählter Schritt
+* redaktioneller Impuls oder Lebensfrage (Plus: ggf. personalisiert)
+* Plus: offener Gesprächsfaden, Einladung zur KI-Begleitung
 * ruhiger Zustand ohne Aufgabe
 
-Keine Überladung.
+Der v1.0-Inhalt „Tagesfokus“ entfällt (kein täglicher Anker, Abschnitt 19).
+
+Keine Überladung. Keine Streaks, keine Zähler, kein „Du hast X verpasst“.
 
 ---
 
 # 61. SCREEN „LEBENSKOMPASS“
 
-Zeigt:
+Zeigt die **Landkarte** aus Abschnitt 6:
 
-* aktuelle Orientierung
-* wichtige Werte
-* Bedürfnisse
-* Wünsche
-* Grenzen
-* Lebensbereiche
-* aktuelle Vision
-* relevante Erkenntnisse
-* Möglichkeiten
+* Lebensbereiche, die den Nutzer beschäftigen (bereichsbezogener Einstieg)
+* je Bereich die bisher betrachteten Perspektiven
+* Erkenntnisse mit Status – bestätigen, verändern, verwerfen
+* bereichsübergreifende Verknüpfungen (Free: transparente Muster)
+* Möglichkeiten und Richtungen
 
-Nicht als kompliziertes Dashboard.
-
-Die Darstellung muss emotional verständlich sein.
-
-> ⚠ **Anpassung ausstehend:** Der Screen zeigt künftig die Landkarte aus Lebensbereichen, Perspektiven und Erkenntnissen (Abschnitt 6), ohne Vollständigkeitsanzeige. Erkenntnisse sind dort bestätigbar, veränderbar und verwerfbar.
+Nicht als kompliziertes Dashboard. Keine Vollständigkeitsanzeige. Die Darstellung muss emotional verständlich sein.
 
 ---
 
-# 62. SCREEN „MEINE WEGE“
+# 62. SCREEN „WEGE“
 
-Zentrale Funktion:
+Zentrale Funktion: mögliche Wege und Möglichkeiten sichtbar machen und im Kleinen erproben.
 
-Mögliche Lebenswege sichtbar machen.
+Wege leiten sich aus dem Reflexionsmodell ab (Lebensbereich, Bedürfnisse, Werte, Richtung).
 
 Jeder Weg:
 
 * Was ist das?
-* Warum könnte er passen?
+* Warum könnte er passen? (nachvollziehbar aus den eigenen Antworten)
 * Was würde sich verändern?
 * Chancen
 * Herausforderungen
@@ -1722,7 +1383,7 @@ Der Nutzer kann Wege:
 * weiterentwickeln
 * ausprobieren
 
-> ⚠ **Anpassung ausstehend:** Wege leiten sich künftig aus dem Reflexionsmodell ab (Lebensbereich, Bedürfnisse, Werte, Richtung) statt aus drei Einzelantworten. Experimente erhalten einen optionalen Wenn-dann-Plan und eine Auswertung („Was hast du bemerkt?“), vgl. `PSYCHOLOGICAL_FOUNDATION.md` §2.9 und §5. Konkrete Möglichkeiten im Alltag: Abschnitt 9a.
+**Experimente:** Ein kleiner Test kann optional mit einem Wenn-dann-Plan versehen und später ausgewertet werden („Was hast du bemerkt?“). Konkrete Möglichkeiten im Alltag: Abschnitt 9a.
 
 ---
 
@@ -1732,17 +1393,20 @@ Zeigt nicht nur Zielerreichung.
 
 Zeigt:
 
-* wichtige Erkenntnisse
+* ausgewertete Experimente
+* Erkenntnisse und wie sie sich verändert haben
 * Veränderungen
-* abgeschlossene Schritte
 * neue Perspektiven
-* persönliche Entwicklung
-* Entwicklungsstände
-* Reflexionen
+* Reflexionen und Beobachtungen
 
 Der Nutzer soll erkennen:
 
 > „Ich habe mich verändert.“
+
+Keine Punkte, Scores oder Fortschrittsbalken. Rückblicke vermeiden Selbstabwertung („nichts geschafft“).
+
+* **Free:** Rückblick auf eigene Einträge.
+* **Plus:** zusätzlich verdichtete, KI-gestützte Entwicklungsrückblicke (spätere Ausbaustufe).
 
 ---
 
@@ -1750,21 +1414,20 @@ Der Nutzer soll erkennen:
 
 Enthält:
 
-* Nutzerkonto
-* Abonnement
-* persönliche Einstellungen
-* Benachrichtigungen
-* Datenschutz
-* gespeicherte Informationen
-* Lebenskompass-Verwaltung
-* Memory-Verwaltung
+* eigene Daten einsehen
 * Datenexport
 * Löschen von Daten
-* Logout
+* Erinnerungen verwalten (Free: lokal)
+* persönliche Einstellungen
+* Hilfe und Hilfehinweise
+* Datenschutz
+* Plus: Nutzerkonto, Abonnement, Cloud-Synchronisierung, Memory-Verwaltung, Logout
+
+In Free gibt es kein Konto; alle Daten liegen auf dem Gerät.
 
 ---
 
-# 65. COACH UX
+# 65. COACH UX (PLUS)
 
 Der Coach kann aus verschiedenen Kontexten geöffnet werden.
 
@@ -1778,7 +1441,7 @@ Lebenskompass:
 
 > „Möchtest du diesen Wunsch genauer erkunden?“
 
-Meine Wege:
+Wege:
 
 > „Welcher Weg beschäftigt dich gerade?“
 
@@ -1790,7 +1453,7 @@ Der Coach kennt den jeweiligen Kontext.
 
 ---
 
-# 66. COACH MODI
+# 66. COACH-MODI (PLUS)
 
 Intern können folgende Modi existieren:
 
@@ -1807,32 +1470,31 @@ SUPPORT
 
 Der Nutzer muss diese Modi nicht sehen.
 
-Die KI entscheidet kontextabhängig.
+Die KI entscheidet kontextabhängig. Welche Modi der erste Plus-Prototyp umfasst, ist offen.
 
 ---
 
-# 67. DESIGN- UND NEUROMARKETING-PRINZIPIEN
+# 67. ETHISCHE DESIGNPRINZIPIEN
 
-Das Design soll psychologisch wirksam, aber ethisch sein.
+*(ersetzt „Design- und Neuromarketing-Prinzipien“ aus v1.0; Festlegung 2026-11-22)*
 
-Nutzen:
+Das Design ist psychologisch durchdacht und ethisch. Die ethischen Designprinzipien umfassen insbesondere:
 
-* Klarheit
-* emotionale Resonanz
-* Neugier
-* Selbstwirksamkeit
-* Fortschrittsgefühl
-* Autonomie
-* positive Erwartung
-* Ruhe
+* **Autonomie** – der Nutzer entscheidet, was er tut, wie tief er geht und wann er aufhört
+* **Transparenz** – Herleitungen, Quellen und Grenzen sind nachvollziehbar
+* **Freiwilligkeit** – keine Pflichtfelder, keine Nutzungspflicht
+* **Selbstbestimmung** – Möglichkeiten statt Vorgaben
+* **Verzicht auf manipulative Verhaltenssteuerung**
 
-Keine Dark Patterns.
+Daraus folgt:
 
-Keine künstliche Angst.
+* keine Dark Patterns
+* keine künstliche Angst
+* keine künstliche Verknappung
+* keine Schuldkommunikation
+* keine Streaks oder Belohnungsmechaniken zur Nutzungssteigerung
 
-Keine künstliche Verknappung.
-
-Keine Schuldkommunikation.
+Gestalterisch erwünscht sind: Klarheit, emotionale Resonanz, Neugier, Selbstwirksamkeit, Ruhe, positive Erwartung.
 
 ---
 
@@ -1856,121 +1518,116 @@ anfühlen.
 
 Sondern wie:
 
-> **ein persönlicher digitaler Ort für das eigene Leben.**
+> **ein persönlicher Orientierungsraum für das eigene Leben.**
 
 ---
 
-# 69. MONETARISIERUNG
+# 69. PRODUKTSTUFEN: FREE UND PLUS
 
-Drei Stufen:
+*(ersetzt das Drei-Stufen-Modell Free/Plus/Premium aus v1.0)*
 
-## FREE
+Es gibt **zwei Produktstufen.** Eine dritte Stufe wird vorerst nicht weiterentwickelt.
 
-Der Nutzer erlebt den Kernnutzen.
+> **Free gibt dem Nutzer eine gute Methode an die Hand. Plus begleitet ihn individuell durch diese Methode.**
 
-Beispielsweise:
+## FREE – dauerhaft kostenfrei, ohne KI
 
-* grundlegender Lebenskompass
-* begrenzte Reflexion
-* grundlegende Tagesimpulse
-* Basis-Entwicklung
-* grundlegende Personalisierung
+Free ist ein **vollständiges, eigenständig wertvolles Produkt.**
 
-## PLUS
+* Lebenskompass (Reflexionsmodell, beide Einstiege)
+* hochwertige, psychologisch fundierte Inhalte
+* Reflexionsfragen und Übungen
+* selbst formulierte Erkenntnisse und transparente Muster (Abschnitt 6.3)
+* Wege und Perspektivwechsel
+* persönliche Experimente (optional mit Wenn-dann-Plan)
+* Beobachtungen und Entwicklung
+* redaktionell entwickelte Impulse
+* lokale, selbst aktivierte Erinnerungen
+* Hilfehinweise und Schutzregeln
+* lokale Datenspeicherung, Nutzung ohne Konto
+* keine KI-Aufrufe, keine verpflichtende Cloudverbindung, keine laufenden KI-Kosten
 
-Der persönliche Coach wird zentral.
+**Free wird nicht künstlich eingeschränkt.** Die inhaltliche Qualität liegt nicht hinter einer Bezahlschranke. Es gibt keine Mengenbegrenzungen für Reflexionen, Wege oder Erkenntnisse.
 
-Beispielsweise:
+## PLUS – kostenpflichtige KI-Begleitung
 
-* umfangreichere KI-Begleitung
-* tiefere Reflexion
-* kontinuierlicher Gesprächskontext
-* stärkere Personalisierung
-* mehr Lebenswege
-* intelligente Empfehlungen
-* proaktive Coach-Einladungen
+Plus baut auf derselben Methode auf und ergänzt individuelle, kontinuierliche Begleitung. Mögliche Leistungen:
 
-## PREMIUM
+* persönlicher KI-Coach im jeweiligen Kontext
+* dialogische Reflexion mit gezielten Rückfragen
+* individuelle Vertiefung
+* Erkennen von Zusammenhängen zwischen Lebensbereichen
+* persönliche Memory-Funktion
+* langfristige Entwicklungsrückblicke
+* individuelle Impulse
+* adaptive Fragen und Empfehlungen
+* personalisierte Lebenswege
+* Cloud-Synchronisierung (mit Nutzerkonto)
 
-Später:
+Umfang des **ersten Plus-Prototyps:** Abschnitt 85 und `ARCHITECTURE.md` §7.3.
 
-* besonders tiefe Entwicklung
-* umfassendere Lebensbereiche
-* langfristige Entwicklungsanalyse
-* erweiterte Personalisierung
-* zusätzliche Module wie Finanzen, Gesundheit etc.
+## Grundsätze
 
-Preise werden separat getestet.
-
-Die kostenlose Version darf nicht wie eine Demo wirken.
+* Plus-Funktionen werden nicht durch Abwertung von Free attraktiv gemacht.
+* Hinweise auf Plus sind ehrlich und zurückhaltend; keine Verknappungs- oder Druckmechanik (Abschnitt 67).
+* Preise werden separat getestet (offen).
+* Die kostenlose Version darf nicht wie eine Demo wirken.
 
 ---
 
 # 70. ERWEITERBARKEIT
 
-Die Architektur muss spätere Lebensbereiche ermöglichen:
+Die Architektur muss spätere Lebensbereiche und Inhalte ermöglichen.
 
-```text
-Beruf
-Beziehungen
-Familie
-Finanzen
-Gesundheit
-Persönlichkeit
-Freizeit
-Sinn
-...
-```
-
-Neue Module müssen hinzugefügt werden können, ohne das Kernsystem neu zu bauen.
+Neue Bereiche, Perspektiven-Inhalte, Übungen und Module müssen hinzugefügt werden können, ohne das Kernsystem neu zu bauen.
 
 ---
 
 # 71. LANGFRISTIGE PRODUKTARCHITEKTUR
 
 ```text
-                MEIN LEBENSPLAN
-                       │
-                LEBENSKOMPASS
-                       │
-       ┌───────────────┼───────────────┐
-       ↓               ↓               ↓
- Orientierung     Möglichkeiten    Entwicklung
-       │               │               │
-       └───────────────┼───────────────┘
-                       ↓
-                     COACH
-                       ↓
-                PERSONalisierung
-                       ↓
-                 Lebensbegleitung
+                      MEIN LEBENSPLAN
+                 (Leben bewusster gestalten)
+                            │
+                      LEBENSKOMPASS
+             (Reflexionsmodell + Erkenntnis-Schleife)
+                            │
+        ┌───────────────────┼───────────────────┐
+        ↓                   ↓                   ↓
+  Selbstverständnis   Möglichkeiten        Entwicklung
+  (Wahrnehmen,        (Wege, Experimente,  (Integrieren,
+   Verstehen)          Alltag)              Rückblick)
+        │                   │                   │
+        └───────────────────┼───────────────────┘
+                            │
+              FREE: Methode, Inhalte, lokal
+                            │
+         PLUS: individuelle KI-Begleitung durch die Methode
 ```
 
 ---
 
 # 72. SUCCESS METRICS
 
-Produktmetriken:
-
-* Aktivierung
-* Retention
-* Nutzung
-* Coach-Nutzung
-* Push-Interaktion
-* Subscription Conversion
-
-Aber zusätzlich:
-
-## Impact Metrics
+## Impact Metrics (vorrangig)
 
 * wahrgenommene Klarheit
 * Selbstwirksamkeit
 * Orientierung
 * Entscheidungsfähigkeit
-* Reflexionsqualität
+* Qualität der Erkenntnisse (aus Nutzersicht)
 * wahrgenommener persönlicher Nutzen
 
+## Produktmetriken (nachrangig)
+
+* Aktivierung (erste Reflexion, erste Erkenntnis)
+* Rückkehr aus eigenem Antrieb
+* ausgewertete Experimente
+* Plus-Nutzung und Conversion
+
 Engagement allein ist kein Produktziel.
+
+**Offen:** ob und wie in Free überhaupt Nutzungsdaten erhoben werden (Free ist ohne verpflichtende Cloudverbindung konzipiert; siehe Abschnitt 82).
 
 ---
 
@@ -1994,7 +1651,7 @@ Die App ist erfolgreich, wenn Nutzer sagen:
 
 # 74. WICHTIGSTE PRODUKTREGELN
 
-Claude Code muss diese Regeln bei jeder Implementierungsentscheidung berücksichtigen:
+Diese Regeln gelten bei jeder Entscheidung:
 
 ### 1.
 
@@ -2002,140 +1659,80 @@ Claude Code muss diese Regeln bei jeder Implementierungsentscheidung berücksich
 
 ### 2.
 
-**KI ist unsichtbare Infrastruktur und persönlicher Coach, kein eigener Bereich.**
+**Selbstverständnis ist die Grundlage, bewusste Lebensgestaltung das Ziel.**
 
 ### 3.
 
-**Alles ist möglich.**
+**Free ist vollwertig ohne KI. Plus begleitet individuell durch dieselbe Methode.**
 
 ### 4.
 
-**Möglichkeiten vor Empfehlungen.**
+**KI ist kein eigener Bereich, sondern kontextbezogene Begleitung in Plus.**
 
 ### 5.
 
-**Empfehlungen vor Entscheidungen nur auf Wunsch.**
+**Alles ist möglich.**
 
 ### 6.
 
-**Die App unterstützt Autonomie.**
+**Möglichkeiten vor Empfehlungen.**
 
 ### 7.
 
-**Keine statischen Persönlichkeitslabels.**
+**Empfehlungen vor Entscheidungen nur auf Wunsch.**
 
 ### 8.
 
-**Memory bewahrt Relevantes, nicht alles.**
+**Hypothesen statt Wahrheiten – keine statischen Persönlichkeitslabels.**
 
 ### 9.
 
-**Jede Funktion zahlt auf einen JTBD ein.**
+**Eine gute Erkenntnis ist wichtiger als viele Fragen.**
 
 ### 10.
 
-**Psychologie dient dem Menschen, nicht der Manipulation.**
+**Memory bewahrt Relevantes, nicht alles.**
 
 ### 11.
 
-**Engagement ist kein höheres Ziel als Nutzerwohl.**
+**Jede Funktion zahlt auf einen JTBD ein.**
 
 ### 12.
+
+**Psychologie dient dem Menschen, nicht der Manipulation.**
+
+### 13.
+
+**Engagement ist kein höheres Ziel als Nutzerwohl.**
+
+### 14.
 
 **Die App darf auch schweigen.**
 
 ---
 
-# 75. ENTWICKLUNGSPRINZIP FÜR CLAUDE CODE
+# 75. PHASENPLAN
 
-Nicht versuchen, die gesamte App in einem Schritt zu generieren.
+*(ersetzt den Phasenplan aus v1.0)*
 
-Arbeite iterativ.
+Iteratives Vorgehen, keine vollständige App in einem Schritt. Nach jeder Phase: testen, dokumentieren, Status abstimmen.
 
-## Phase 1 – Foundation
+| Phase | Inhalt | Stufe | Status |
+|---|---|---|---|
+| **0 – Free-Grundgerüst** | Flutter-Projekt, Architektur, Theme, Routing, lokale Persistenz, erste Screens (Onboarding, Heute, Lebenskompass, Wege, Entwicklung, Profil) ohne Konto und ohne KI | Free | weitgehend umgesetzt (Stand Code 2026-11-22); muss an das Reflexionsmodell angepasst werden |
+| **1 – Methodik und Inhalte** | Unterthemen, Fragen, Antwortvorschläge, Vertiefungspfade, Free-Muster, Übungen; Schutz- und Verweisregeln; fachliche Prüfung sensibler Inhalte | Free | offen; **keine Implementierung** |
+| **2 – Reflexionsmodell (Free)** | lokales Datenmodell, beide Einstiege, Landkarte, Reflexion mit drei Zugängen und Tiefenleitplanke, Erkenntnisse mit Status | Free | offen |
+| **3 – Wege und Experimente** | Wege aus dem Modell, Vergleich, Experimente mit optionalem Wenn-dann-Plan und Auswertung | Free | offen |
+| **4 – Heute und Entwicklung** | ruhiger Einstieg, Aufgreifen offener Experimente/Fragen, Rückblick | Free | offen |
+| **5 – Schutz, Datenschutz, Erinnerungen** | Hilfehinweise, Export/Löschung, Datenschutzinformationen, optionale lokale Erinnerungen | Free | offen |
+| **6 – Qualität und Free-Release** | Tests, Accessibility, Nutzertests der Produktannahmen | Free | offen |
+| **7 – Plus-Grundlage** | Konto, Einwilligung, Cloud-Synchronisierung, Lösch- und Exportkonzept | Plus | offen |
+| **8 – Plus-KI-Prototyp** | KI-Begleitung im Kontext, Safety-Pipeline, bestätigte Erkenntnisse als Memory, Zugriffskontrolle, Nutzungslimits | Plus | offen |
+| **9 – Plus-Monetarisierung** | Abonnement, Store-Anbindung | Plus | offen |
+| **10 – Plus-Erweiterungen** | Entwicklungsrückblicke, personalisierte Impulse und Wege, weitere Engines nach Bedarf | Plus | offen |
+| **Ausbaustufe „Möglichkeiten im Alltag“** | Abschnitt 9a | Free/Plus | Zeitpunkt offen |
 
-* Flutter Projekt
-* Architektur
-* Theme
-* Routing
-* Auth
-* Datenmodell
-* Backend
-* Environment Configuration
-
-## Phase 2 – Onboarding
-
-* Nutzerkonto
-* Onboarding
-* erster Lebenskompass
-* Persistenz
-
-## Phase 3 – Heute
-
-* Daily Anchor
-* Tagesfokus
-* Impulse
-* Lebensfragen
-
-## Phase 4 – Lebenskompass
-
-* Darstellung
-* Bearbeitung
-* Lebensbereiche
-* Wünsche
-* Werte
-* Bedürfnisse
-* Grenzen
-
-## Phase 5 – Wege
-
-* Möglichkeiten
-* Path Model
-* Vergleich
-* nächste Schritte
-
-## Phase 6 – Coach
-
-* Backend AI Service
-* Context Assembly
-* Coach
-* Safety
-* Memory
-
-## Phase 7 – Personalization
-
-* Preferences
-* Inferred Preferences
-* Recommendation Engine
-
-## Phase 8 – Development
-
-* Insights
-* Reflections
-* Development Snapshots
-
-## Phase 9 – Push
-
-* Notifications
-* Coach Invitations
-* Timing
-* Quiet Hours
-
-## Phase 10 – Monetization
-
-* Free
-* Plus
-* Premium
-* Subscription Management
-
-## Phase 11 – Qualität
-
-* Tests
-* Security
-* Privacy
-* Accessibility
-* Performance
-* Analytics
+Die Reihenfolge der Phasen 7–10 und die Einordnung der Ausbaustufe „Möglichkeiten im Alltag“ werden vor Beginn der jeweiligen Phase bestätigt.
 
 ---
 
@@ -2144,15 +1741,15 @@ Arbeite iterativ.
 Vor jeder neuen Funktion:
 
 1. Welcher JTBD wird erfüllt?
-2. Welcher Lebenskompass-Bereich wird verwendet?
+2. Welcher Lebensbereich, welche Perspektive bzw. welcher Schritt der Erkenntnis-Schleife wird verwendet?
 3. Welche Nutzeremotion soll entstehen?
 4. Ist die Funktion wirklich notwendig?
 5. Kann sie später erweitert werden?
 6. Welche Daten benötigt sie?
 7. Welche Daten muss sie NICHT speichern?
-8. Braucht sie KI?
-9. Falls ja: Welche KI-Komponente?
-10. Welche Safety-Grenzen gelten?
+8. Funktioniert sie in Free ohne KI, ohne Konto und offline? Falls sie Plus-exklusiv ist: Warum?
+9. Braucht sie KI? Falls ja: welche Komponente?
+10. Welche Schutz- und Datenschutzregeln gelten? Entstehen sensible Inhalte?
 
 Wenn diese Fragen nicht beantwortet werden können:
 
@@ -2160,73 +1757,9 @@ Wenn diese Fragen nicht beantwortet werden können:
 
 ---
 
-# 77. CODE-QUALITÄT
+# 77.–79. CODE-QUALITÄT, ENVIRONMENT, TESTING
 
-Der Code muss:
-
-* modular
-* testbar
-* wartbar
-* dokumentiert
-* type-safe
-* möglichst wenig redundant
-* erweiterbar
-
-sein.
-
-Keine unnötigen Abhängigkeiten.
-
-Keine unnötige Komplexität.
-
-Keine Business Logic direkt in UI Widgets.
-
-Repository Pattern für Datenzugriff verwenden.
-
-Services für externe Systeme verwenden.
-
-AI-Aufrufe über klar definierte Interfaces kapseln.
-
----
-
-# 78. ENVIRONMENT
-
-Secrets ausschließlich über Environment Variables / Secret Management.
-
-Beispielsweise:
-
-```text
-AI_API_KEY
-BACKEND_URL
-SUPABASE_URL
-SUPABASE_ANON_KEY
-```
-
-Keine Secrets committen.
-
-`.env` nicht in Git einchecken.
-
-Eine `.env.example` bereitstellen.
-
----
-
-# 79. TESTING
-
-Für kritische Logik Tests erstellen:
-
-* Life Compass transformations
-* JTBD classification
-* Memory filtering
-* Insight creation
-* Recommendation logic
-* Personalization
-* Safety states
-* subscription permissions
-
-Zusätzlich:
-
-* Widget Tests
-* Integration Tests
-* End-to-End Tests
+→ **Verschoben** nach `ARCHITECTURE.md` §5.5 (Code-Qualität), §13 (Environment und Secrets) und §14 (Teststrategie).
 
 ---
 
@@ -2262,26 +1795,23 @@ Prinzipien:
 * minimale KI-Kontextübertragung
 * keine unnötige Speicherung von Gesprächsdetails
 
+Konkretisierung:
+
+* **Free:** Alle Daten bleiben auf dem Gerät. Kein Konto, keine Übertragung an eigene Server.
+* **Plus:** Reflexionsinhalte können besondere Kategorien personenbezogener Daten nach Art. 9 DSGVO berühren (z. B. Gesundheit, psychisches Wohlbefinden, Weltanschauung, Sexualleben). Cloud-Speicherung und KI-Verarbeitung erfolgen deshalb nur mit **ausdrücklicher Einwilligung,** mit Datenminimierung und vollständiger Löschbarkeit.
+* Der Wechsel von Free zu Plus überträgt Daten nur nach informierter Zustimmung.
+
+Technisches Datenschutz- und Löschkonzept: `ARCHITECTURE.md` §12.
+
 ---
 
 # 82. ANALYTICS
 
-Analytics darf Produktqualität messen, aber keine unnötig persönlichen Inhalte sammeln.
+Analytics darf Produktqualität messen, aber keine persönlichen Inhalte sammeln.
 
-Beispiele:
-
-```text
-onboarding_completed
-life_compass_created
-path_created
-coach_started
-reflection_completed
-recommendation_opened
-push_opened
-subscription_started
-```
-
-Keine unnötigen Inhalte aus persönlichen Gesprächen als Analytics Events speichern.
+* Keine Inhalte aus Reflexionen, Erkenntnissen, Freitexten oder Gesprächen als Analytics-Events.
+* Events beschreiben höchstens, *dass* etwas passiert ist (z. B. „Reflexion abgeschlossen“), nie *was.*
+* **Offen:** ob und wie in Free Nutzungsdaten erhoben werden (z. B. gar nicht, nur mit Opt-in, nur anonym). Free ist ohne verpflichtende Cloudverbindung konzipiert.
 
 ---
 
@@ -2290,31 +1820,25 @@ Keine unnötigen Inhalte aus persönlichen Gesprächen als Analytics Events spei
 ```text
 DOWNLOAD
    ↓
-ONBOARDING
+START OHNE KONTO
    ↓
-„Was beschäftigt dich?“
+Einstieg: „Was beschäftigt dich gerade?“  ODER  „Welchen Bereich möchtest du betrachten?“
    ↓
-erster Lebenskompass
+erste Reflexion (Ausgangsfrage + höchstens 2–3 Vertiefungen)
    ↓
-erste Erkenntnis
+erste Erkenntnis (selbst formuliert oder transparente Verknüpfung)
    ↓
-erste Möglichkeiten
+erste Möglichkeiten / Wege
    ↓
-erste Entscheidung / erster Test
+kleines Experiment (optional Wenn-dann-Plan, optional lokale Erinnerung)
    ↓
-HEUTE
+Rückkehr aus eigenem Antrieb („Heute“ greift das Experiment auf)
    ↓
-regelmäßige Reflexion
+Auswertung: „Was hast du bemerkt?“ → neue Erkenntnis
    ↓
-KI lernt relevante Präferenzen
+Lebenskompass entwickelt sich → neue Perspektiven → neue Wege
    ↓
-Lebenskompass entwickelt sich
-   ↓
-neue Möglichkeiten
-   ↓
-neue Wege
-   ↓
-langfristige Entwicklung
+optional: Plus – individuelle KI-Begleitung durch dieselbe Methode
 ```
 
 ---
@@ -2331,63 +1855,53 @@ Sondern:
 
 ---
 
-# 85. DEFINITION OF DONE – MVP
+# 85. DEFINITION OF DONE
 
-Das MVP ist nicht fertig, wenn alle Screens existieren.
+## Free-MVP
 
-Es ist fertig, wenn ein Nutzer:
+Das Free-MVP ist nicht fertig, wenn alle Screens existieren. Es ist fertig, wenn ein Nutzer:
 
-1. ein Konto erstellen kann,
-2. das Onboarding durchführen kann,
-3. einen persönlichen Lebenskompass erhält,
-4. sich auf „Heute“ wiederfindet,
-5. persönliche Fragen beantworten kann,
-6. mindestens einen persönlichen Insight erhält,
-7. mehrere Möglichkeiten / Wege entdecken kann,
-8. einen Weg auswählen kann,
-9. einen nächsten Schritt definieren kann,
-10. später wieder einsteigen kann,
-11. relevante persönliche Informationen wiedererkennt,
-12. diese Informationen kontrollieren und löschen kann,
-13. den Coach sinnvoll nutzen kann,
-14. Push-Einladungen erhalten kann,
-15. die App auch ohne KI als verständliches Produkt erlebt.
+1. die App **ohne Konto** nutzen kann; alle Daten bleiben auf dem Gerät,
+2. über einen der beiden Einstiege beginnen kann,
+3. eine Reflexion mit den drei Zugängen und der Tiefenleitplanke durchlaufen kann,
+4. mindestens eine **Erkenntnis** erhält (selbst formuliert oder transparente Verknüpfung) und sie bestätigen, verändern oder verwerfen kann,
+5. seinen Lebenskompass als Landkarte sehen und verändern kann,
+6. mehrere Möglichkeiten / Wege entdecken und vergleichen kann,
+7. ein kleines Experiment wählen kann (optional mit Wenn-dann-Plan),
+8. das Experiment auswerten kann,
+9. später ohne Druck wieder einsteigen kann,
+10. seine Entwicklung über Zeit nachvollziehen kann,
+11. seine Daten einsehen, exportieren und löschen kann,
+12. jederzeit Hilfehinweise findet,
+13. die App **vollständig ohne KI, Backend und Internet** als verständliches, wertvolles Produkt erlebt.
+
+Zusätzlich gilt: Sensible Inhalte sind vor Veröffentlichung fachlich geprüft (Abschnitt 39). Lokale Erinnerungen sind möglich, aber **ob sie Teil des Free-MVP sind, ist offen.**
+
+## Erster Plus-Prototyp
+
+1. Konto erstellen, ausdrückliche Einwilligung zur Cloud- und KI-Verarbeitung,
+2. bestehende lokale Daten nach Zustimmung übernehmen,
+3. Cloud-Synchronisierung,
+4. KI-Begleitung kontextbezogen in mindestens einem Bereich der App,
+5. Safety-Pipeline mit deterministischen Regeln vor und nach der KI,
+6. vom Nutzer bestätigte Erkenntnisse als persönliche Memory,
+7. Zugriffskontrolle und Nutzungslimits serverseitig,
+8. vollständige Löschung von Konto und Cloud-Daten.
 
 ---
 
 # 86. FINALER PRODUKTSATZ
 
-**Mein Lebensplan ist ein persönlicher Lebenskompass, der Menschen hilft, sich selbst besser zu verstehen, Möglichkeiten zu entdecken, bewusst Entscheidungen zu treffen und ihr Leben selbstwirksam zu gestalten – ohne ihnen vorzuschreiben, wer sie sein oder wie sie leben sollen.**
+**Mein Lebensplan ist ein persönlicher Orientierungsraum, der Menschen hilft, sich selbst und ihre Lebenssituation besser zu verstehen, Zusammenhänge zwischen Wünschen, Bedürfnissen und Lebensentscheidungen zu erkennen, neue Möglichkeiten zu entdecken und ihr Leben bewusster zu gestalten – ohne ihnen vorzuschreiben, wer sie sein oder wie sie leben sollen.**
 
 ---
 
 # 87. ANWEISUNG AN CLAUDE CODE
 
-Beginne nicht sofort mit vollständiger Implementierung.
-
-Zuerst:
-
-1. Analysiere diese Specification.
-2. Erstelle daraus eine technische Architektur.
-3. Identifiziere fehlende technische Entscheidungen.
-4. Markiere Widersprüche oder Ambiguitäten.
-5. Erstelle einen Implementierungsplan.
-6. Warte auf Freigabe, bevor du große Architekturentscheidungen triffst.
-
-Danach implementiere **inkrementell**.
-
-Nach jedem größeren Modul:
-
-* Code testen
-* Fehler prüfen
-* Architektur dokumentieren
-* relevante Tests schreiben
-* Status aktualisieren
-
-Keine großen unkontrollierten Änderungen.
+→ **Verschoben** nach [`CLAUDE.md`](./CLAUDE.md).
 
 ---
 
 # END OF MASTER SPECIFICATION
 
-# MEIN LEBENSPLAN v1.0
+# MEIN LEBENSPLAN v1.1

@@ -1,6 +1,6 @@
 # PSYCHOLOGICAL_FOUNDATION.md — Psychologische Grundlage von „Mein Lebensplan“
 
-**Status:** Entwurf v0.1, Stand 2026-11-21. Konzeptionelle Grundlage, noch nicht mit Nutzern geprüft.
+**Status:** Entwurf v0.2, Stand 2026-11-22 (v0.1 vom 2026-11-21; v0.2 arbeitet die methodischen Festlegungen vom 2026-11-22 ein). Konzeptionelle Grundlage, noch nicht mit Nutzern geprüft.
 **Einordnung:** Ergänzt [`MASTER_SPEC.md`](./MASTER_SPEC.md) und ersetzt sie nicht. Die MASTER_SPEC legt fest, *was* das Produkt ist und tut. Dieses Dokument begründet, *warum* die Methodik so aufgebaut ist, und legt fest, *wie gut* einzelne Annahmen belegt sind.
 **Geltungsbereich:** Methodik des Lebenskompasses, Reflexions- und Übungstypen, Qualitätskriterien für Inhalte (Free und Plus).
 
@@ -25,6 +25,7 @@ Jede Aussage in diesem Dokument ist einer der folgenden Kategorien zugeordnet:
 
 ## 1. Kurzfassung
 
+0. **Selbstverständnis ist die Grundlage, nicht das Ziel.** Die Methodik dient dazu, Klarheit über persönliche Möglichkeiten zu schaffen und ein bewussteres Leben zu ermöglichen (`MASTER_SPEC.md` §1).
 1. **Lebensqualität ist mehrdimensional.** Lebensbereiche und subjektives Erleben müssen getrennt erfasst werden [E/T]. Grundlage: OECD, WHOQOL, Cummins.
 2. **Bedürfnisse, Werte, Wünsche und Ziele sind verschiedene Dinge.** Psychologische Grundbedürfnisse (Autonomie, Kompetenz, Eingebundenheit) gelten als universell [E/T]. Werte sind individuelle, bereichsübergreifende Prioritäten [T]. Wünsche und Ziele sind konkrete Ausdrucksformen und oft Mittel zu etwas Tieferem [S].
 3. **Reflexion ist nicht automatisch hilfreich.** Neugierige Selbstreflexion und Grübeln sind unterschiedliche Prozesse [E]. Die App muss aktiv verhindern, dass Reflexion in Grübeln übergeht.
@@ -221,7 +222,7 @@ Ihre Befriedigung fördert Wohlbefinden, ihre aktive *Frustration* fördert Bela
 
 **Produktkonsequenz.**
 - **Ehrliches Wirkversprechen:** Wir versprechen keine Steigerung von Glück oder Wohlbefinden. Wir versprechen eine **Methode zur Orientierung und Selbstklärung.** Wirkannahmen sind Produktannahmen [A] und werden über Impact-Metriken geprüft (MASTER_SPEC §72).
-- **Sinn ist mehr als ein „Lebenszweck“.** Der Lebensbereich „Sinn & innere Ausrichtung“ fragt nach allen drei Facetten. Ein Nutzer muss keinen Zweck definieren (vgl. MASTER_SPEC Ebene 7, „Der Nutzer darf auch keinen ‚Zweck‘ definieren“).
+- **Sinn ist mehr als ein „Lebenszweck“.** Der Lebensbereich „Sinn & innere Ausrichtung“ fragt nach allen drei Facetten. Ein Nutzer muss keinen Zweck definieren (vgl. `MASTER_SPEC.md` §6.7).
 
 ### 2.11 Methodische Risiken bei Fragen, Antwortvorschlägen und Rückmeldungen
 
@@ -254,7 +255,11 @@ Das Modell verbindet **äußere Lebensrealität** (Lebensbereiche, Situation, Re
 
 **Wichtig:** Das Modell ist eine **Landkarte, kein Fragebogen.**
 - 10 × 7 = 70 mögliche Felder sind kein Pensum.
-- Ein Nutzer wählt typischerweise **ein bis drei Bereiche,** die ihn gerade beschäftigen, und vertieft dort **so viele Perspektiven, wie für ihn sinnvoll ist** [S].
+- Ein Nutzer betrachtet die Bereiche, die ihn gerade beschäftigen, und vertieft dort innerhalb der Tiefenleitplanke (4.4) [S].
+
+**Einstieg (Festlegung 2026-11-22):** zwei gleichwertige Einstiege, der **offene** („Was beschäftigt dich gerade?“) und der **bereichsbezogene** („Welchen Bereich deines Lebens möchtest du näher betrachten?“). Der Nutzer muss nicht bereits wissen, worum es ihm geht.
+
+**Produkthierarchie:** Das Reflexionsmodell dient dem *ersten Schritt* (sich selbst und die eigene Lebenssituation verstehen). Ziel ist nicht Selbstverständnis als Selbstzweck, sondern Klarheit über Möglichkeiten und eine bewusstere Lebensgestaltung (`MASTER_SPEC.md` §1). Inhalte führen deshalb vom Verstehen zu Möglichkeiten und Erproben weiter.
 
 ### 3.2 Ebene 1 – Lebenswelt: zehn Lebensbereiche
 
@@ -262,7 +267,7 @@ Das Modell verbindet **äußere Lebensrealität** (Lebensbereiche, Situation, Re
 |---|---|---|
 | 1 | Arbeit & Beruf | OECD: Arbeit & Arbeitsqualität; Cummins: Produktivität |
 | 2 | Finanzen & Sicherheit | OECD: Einkommen & Vermögen, Sicherheit; WHOQOL: Umwelt (finanzielle Ressourcen) |
-| 3 | Gesundheit & Körper | OECD: Gesundheit; WHOQOL: körperlich (z. T. psychisch) |
+| 3 | Gesundheit & Wohlbefinden | OECD: Gesundheit, subjektives Wohlbefinden; WHOQOL: körperlich, psychisch |
 | 4 | Liebe & Partnerschaft | OECD: soziale Beziehungen; Cummins: Intimität; WHOQOL: soziale Beziehungen |
 | 5 | Familie & Freundschaften | OECD: soziale Beziehungen; WHOQOL: soziale Beziehungen |
 | 6 | Wohnen & Lebensumfeld | OECD: Wohnen, Umweltqualität; WHOQOL: Umwelt |
@@ -271,16 +276,19 @@ Das Modell verbindet **äußere Lebensrealität** (Lebensbereiche, Situation, Re
 | 9 | Sinn & innere Ausrichtung | WHOQOL: Spiritualität/persönliche Überzeugungen; Martela & Steger; Ryff: Lebenssinn |
 | 10 | Alltag & Lebensgestaltung | OECD: Work-Life-Balance; WHOQOL: Unabhängigkeit/Alltagsaktivitäten |
 
-**Befunde aus dem Abgleich (Stand der Prüfung):**
-- **Gut abgedeckt:** Arbeit, Finanzen, Gesundheit, Beziehungen, Wohnen.
-- **Teilweise abgedeckt bzw. Lücken** (offene Fragen, siehe 9):
-  - **Gesellschaftliches Engagement und Zugehörigkeit** (OECD: bürgerschaftliches Engagement; Cummins: Gemeinschaft) hat keinen eigenen Bereich. Ein Teil passt zu „Sinn“ oder „Familie & Freundschaften“.
-  - **Psychisches Befinden** ist im Namen „Gesundheit & Körper“ nicht sichtbar. Das ist bewusst sensibel (Safety, Art. 9 DSGVO), muss aber entschieden werden.
-  - **Physische Sicherheit** (OECD) ist nur über „Finanzen & Sicherheit“ angedeutet.
-- **Überschneidungen:**
-  - „Persönliche Entwicklung“ und „Sinn & innere Ausrichtung“ sind teils *Meta-Bereiche,* die sich mit den Perspektiven „Werte & Motive“ und „Wünsche & Richtung“ überlagern.
-  - „Alltag & Lebensgestaltung“ überschneidet sich mit Arbeit, Wohnen und Freizeit (Zeitverwendung).
-  - Das ist kein Fehler, braucht aber klare Abgrenzung in den Unterthemen.
+**Festlegungen 2026-11-22:**
+- Die zehn Bereiche bleiben vorerst bestehen.
+- **Bereich 3 heißt „Gesundheit & Wohlbefinden“** und umfasst körperliche Gesundheit, psychisches Wohlbefinden, Energie, Vitalität, Schlaf, Regeneration, Bewegung, Ernährung und Selbstfürsorge. Damit ist er ein **sensibler Bereich** (Schutzregeln, Art. 9 DSGVO, fachliche Prüfung; siehe 6).
+- **Persönliche Entwicklung:** Lernen, Wachstum, Entfaltung, Kompetenzen, Selbstbild, persönliche Veränderung.
+- **Sinn & innere Ausrichtung:** Bedeutung, persönliche Orientierung, Werte, Beitrag und die Frage, wofür ich meine Zeit und Energie einsetzen möchte.
+- **Werte und Bedürfnisse bleiben übergreifende Perspektiven,** keine eigenständigen Lebensbereiche. Im Bereich „Sinn“ geht es um Orientierung und Beitrag; die Werte selbst werden über die Perspektive „Werte & Motive“ in allen Bereichen erkundet.
+- **Gemeinschaft und Engagement** erhalten vorerst keinen eigenen Bereich, sondern werden als übergreifende Themen in passenden Bereichen berücksichtigt (konkrete Zuordnung: bei der inhaltlichen Ausarbeitung).
+
+**Befunde aus dem Abgleich mit Rahmenwerken:**
+- **Gut abgedeckt:** Arbeit, Finanzen, Gesundheit und Wohlbefinden, Beziehungen, Wohnen.
+- **Bewusst übergreifend statt eigener Bereich:** gesellschaftliches Engagement und Zugehörigkeit (OECD: bürgerschaftliches Engagement; Cummins: Gemeinschaft).
+- **Nur angedeutet:** physische Sicherheit (OECD), über „Finanzen & Sicherheit“ bzw. „Wohnen & Lebensumfeld“. Ob das ausreicht, ist offen (siehe 9).
+- **Überschneidung:** „Alltag & Lebensgestaltung“ überschneidet sich mit Arbeit, Wohnen und Freizeit (Zeitverwendung). Die Abgrenzung erfolgt in den Unterthemen; eine Arbeitsbeschreibung des Bereichs ist noch offen.
 - **Kultur und Lebensform:** Die Bereiche sollen Lebensformen nicht normativ vorgeben. Partnerschaft ist z. B. nicht für jeden relevant. **Jeder Bereich ist optional,** „trifft gerade nicht zu“ ist eine gültige Antwort.
 
 ### 3.3 Ebene 2 – sieben Reflexionsperspektiven
@@ -325,13 +333,15 @@ Diese Abgrenzungen sind die Antwort auf die Analysefrage „Werden Werte, Bedür
 | **Ressource** | Etwas, das *vorhanden* ist und genutzt werden kann (Zeit, Energie, Beziehungen, Fähigkeiten, Geld, Erfahrungen) | „Was hilft dir? Was hast du schon?“ | „Meine Schwester hat das schon einmal gemacht.“ |
 | **Möglichkeit** | Ein denkbarer Handlungsspielraum, der sich aus Ressourcen und Richtung ergibt | „Was wäre denkbar?“ | „Teilzeit für ein Jahr ausprobieren.“ |
 
+**Wissenschaftliche Modelle und Alltagssprache (Festlegung 2026-11-22):** SDT und die Wertetheorie nach Schwartz sind die **theoretische Grundlage.** Die Oberfläche verwendet **verständliche Alltagssprache.** Bedürfnisse und Werte werden methodisch sauber unterschieden. Eine von uns zusammengestellte Liste von Begriffen ist eine **eigene Synthese [S]** und darf **nicht** als wissenschaftlich einheitliche Bedürfnis- oder Werteliste bezeichnet werden. Welche Begriffe die Listen konkret enthalten, ist offen (siehe 9).
+
 **Regel für Antwortvorschläge:** Ein Begriff darf in mehreren Perspektiven vorkommen, wenn er dort **jeweils etwas anderes bedeutet**. Beispiel: *Sicherheit* als Wert („Sicherheit ist mir wichtig“) vs. als Bedürfnis („Ich brauche gerade Sicherheit“). Die Frageformulierung muss den Unterschied dann deutlich machen. Identische Optionslisten in verschiedenen Perspektiven sind unzulässig.
 
 **Laddering als Kernbewegung [S]:** Die zentrale Verbindungsbewegung im Modell führt vom **Wunsch** über das **Motiv** zum **Bedürfnis** und **Wert**:
 
 > Wunsch: „reich werden“ → Motiv: „nicht mehr im Job arbeiten müssen“ → Bedürfnis: Autonomie über Zeit → Wert: Familie
 
-Diese Bewegung ist in Free als geführte Fragefolge (ohne KI) möglich und in Plus dialogisch vertiefbar.
+Diese Bewegung ist in Free als geführte Fragefolge (ohne KI) möglich und in Plus dialogisch vertiefbar – in beiden Fällen innerhalb der Tiefenleitplanke (4.4): keine endlosen Warum-Fragen.
 
 ### 3.5 Ebene 3 – Erkenntnisse
 
@@ -365,10 +375,18 @@ vorgeschlagen  ──►  bestätigt
 | | Free (ohne KI) | Plus (mit KI) |
 |---|---|---|
 | **Vom Nutzer selbst formuliert** | ✓ (Freitext, „Was ist dir klar geworden?“) | ✓ |
-| **Regelbasierte, transparente Muster** | ✓ z. B. „Der Wert ‚Freiheit‘ taucht in drei Bereichen auf“, „Bei Arbeit hast du wenig Erfüllung von ‚Ruhe‘ angegeben, bei Wünschen ‚mehr Zeit‘“ | ✓ |
+| **Einfache, transparente Muster und Verknüpfungen** | ✓ z. B. „‚Freiheit‘ hast du in drei Bereichen genannt“ | ✓ |
 | **Inhaltliche Hypothesen aus Freitext und Verlauf** | – | ✓ KI-Hypothesen, immer als Vorschlag, mit Herleitung, bestätigbar/veränderbar/verwerfbar |
 
-Die Free-Erkenntnisse sind bewusst **einfache, nachvollziehbare Muster** und keine Pseudo-Interpretationen. Das ist zugleich Schutz vor dem Barnum-Effekt.
+**Regeln für Erkenntnisse in Free (Festlegung 2026-11-22):**
+1. Nur **ausdrücklich angegebene** Informationen werden verknüpft.
+2. **Keine** Persönlichkeitsmerkmale oder psychologischen Hintergründe aus wenigen Antworten ableiten.
+3. Hypothesen werden ausdrücklich als **Möglichkeiten** gekennzeichnet.
+4. Die **Grundlage** jeder Verknüpfung wird nachvollziehbar gemacht.
+5. **Keine Scheinerkenntnisse** erzeugen.
+6. Komplexe psychologische Interpretationen werden **nicht** als automatische Free-Erkenntnisse ausgegeben.
+
+Die Free-Erkenntnisse sind damit bewusst **einfache, nachvollziehbare Verknüpfungen** und keine Pseudo-Interpretationen. Das ist zugleich Schutz vor dem Barnum-Effekt (2.11). Welche Muster konkret angeboten werden, ist offen (siehe 9).
 
 ---
 
@@ -405,9 +423,18 @@ In Plus kann zusätzlich der Coach dialogisch nachfragen.
 
 ### 4.4 Dosierte Vertiefung statt endloser Frageketten
 
-- **Eine Vertiefung = eine Perspektive in einem Bereich,** nicht der ganze Bereich auf einmal.
-- Nach jeder Vertiefung gibt es einen **natürlichen Endpunkt** mit drei Angeboten: *Erkenntnis festhalten*, *eine nächste Perspektive anschauen*, *für heute genug*.
-- **Höchstens wenige aufeinanderfolgende Warum-Fragen** (Laddering), danach ein Wechsel ins Konkrete. Die genaue Zahl ist eine offene Entscheidung (siehe 9).
+**UX-Leitplanke (Festlegung 2026-11-22):**
+- **eine Ausgangsfrage,**
+- anschließend **höchstens zwei bis drei gezielte Vertiefungen,** sofern diese sinnvoll sind,
+- weitere Lebensbereiche **nur bei plausiblen Zusammenhängen** einbeziehen,
+- jederzeit **überspringen, pausieren und beenden,**
+- **keine endlosen Warum-Fragen** oder künstlichen Frageketten.
+
+> Eine gute Erkenntnis ist wichtiger als eine große Anzahl von Fragen.
+
+Ergänzend (aus der Forschung zu Grübeln, 2.6):
+- Nach einer Vertiefung gibt es einen **natürlichen Endpunkt,** z. B. *Erkenntnis festhalten* oder *für heute genug*.
+- Warum-Fragen wechseln nach spätestens zwei bis drei Schritten ins Konkrete (Situationen, Momente, kleine Experimente).
 - **Belastende Inhalte** („Erleben“, „Spannungen“) enden nicht mit einer weiteren Problemfrage. Sie enden mit Öffnung, Ressource oder Abschluss.
 - Es gibt **keinen Vollständigkeitsdruck:** keine Fortschrittsanzeige über 70 Felder, kein „Du hast erst 20 % ausgefüllt“.
 
@@ -449,11 +476,11 @@ Die folgenden Typen sind **Formate,** keine fertigen Inhalte. Konkrete Fragen we
 | **Typisierung durch die Hintertür** | Muster werden zu Etiketten („Du bist freiheitsorientiert“) | Hypothesen-Lebenszyklus, Datierung, situative Formulierung |
 | **Selbstoptimierungsdruck** | Reflexion wird zur Leistung | Kein Score, keine Streaks, keine Bewertung von Experimenten als Erfolg/Misserfolg |
 | **Individualisierung struktureller Probleme** | „Du musst nur deine Ressourcen nutzen“ | Ressourcen realistisch inkl. Fehlendem erfragen, keine Schuldzuweisung |
-| **Belastung, Krise** | Reflexion berührt Trauer, Gewalt, Suizidgedanken, psychische Erkrankung | **Auch in Free:** jederzeit erreichbare Hilfehinweise mit festen Texten; deterministische Signalwörter bei Freitext als Hinweis, nicht als Diagnose. Plus: Safety-Schicht (ARCHITECTURE 6.4). Details müssen in ARCHITECTURE/MASTER_SPEC ergänzt werden. |
+| **Belastung, Krise** | Reflexion berührt Trauer, Gewalt, Suizidgedanken, psychische Erkrankung | **Auch in Free:** jederzeit erreichbare Hilfehinweise mit festen, fachlich geprüften Texten; klare Schutz- und Verweisregeln für sensible Inhalte (`MASTER_SPEC.md` §39). Ob Free-Freitexte lokal auf Signalwörter geprüft werden, ist offen. Plus: Safety-Pipeline (`ARCHITECTURE.md` §7.5, §9). |
 | **Übertragung klinischer Befunde** | Wirkbelege aus Therapie werden für die App behauptet | Evidenzlegende, ehrliches Wirkversprechen (2.10) |
 | **Kleine Effekte** | Selbstgesteuerte Interventionen wirken im Mittel wenig | Kein Wohlbefindensversprechen; Wirkung über Impact-Metriken prüfen |
 | **Kulturelle und lebensformbezogene Verzerrung** | Lebensbereiche und Werte implizieren Normen | Optionale Bereiche, neutrale Formulierungen, Prüfung mit diversen Nutzern |
-| **Besonders schützenswerte Daten** | Erleben, Gesundheit, Sinn/Religion, Partnerschaft berühren Art. 9 DSGVO | Free lokal; Plus nur mit ausdrücklicher Einwilligung und Datenminimierung (in ARCHITECTURE zu ergänzen) |
+| **Besonders schützenswerte Daten** | Erleben, Gesundheit, Sinn/Religion, Partnerschaft berühren Art. 9 DSGVO | Free lokal; Plus nur mit ausdrücklicher Einwilligung und Datenminimierung (`ARCHITECTURE.md` §12) |
 | **Kommerzialisierung von Möglichkeiten** | Lokale Vorschläge verschieben den Fokus von Selbstklärung zu Konsum („Buch einen Kurs“) | Kostenlose Möglichkeiten gleichwertig; Ideen sind Aktivitätsarten, keine Anbieter; keine bezahlten Platzierungen ohne Produktentscheidung (MASTER_SPEC §9a) |
 | **Scheinempfehlung** | Externe Suchergebnisse wirken wie von der App geprüft | Klare Trennung redaktionell/extern; Hinweis „nicht von uns geprüft“ |
 | **Abhängigkeit** | Nutzer delegiert Selbstverständnis an App/KI | Hypothesen statt Urteile, Ermutigung zu menschlichen Gesprächen (MASTER_SPEC §38) |
@@ -479,10 +506,14 @@ Jeder Inhalt (Frage, Antwortvorschlag, Übung, Weg, Impuls) wird vor Aufnahme ge
 | 11 | **Evidenzehrlichkeit** *(zusätzlich)* | Behauptet der Inhalt nur, was die Evidenz trägt? | „Wissenschaftlich bewiesen“, Wirkversprechen ohne Beleg |
 | 12 | **Safety-Tauglichkeit** *(zusätzlich)* | Ist klar, was passiert, wenn ein Nutzer hier etwas Belastendes eingibt? | Kein Hilfehinweis erreichbar, Frage lädt zu Krisenexploration ein |
 
-**Prüfprozess (vorgeschlagen, [A]):**
+**Prüfprozess:**
+
+**Verbindlich (Festlegung 2026-11-22):** Sensible Inhalte und Grenzfälle werden **vor Veröffentlichung durch qualifizierte psychologische Fachpersonen geprüft.** Ohne diese Prüfung werden sie nicht veröffentlicht.
+
+Vorgeschlagener Ablauf ([A], noch nicht festgelegt):
 1. Erstellung mit Kennzeichnung von Perspektive, Mechanismus und Evidenzkürzel
 2. Redaktionelle Prüfung gegen die 12 Kriterien (Vier-Augen-Prinzip)
-3. Fachliche Durchsicht durch eine psychologisch qualifizierte Person für sensible Bereiche (Gesundheit, Partnerschaft, Sinn, Erleben). Die Organisation dafür ist offen.
+3. Fachliche Prüfung sensibler Inhalte (u. a. Gesundheit & Wohlbefinden, Partnerschaft, Sinn, Perspektiven „Erleben“ und „Spannungen“, Hilfehinweise). Wer prüft und wie das organisiert wird, ist offen.
 4. Test mit Nutzern (Verständlichkeit, Belastung, Erkenntnisgewinn)
 5. Versionierung der Inhalte, damit Änderungen nachvollziehbar bleiben
 
@@ -513,18 +544,27 @@ Jeder Inhalt (Frage, Antwortvorschlag, Übung, Weg, Impuls) wird vor Aufnahme ge
 
 ## 9. Offene methodische Fragen und zu prüfende Annahmen
 
-**Offene Entscheidungen (gemeinsam zu klären):**
-1. **Zuschnitt der Lebensbereiche:** Bekommt *Gemeinschaft / gesellschaftliches Engagement* einen eigenen Bereich oder wird es Teil von „Sinn“ bzw. „Familie & Freundschaften“? Wird *psychisches Befinden* im Namen von Bereich 3 sichtbar?
-2. **Abgrenzung von Meta-Bereichen:** Wie unterscheiden sich „Persönliche Entwicklung“ und „Sinn & innere Ausrichtung“ inhaltlich von den Perspektiven „Werte & Motive“ und „Wünsche & Richtung“?
-3. **Einstieg:** Startet die Reflexion mit der Wahl eines Lebensbereichs, mit einem offenen „Was beschäftigt dich?“ (das dann einem Bereich zugeordnet wird) oder beides?
-4. **Vertiefungstiefe:** Wie viele aufeinanderfolgende Warum-Fragen höchstens? Wie viele Perspektiven pro Sitzung werden angeboten?
-5. **Bedürfnis-Vokabular:** Welche Alltagsbegriffe werden angeboten und wie werden sie der SDT-Struktur zugeordnet (z. B. „Sicherheit“, „Ruhe“, „Sinn“, die keine SDT-Grundbedürfnisse sind)?
-6. **Werte-Vokabular:** Wie eng orientiert sich die Werteliste an Schwartz? Komplett, vereinfacht oder als Hintergrundprüfung?
-7. **Bereichsübergreifende Erkenntnisse in Free:** Welche regelbasierten Muster sind aussagekräftig genug, ohne Scheinerkenntnis zu erzeugen?
-8. **Umgang mit „Wie möchte ich nicht leben?“ und „Was möchte ich bewirken?“:** Werden das eigene Einstiegsfragen innerhalb von „Wünsche & Richtung“ bzw. „Sinn“?
-9. **Präsenz und Genussfähigkeit** (MASTER_SPEC §4): Werden Achtsamkeits- und Savoring-Forschung als eigene Grundlage aufgenommen?
-10. **Fachliche Prüfung:** Wer prüft sensible Inhalte psychologisch, und wie wird das organisiert?
-11. **Möglichkeiten im Alltag:** Wann wird von der Reflexion zu konkreten Ideen übergeleitet, ohne die Erkundung zu früh abzuschneiden? Welche Kategorien gelten als sensibel (z. B. Gesundheit, psychische Belastung, Schulden)?
+**Am 2026-11-22 entschieden** (eingearbeitet in 3.1, 3.2, 3.4, 3.5, 4.4, 7):
+- Lebensbereiche bleiben bei zehn; Gemeinschaft/Engagement übergreifend; Bereich 3 „Gesundheit & Wohlbefinden“; Abgrenzung „Persönliche Entwicklung“ / „Sinn & innere Ausrichtung“
+- zwei gleichwertige Einstiege
+- Tiefenleitplanke: eine Ausgangsfrage, höchstens zwei bis drei Vertiefungen
+- SDT/Schwartz als Theorie, Alltagssprache im UI, keine Bezeichnung eigener Listen als „wissenschaftlich“
+- Regeln für Free-Erkenntnisse
+- fachliche Prüfung sensibler Inhalte vor Veröffentlichung
+- Limbic® Map nicht Teil der Grundlage; „ZDE“ nur interne historische Inspiration (siehe 11)
+
+**Weiterhin offen (gemeinsam zu klären):**
+1. **Konkrete Begriffslisten:** Welche Alltagsbegriffe für Bedürfnisse und Werte werden angeboten, und wie werden sie den Modellen (SDT, Schwartz) im Hintergrund zugeordnet (z. B. „Sicherheit“, „Ruhe“, „Sinn“, die keine SDT-Grundbedürfnisse sind)?
+2. **Konkrete Free-Muster:** Welche Verknüpfungen erfüllen die Regeln aus 3.5 und sind zugleich hilfreich?
+3. **Unterthemen und Arbeitsbeschreibungen** für die Bereiche ohne Beschreibung (u. a. „Alltag & Lebensgestaltung“); Zuordnung von Gemeinschaft/Engagement zu Bereichen.
+4. **Physische Sicherheit:** Reicht die Abdeckung über „Finanzen & Sicherheit“ bzw. „Wohnen & Lebensumfeld“?
+5. **Eigenschaften und Interessen** (frühere Ebene „Was macht mich aus?“): Brauchen sie einen eigenen bereichsübergreifenden Ort?
+6. **„Wie möchte ich nicht leben?“ und „Was möchte ich bewirken?“:** konkrete Ausgestaltung als Zugänge innerhalb von „Wünsche & Richtung“ bzw. „Sinn“.
+7. **Wie das erste Aha-Erlebnis in Free entsteht** (Onboarding).
+8. **Schutz- und Verweisregeln im Detail,** Grenzfälle, Hilfehinweise; ob Free-Freitexte lokal auf Signalwörter geprüft werden.
+9. **Organisation der fachlichen Prüfung** (wer, wie, wann).
+10. **Präsenz und Genussfähigkeit** (MASTER_SPEC §4): Werden Achtsamkeits- und Savoring-Forschung als eigene Grundlage aufgenommen?
+11. **Möglichkeiten im Alltag:** Wann wird von der Reflexion zu konkreten Ideen übergeleitet, ohne die Erkundung zu früh abzuschneiden? Welche Kategorien gelten als sensibel?
 
 **Zu prüfende Produktannahmen [A]:**
 - A1: Nutzer erleben eine Landkarte aus Bereichen und Perspektiven als orientierend, nicht als überfordernd.
@@ -605,6 +645,18 @@ Jeder Inhalt (Frage, Antwortvorschlag, Übung, Weg, Impuls) wird vor Aufnahme ge
 ### Methodische Risiken
 - ✓ Schwarz, N. (1999). Self-reports: How the questions shape the answers. *American Psychologist, 54*(2), 93–105. https://doi.org/10.1037/0003-066X.54.2.93
 - ○ Forer, B. R. (1949). The fallacy of personal validation: A classroom demonstration of gullibility. *Journal of Abnormal and Social Psychology, 44*(1), 118–123. https://doi.org/10.1037/h0059240
+
+---
+
+## 11. Nicht Teil der wissenschaftlichen Grundlage
+
+Festlegung 2026-11-22:
+
+| Element | Status |
+|---|---|
+| **Limbic® Map** (kommerzielles Neuromarketing-Modell) | Wird **nicht** als wissenschaftliche Grundlage, Klassifikationsmodell oder Instrument der Nutzerprofilierung verwendet. Motivation wird über die in 2.3 und 2.5 beschriebene Forschung betrachtet. |
+| **„ZDE“ / „Zweck der Existenz“** (Ratgeberliteratur) | **Ausschließlich interne historische Inspiration** für die frühere Ebene „Was möchte ich bewirken?“. Keine wissenschaftliche Theorie, kein Produktbegriff, nicht im UI. Sinn wird über Martela & Steger (2.10) und den Bereich „Sinn & innere Ausrichtung“ betrachtet. |
+| **„Neuromarketing“** als Gestaltungsbegriff | Ersetzt durch **ethische Designprinzipien** (`MASTER_SPEC.md` §67): Autonomie, Transparenz, Freiwilligkeit, Selbstbestimmung, Verzicht auf manipulative Verhaltenssteuerung. |
 
 ---
 

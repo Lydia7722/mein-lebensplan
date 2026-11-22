@@ -1,350 +1,746 @@
 # ARCHITECTURE.md — Mein Lebensplan
 
-Status: **Verbindlich für die erste technische Umsetzung** (freigegeben am 2026-08-08)
-Fachliche Grundlage: [`MASTER_SPEC.md`](./MASTER_SPEC.md) — bleibt die Source of Truth für alle Produktentscheidungen.
-Entscheidungshistorie: siehe [`DECISIONS.md`](./DECISIONS.md).
+**Version:** 2.0 (Stand 2026-11-22). Ausrichtung auf Local-first (Free) und eine klar abgegrenzte Plus-Architektur.
+**Vorgänger:** Version 1.0, freigegeben am 2026-08-08 (Supabase-zentriert, Konto für alle Nutzer, vollständige KI-Pipeline G1–G9). Was davon gilt, was überholt ist und warum: [`DECISIONS.md`](./DECISIONS.md), ADR-011 bis ADR-017.
+**Fachliche Grundlage:** [`MASTER_SPEC.md`](./MASTER_SPEC.md) (Produktlogik) und [`PSYCHOLOGICAL_FOUNDATION.md`](./PSYCHOLOGICAL_FOUNDATION.md) (Methodik). Bei Widersprüchen gelten diese Dokumente.
 
 ---
 
 ## 1. Zweck dieses Dokuments
 
-Dieses Dokument beschreibt die **technische Architektur** von „Mein Lebensplan" — wie die in `MASTER_SPEC.md` beschriebenen Produktanforderungen technisch umgesetzt werden. Es beschreibt das *Wie*, nicht das *Warum* einzelner Entscheidungen (siehe dazu `DECISIONS.md`) und nicht *was* das Produkt tun soll (siehe dazu `MASTER_SPEC.md`).
+Dieses Dokument beschreibt die **technische Architektur**: *wie* die Produktanforderungen umgesetzt werden. Es bündelt seit v2.0 auch die technischen Inhalte, die früher in `MASTER_SPEC.md` standen (Datenmodelle, Flutter-Struktur, Backend, KI-API, Context-Pipeline, Code-Qualität, Environment, Testing).
+
+Es beschreibt nicht, *warum* einzelne Entscheidungen getroffen wurden (→ `DECISIONS.md`) und nicht, *was* das Produkt tun soll (→ `MASTER_SPEC.md`).
 
 ---
 
-## 2. System-Überblick
+## 2. Grundprinzip: Local-first, zwei Produktstufen
+
+| | **Free** | **Plus** |
+|---|---|---|
+| Datenhaltung | ausschließlich lokal auf dem Gerät | lokal + Cloud-Synchronisierung |
+| Konto | keines | erforderlich |
+| Backend | wird **nicht** initialisiert | Supabase (EU) |
+| KI | keine | serverseitig über Edge Functions |
+| Netzwerk | nicht erforderlich | für Sync und KI erforderlich |
+| Laufende Kosten pro Nutzer | keine | Infrastruktur und KI-Nutzung |
+
+Verbindliche Konsequenzen:
+
+1. **Der Free-Startpfad initialisiert kein Backend** (kein `Supabase.initialize()`, kein Laden von `.env`), fordert keine Anmeldung und ruft keine KI auf. So ist es im Code bereits umgesetzt (`lib/main.dart`, `lib/core/router/app_router.dart`).
+2. **Das lokale Gerät ist die primäre Datenquelle,** auch in Plus. Die Cloud ist in Plus eine Synchronisierungs- und KI-Kontextquelle, nicht Voraussetzung für die Nutzung.
+3. **Free-Funktionen hängen nie von Plus-Infrastruktur ab.** Ein Ausfall von Backend oder KI-Anbieter darf Free nicht beeinträchtigen.
+4. **Plus-Code ist modular abgegrenzt** und wird erst nach Anmeldung bzw. Freischaltung aktiv.
+
+---
+
+## 3. System-Überblick
+
+### 3.1 Free
 
 ```text
-┌─────────────────────────────────────────────────────────────┐
-│                      FLUTTER CLIENT                          │
-│              (iOS, Android — Web später optional)            │
-│                                                                │
-│   UI (Screens: Heute, Lebenskompass, Meine Wege,             │
-│        Entwicklung, Profil, Coach-Kontext)                   │
-│              │                                                │
-│   State Management: Riverpod                                 │
-│              │                                                │
-│   Repository Layer (kapselt jeden externen Zugriff)          │
-└──────┬──────────────┬──────────────┬──────────────┬──────────┘
-       │              │              │              │
-       ▼              ▼              ▼              ▼
-┌─────────────┐ ┌───────────┐ ┌────────────┐ ┌──────────────┐
-│  Supabase   │ │ Supabase  │ │  Firebase  │ │  RevenueCat  │
-│  Auth       │ │ Postgres  │ │  Cloud     │ │  (Store-     │
-│  (E-Mail,   │ │ (+ RLS)   │ │  Messaging │ │  Abstraktion)│
-│  Apple,     │ │           │ │            │ │              │
-│  Google)    │ │           │ │            │ │              │
-└─────────────┘ └───────────┘ └────────────┘ └──────┬───────┘
-                                                       │
-                      ┌────────────────────────────────┘
-                      ▼
-              ┌───────────────┐        ┌─────────────────┐
-              │  App Store /  │        │   Google Play    │
-              │  Play Store   │        │                   │
-              └───────────────┘        └─────────────────┘
-
-       ┌───────────────────────────────────────────┐
-       │        Supabase Edge Functions             │
-       │        (AI-Service-Schicht)                 │
-       │                                              │
-       │  G9 Safety Check (deterministisch + KI)     │
-       │  G2 Context Engine                          │
-       │  G3 Memory Engine (Retrieval)                │
-       │  Life Compass Context Assembly              │
-       │  G1 JTBD Engine                             │
-       │  G7 Personalization Engine                  │
-       │  G5 Coach Engine / G6 Recommendation Engine │
-       │  Response Generation                         │
-       │  G9 Safety Validation (deterministisch)     │
-       │              │                                │
-       │              ▼                                │
-       │   AI Provider Interface (providerunabhängig) │
-       └──────────────┬──────────────────────────────┘
-                       │
-                       ▼
-              ┌─────────────────┐
-              │   OpenAI API     │   ← austauschbar, siehe Abschnitt 6.2
-              └─────────────────┘
+┌──────────────────────────────────────────────────────────┐
+│                     FLUTTER CLIENT                        │
+│                                                            │
+│  UI: Heute · Lebenskompass · Wege · Entwicklung · Profil │
+│                     │                                      │
+│        State Management: Riverpod                         │
+│                     │                                      │
+│   Repository Layer (Interfaces)                           │
+│                     │                                      │
+│   Lokale Implementierungen                                │
+│   ├─ lokale Datenhaltung (heute: SharedPreferences)       │
+│   ├─ redaktionelle Inhalte (in der App gebündelt)         │
+│   ├─ Hilfehinweise (fest, offline)                        │
+│   └─ lokale Erinnerungen (geplant, optional)              │
+└──────────────────────────────────────────────────────────┘
+        keine Verbindung zu eigenem Backend oder KI
 ```
 
-Der Flutter-Client hat **niemals** direkten Zugriff auf den KI-Modellanbieter oder dessen Zugangsdaten. Jede KI-Interaktion läuft über Supabase Edge Functions (siehe Abschnitt 6).
+Einzige vorgesehene Ausnahme vom Offline-Betrieb: der vom Nutzer ausgelöste Absprung zu einer externen Kartensuche (geplante Ausbaustufe, `MASTER_SPEC.md` §9a). Dabei verlässt der Nutzer die App; Mein Lebensplan überträgt selbst keine Daten.
+
+### 3.2 Plus (zusätzlich)
+
+```text
+ FLUTTER CLIENT (wie Free)
+   │
+   ├─ Plus-Module: authentication/ · sync/ · ai/ · subscription/
+   │      (nur nach Anmeldung / Freischaltung aktiv)
+   ▼
+┌───────────────┐  ┌──────────────────┐  ┌──────────────┐
+│ Supabase Auth │  │ Supabase Postgres │  │  RevenueCat  │
+│ (EU)          │  │ (EU, RLS)         │  │  (Stores)    │
+└───────────────┘  └──────────────────┘  └──────┬───────┘
+                                                 │ Webhook
+┌────────────────────────────────────────────────▼───────┐
+│            Supabase Edge Functions (EU)                 │
+│  Entitlement- und Limit-Prüfung                         │
+│  [1] Safety Check (deterministisch, ggf. + Moderation)  │
+│  [2] Kontextzusammenstellung (minimal)                  │
+│  [3] Antwortgenerierung ── AI Provider Interface ──►    │ ──► KI-Modellanbieter
+│  [4] Safety Validation (deterministisch)                │      (austauschbar)
+└─────────────────────────────────────────────────────────┘
+```
+
+Der Flutter-Client hat **niemals** direkten Zugriff auf den KI-Modellanbieter oder dessen Zugangsdaten.
 
 ---
 
-## 3. Technologie-Stack (Zusammenfassung)
+## 4. Technologie-Stack
 
-| Schicht | Technologie | Zweck |
-|---|---|---|
-| Frontend | Flutter (Dart) | iOS- und Android-App aus einer Codebasis |
-| State Management | Riverpod | Reaktiver, testbarer App-Zustand |
-| Backend/BaaS | Supabase (Region: EU/Frankfurt) | Auth, Datenbank, Edge Functions |
-| Datenbank | PostgreSQL (via Supabase) | Persistenz aller Datenmodelle |
-| AI-Service-Schicht | Supabase Edge Functions | Modulare KI-Pipeline, kapselt Modellzugriff |
-| KI-Modellanbieter | OpenAI API | Erster Modellanbieter, austauschbar |
-| Push Notifications | Firebase Cloud Messaging | Plattformübergreifender Push-Transport |
-| Monetarisierung | RevenueCat | Abstraktion über App Store / Play Store Subscriptions |
-| Authentifizierung | Supabase Auth (E-Mail passwordless, Apple, Google) | Nutzerkonten |
-| Repository / CI | GitHub, GitHub Actions (später) | Versionierung, Analyse, Tests, Builds |
+| Schicht | Technologie | Stufe | Status |
+|---|---|---|---|
+| Frontend | Flutter (Dart) | Free + Plus | entschieden (ADR-001) |
+| State Management | Riverpod | Free + Plus | entschieden (ADR-004) |
+| Lokale Datenhaltung | heute `shared_preferences`; für das Reflexionsmodell ggf. strukturierte lokale Datenbank | Free + Plus | **offen** (ADR-011) |
+| Lokale Erinnerungen | Paket für lokale Benachrichtigungen | Free + Plus | **offen**, neue Abhängigkeit, Freigabe nötig (ADR-015) |
+| Backend/BaaS | Supabase (Region EU/Frankfurt) | nur Plus | entschieden (ADR-002), Geltungsbereich eingeschränkt (ADR-011) |
+| Datenbank (Cloud) | PostgreSQL via Supabase, RLS | nur Plus | entschieden (ADR-003) |
+| Authentifizierung | Supabase Auth (E-Mail passwortlos, Apple, Google) | nur Plus | entschieden (ADR-009), Geltungsbereich eingeschränkt (ADR-013) |
+| KI-Service-Schicht | Supabase Edge Functions | nur Plus | entschieden (ADR-006), Umfang reduziert (ADR-014) |
+| KI-Modellanbieter | OpenAI API, austauschbar | nur Plus | entschieden mit Nachprüfpflicht (ADR-005) |
+| Server-Push | Firebase Cloud Messaging | – | **zurückgestellt** (ADR-015) |
+| Monetarisierung | RevenueCat | nur Plus | entschieden (ADR-008), auf zwei Stufen angepasst (ADR-012) |
+| Repository / CI | GitHub, GitHub Actions (später) | – | entschieden (ADR-010) |
 
 ---
 
-## 4. Frontend-Architektur (Flutter)
+## 5. Frontend-Architektur (Flutter)
 
-### 4.1 Modulstruktur
+### 5.1 Modulstruktur
 
-Basierend auf der in `MASTER_SPEC.md` (Abschnitt 53) empfohlenen Struktur:
+Aktueller Stand und Zielstruktur:
 
 ```text
 lib/
-  core/            # Config, Constants, Errors, Theme, Utils — keine Feature-Logik
-  features/        # Ein Modul pro Screen-Bereich, siehe unten
+  core/            # Config, Theme, Router, gemeinsame Widgets – keine Feature-Logik
+  features/        # ein Modul pro Bereich der App
     onboarding/
     today/
     life_compass/
     paths/
     development/
     profile/
-    coach/
-  data/            # Models, Repositories, Services — Zugriff auf Supabase etc.
-  ai/              # Client-seitige AI-Zustände/-Aufrufe (ruft NUR Edge Functions auf)
-    context/
-    memory/
-    insights/
-    coach/
-    recommendations/
-    personalization/
-    safety/
-  notifications/   # FCM-Integration
-  authentication/  # Supabase-Auth-Flows
-  subscription/    # RevenueCat-Integration
+  data/
+    models/        # Domänenmodelle, backend-agnostisch
+    repositories/  # Interfaces + lokale Implementierungen (+ später Cloud-Implementierungen)
+  content/         # (geplant) redaktionelle Inhalte, Hilfehinweise – versioniert, offline
+  safety/          # (geplant) deterministische Schutzlogik für Free und Plus
+  reminders/       # (geplant) lokale Erinnerungen
+
+  # --- nur Plus, erst nach Anmeldung/Freischaltung aktiv ---
+  authentication/  # Supabase-Auth-Flows (existiert bereits, im Free-Pfad nicht erreichbar)
+  sync/            # (geplant) Cloud-Synchronisierung
+  ai/              # (geplant) Aufruf-Wrapper für Edge Functions, KI-Zustände – keine Modelllogik
+  subscription/    # (geplant) RevenueCat-Integration
+
   main.dart
 ```
 
-### 4.2 Architekturregeln
+Ein `coach/`-Feature-Modul ist nicht vorgesehen. KI-Zustände werden in die bestehenden Feature-Module eingebettet.
 
-- **Repository Pattern** für jeden Datenzugriff (Supabase, RevenueCat, FCM) — UI-Widgets rufen niemals direkt einen externen Service auf.
-- **Business Logic gehört nicht in UI-Widgets.** Sie lebt in Providern/Services innerhalb von `data/` bzw. `features/*/logic/`.
-- **Feature-Module dürfen nicht unnötig voneinander abhängen** (Vorgabe aus `MASTER_SPEC.md`, Abschnitt 53). Gemeinsame Funktionalität wandert nach `core/` oder `data/`.
-- Das `ai/`-Verzeichnis im Client enthält **keine Modell-Logik**, sondern nur: Zustände für laufende Coach-Gespräche, Aufruf-Wrapper für Edge-Function-Endpunkte, Anzeige-Logik für Empfehlungen/Insights. Die eigentliche KI-Pipeline lebt serverseitig (Abschnitt 6).
-- Kein separater „KI"-Screen/Tab. KI-Zustände (Coach, Empfehlungen, Insights) werden kontextuell in `today/`, `life_compass/`, `paths/`, `development/` eingebettet.
+### 5.2 Architekturregeln
 
-### 4.3 State Management (Riverpod)
+- **Repository Pattern** für jeden Datenzugriff (lokal, Supabase, RevenueCat, Benachrichtigungen). UI-Widgets rufen nie direkt einen Speicher oder externen Dienst auf.
+- **Keine Business Logic in UI-Widgets.** Sie lebt in Providern/Services.
+- **Feature-Module hängen nicht unnötig voneinander ab.** Gemeinsames gehört nach `core/` oder `data/`.
+- **Free-Module importieren keine Plus-Module.** Plus-Module dürfen Free-Repositories nutzen, nicht umgekehrt.
+- Das `ai/`-Verzeichnis enthält **keine Modelllogik,** sondern nur Aufruf-Wrapper für Edge-Function-Endpunkte und Anzeigezustände.
+- Kein separater KI-Screen oder -Tab.
+
+### 5.3 State Management (Riverpod)
 
 - Jedes Feature-Modul hat eigene, gekapselte Provider.
-- Asynchrone/gestreamte KI-Antworten werden über `AsyncNotifier`/`StreamProvider`-artige Konstrukte abgebildet, damit UI reaktiv bleibt, ohne dass KI als eigener UI-Bereich sichtbar wird.
-- Provider werden so geschnitten, dass sie isoliert testbar sind (Vorgabe: testbarer Code, `MASTER_SPEC.md` Abschnitt 77/79).
+- Provider sind isoliert testbar geschnitten.
+- Der lokale Zustand wird vor `runApp()` geladen und über Provider-Overrides bereitgestellt (aktuelles Muster in `main.dart`).
+- Asynchrone KI-Antworten (Plus) werden über `AsyncNotifier`-/`StreamProvider`-artige Konstrukte abgebildet.
+
+### 5.4 Free-Startpfad
+
+- Kein Backend-Init, kein `.env`-Laden, kein Auth-Gate.
+- Die Route `/sign-in` existiert als Grundlage für Plus, ist im Free-Fluss nicht verlinkt.
+- Bestehende Bezeichnung im Code: „Pro“ (`pro_teaser.dart`). Die Produktstufe heißt **Plus** (`MASTER_SPEC.md` §69). Die Umbenennung im Code ist eine spätere Codeänderung.
+
+### 5.5 Code-Qualität
+
+*(aus `MASTER_SPEC.md` §77 v1.0)*
+
+Der Code ist modular, testbar, wartbar, dokumentiert, type-safe, möglichst wenig redundant und erweiterbar. Keine unnötigen Abhängigkeiten, keine unnötige Komplexität. Services kapseln externe Systeme. KI-Aufrufe laufen über klar definierte Interfaces. Kommentare nur, wo eine nicht offensichtliche Entscheidung erklärt werden muss.
 
 ---
 
-## 5. Backend-Architektur (Supabase)
+## 6. Datenhaltung
 
-### 5.1 Auth
+### 6.1 Free: lokal
 
-- Supabase Auth als zentraler Identitätsanbieter.
-- Unterstützte Verfahren: E-Mail (passwordless — genaue Mechanik noch offen, siehe `DECISIONS.md` ADR-009), Sign in with Apple, Google OAuth.
-- `userId` (Supabase Auth UID) ist der durchgängige Fremdschlüssel für alle Datenmodelle aus `MASTER_SPEC.md` Abschnitt 40–51.
+- Alle Nutzerdaten liegen **ausschließlich auf dem Gerät.**
+- Heute über `SharedPreferencesLocalStateRepository` (Onboarding-Antworten, markierte Wege, Beobachtungen).
+- Für das Reflexionsmodell (Einträge pro Lebensbereich × Perspektive, Erkenntnisse mit Status und Datum, Experimente) ist voraussichtlich eine **strukturierte lokale Datenhaltung** nötig. Die Technologie ist **offen** (ADR-011); eine neue Abhängigkeit braucht Freigabe.
+- **Schutz auf dem Gerät:** Ob lokale Daten zusätzlich verschlüsselt werden (über den Schutz des Betriebssystems hinaus), ist **offen.**
+- **Datenverlust:** Ohne Konto gibt es kein Cloud-Backup. Nutzer werden darauf hingewiesen; der Datenexport (Format **offen**) ist die Sicherungsmöglichkeit in Free.
+- **Versionierung der lokalen Daten:** Schema-Migrationen müssen bei App-Updates ohne Datenverlust möglich sein.
 
-### 5.2 Datenbank (PostgreSQL)
+### 6.2 Plus: Cloud (Supabase)
 
-- **Region: EU (Frankfurt)** — verbindlich für DSGVO-Konformität.
-- **Row Level Security (RLS)** ist für alle nutzerbezogenen Tabellen verpflichtend aktiv: Ein Nutzer kann ausschließlich seine eigenen Zeilen lesen/schreiben. Keine Tabelle mit personenbezogenen Daten ohne RLS-Policy.
-- **JSONB** wird gezielt für Felder eingesetzt, die laut Spec erweiterbar bleiben müssen, ohne Schema-Migration zu erfordern (z. B. `LifeCompass.values`, `.needs`, `.wishes`, `.lifeAreas` — vgl. `MASTER_SPEC.md` Abschnitt 41/70). Für Felder mit fester, abfragekritischer Struktur (IDs, Status, Timestamps, Foreign Keys) werden reguläre Spalten verwendet.
-- **Versionierung von `LifeCompass`:** Das `version`-Feld aus Abschnitt 41 erfordert eine konkrete Strategie (einfache Versionsnummer mit Historientabelle vs. Event-Sourcing). Dies ist noch **nicht final entschieden** (siehe `DECISIONS.md`, offene Punkte).
-- **Keine vollständige Gesprächshistorie als dauerhafte Struktur.** `Conversation` speichert laut Datenmodell nur `summary`, nicht den vollständigen Nachrichtenverlauf. Einzelne Nachrichten werden nur kurzfristig für die laufende Session verarbeitet (vgl. Abschnitt 51/57 der Spec).
+- **Region: EU (Frankfurt).**
+- **Row Level Security** für jede Tabelle mit Nutzerdaten verpflichtend.
+- `userId` (Supabase Auth UID) ist Fremdschlüssel für alle Cloud-Datensätze.
+- **JSONB** nur dort, wo Struktur bewusst erweiterbar bleiben muss (z. B. Inhalte pro Perspektive). IDs, Status, Zeitstempel und Fremdschlüssel sind reguläre Spalten.
+- **Keine vollständige Gesprächshistorie** als dauerhafte Struktur (§8).
 
-### 5.3 Backend-Abstraktion (Exit-Fähigkeit)
+### 6.3 Synchronisierung und Stufenwechsel (offen)
 
-Damit ein späterer Wechsel von Supabase möglich bleibt (Vorgabe `MASTER_SPEC.md` Abschnitt 54):
+Grundsatz: Lokal bleibt primär; Sync ist eine Plus-Funktion. **Offen** (ADR-011):
 
-- Der Flutter-Client spricht **ausschließlich über die Repository-Schicht** (`data/repositories/`) mit Supabase — nie direkt aus UI oder Feature-Logik.
-- Repository-Interfaces sind so geschnitten, dass eine alternative Implementierung (anderes BaaS oder eigenes Backend) dieselben Interfaces bedienen könnte, ohne Feature-Code zu ändern.
-- Supabase-spezifische Konzepte (RLS-Policies, Edge-Function-Aufrufe) werden nicht in die Domänenmodelle „durchgereicht" — Domänenmodelle bleiben Supabase-agnostisch.
+- Synchronisierungsstrategie und Konfliktauflösung (z. B. Zeitstempel je Eintrag, letzter Schreibzugriff gewinnt, oder feinere Regeln)
+- Welche Daten überhaupt synchronisiert werden (Datenminimierung: z. B. nur, was für KI-Kontext und Mehrgerätenutzung nötig ist)
+- **Upgrade Free → Plus:** Übernahme lokaler Daten nur nach informierter Zustimmung (`MASTER_SPEC.md` §81)
+- **Downgrade / Kündigung:** Was mit Cloud-Daten geschieht (Löschfrist, lokale Kopie bleibt erhalten?)
+- Mehrgerätenutzung
+
+### 6.4 Backend-Abstraktion (Exit-Fähigkeit)
+
+- Der Client spricht ausschließlich über die Repository-Schicht mit Speichern und Backend.
+- Repository-Interfaces erlauben lokale, Supabase- oder andere Implementierungen, ohne Feature-Code zu ändern.
+- Domänenmodelle bleiben backend-agnostisch.
+
+### 6.5 Fachliche Datenmodelle
+
+Die Datenmodelle aus `MASTER_SPEC.md` v1.0 (§40–51) stehen in **Anhang A** (unverändert, als Ausgangsstand). Sie müssen für das Reflexionsmodell und Local-first überarbeitet werden. Bekannter Anpassungsbedarf:
+
+| Modell | Anpassungsbedarf |
+|---|---|
+| `User` | existiert nur in Plus; Free hat keinen Nutzerdatensatz mit E-Mail |
+| `LifeCompass` | Struktur der Ebenen ersetzt durch Einträge pro Lebensbereich × Perspektive; Versionierungsstrategie offen |
+| `LifeArea` | zehn Bereiche (`MASTER_SPEC.md` §6.1) statt acht Typen |
+| `Insight` | Status vorgeschlagen / bestätigt / verändert / verworfen statt `userConfirmed`; Herkunft (selbst formuliert / Free-Muster / KI) und Grundlage der Verknüpfung |
+| `Path` | Ableitung aus dem Reflexionsmodell; Experimente mit optionalem Wenn-dann-Plan und Auswertung |
+| `Memory`, `DevelopmentSnapshot`, `Recommendation`, `PersonalizationProfile`, `Conversation` | nur Plus; Umfang im ersten Prototyp reduziert (§7, §8) |
+| `NotificationPreferences` | Free: nur lokale, selbst aktivierte Erinnerungen |
+| neu: Beobachtung/Experiment | existiert im Code (`Observation`), fehlt in den Modellen von v1.0 |
+
+Die Überarbeitung erfolgt **mit** der Umsetzung des Reflexionsmodells (Phase 2), nicht vorab.
 
 ---
 
-## 6. KI-Architektur
+## 7. KI-Architektur (nur Plus)
 
-### 6.1 Grundprinzip: Product Logic > AI Provider
+### 7.1 Grundprinzip: Product Logic > AI Provider
 
-Die Lebenskompass-Logik, die JTBD-Klassifikation, die Personalisierungsregeln und die Safety-Regeln sind **Produkt-/Business-Logik**, die als Code (Datenbankabfragen, deterministische Regeln, strukturierte Prompts mit klar definiertem Input/Output-Schema) modelliert wird — **nicht** implizites Verhalten, das allein im LLM-Prompt „versteckt" ist. Der Modellanbieter liefert Sprachverständnis und -generierung; er ersetzt nicht die Produktlogik.
+Lebenskompass-Logik, Erkenntnisregeln, Schutzregeln und Zugriffsrechte sind **nachvollziehbare Produktlogik** im Code (deterministische Regeln, strukturierte Prompts mit definiertem Input/Output). Sie stecken nicht implizit in einem Prompt. Der Modellanbieter liefert Sprachverständnis und -generierung, nicht die Produktlogik.
 
-### 6.2 AI Provider Interface (providerunabhängig)
-
-Die Edge Functions rufen Modelle ausschließlich über eine interne Abstraktion auf, nie direkt über einen anbieterspezifischen SDK-Aufruf verstreut im Code:
+### 7.2 AI Provider Interface
 
 ```text
 interface AIProvider:
   complete(prompt, schema, safety_context) -> StructuredResponse
-  moderate(text) -> ModerationResult   // falls vom Provider unterstützt
+  moderate(text) -> ModerationResult   // falls vom Anbieter unterstützt
 ```
 
-- `OpenAIProvider` ist die erste, einzige aktive Implementierung.
-- Ein Wechsel des Modellanbieters bedeutet: neue Implementierung dieses Interfaces, **keine** Änderung an G1–G9-Modulen, Coach-Logik oder Produktlogik.
-- API Keys/Secrets liegen ausschließlich in Supabase Secrets (Edge-Function-Umgebungsvariablen), niemals im Client, niemals im Repository.
+- Erste Implementierung: `OpenAIProvider` (ADR-005).
+- Anbieterwechsel = neue Implementierung dieses Interfaces, keine Änderung an Pipeline oder Produktlogik.
+- API-Schlüssel ausschließlich in Supabase Secrets. Niemals im Client, niemals im Repository.
 
-### 6.3 Modulare AI-Pipeline (G1–G9)
+### 7.3 Pipeline des ersten Plus-Prototyps
 
-Entsprechend `MASTER_SPEC.md` Abschnitt 23–39 und der Context-Pipeline aus Abschnitt 56, umgesetzt als **getrennte, klar geschnittene Module** innerhalb der Edge-Function-Schicht (keine monolithische Function):
+Reduziert gegenüber v1.0 (ADR-014):
 
 ```text
-User Input
+Anfrage aus einem App-Kontext (z. B. Lebenskompass, Wege)
    │
    ▼
-[1] Safety Check (deterministisch: Keyword-/Pattern-Regeln + KI-gestützte Klassifikation)
+[0] Authentifizierung, Entitlement- und Limit-Prüfung (serverseitig)
    │
    ▼
-[2] Context Engine (G2) — Tageszeit, aktiver Lebensbereich, letzte Interaktion
+[1] Safety Check – deterministische Regeln (Signalwörter/Muster) für eine
+    Vorklassifikation SAFE … CRISIS; optional zusätzlich Moderation des Anbieters
    │
    ▼
-[3] Memory Retrieval (G3) — nur relevante Memory, nicht „alles"
+[2] Kontextzusammenstellung – minimal: aktueller App-Kontext, relevanter
+    Ausschnitt des Lebenskompasses, vom Nutzer bestätigte Erkenntnisse
    │
    ▼
-[4] Life Compass Context Assembly — relevante Ebenen des Lebenskompasses
+[3] Antwortgenerierung über das AI Provider Interface – strukturierte Ausgabe,
+    Hypothesenformulierung, Methodikregeln (MASTER_SPEC §6, §29, §30)
    │
    ▼
-[5] JTBD Engine (G1) — currentJTBD, confidence, reason
+[4] Safety Validation – deterministisch (z. B. keine Diagnosen, keine
+    Gewissheitsbehauptungen, Pflichthinweise bei erhöhter Stufe)
    │
    ▼
-[6] Personalization Engine (G7) — WHAT/HOW/WHEN, explizite vor impliziten Präferenzen
-   │
-   ▼
-[7] Coach Engine (G5) / Recommendation Engine (G6) — Modusauswahl, Antwortstrategie
-   │
-   ▼
-[8] Response Generation — AI Provider Interface (6.2)
-   │
-   ▼
-[9] Safety Validation (deterministisch, zusätzlich zur KI-Antwort geprüft)
-   │
-   ▼
-Response an Client
+Antwort an den Client
 ```
 
-Jeder nummerierte Schritt ist ein eigenständiges, isoliert testbares Modul. Diese Trennung ist Voraussetzung dafür, dass:
+Jeder Schritt ist ein eigenständiges, isoliert testbares Modul.
 
-- einzelne Module unabhängig weiterentwickelt werden können,
-- eine spätere Migration auf einen dedizierten AI-Service (weg von Edge Functions) modulweise statt als „großer Umzug" erfolgen kann,
-- Safety nicht von der Qualität einer einzelnen LLM-Antwort abhängt (siehe 6.4).
+### 7.4 Spätere Ausbaustufen (nicht im ersten Prototyp)
 
-### 6.4 Safety: deterministisch verankert, nicht allein KI-basiert
-
-Verbindliches Prinzip aus der Freigabe: **Safety darf niemals ausschließlich durch die KI gewährleistet werden.**
-
-Umsetzung:
-
-- Schritt [1] (Safety Check) enthält deterministische Regeln (z. B. Keyword-/Pattern-Listen für Krisenindikatoren), die unabhängig von der LLM-Antwort greifen und die Safety-Stufe (`SAFE`/`CAUTION`/`SENSITIVE`/`HIGH_RISK`/`CRISIS`, vgl. Abschnitt 39) mindestens grob vorklassifizieren.
-- Schritt [9] (Safety Validation) prüft die generierte Antwort **zusätzlich** deterministisch (z. B. Blockieren bestimmter Aussagetypen wie Diagnosen, unbegründete Gewissheitsbehauptungen) und nicht nur durch erneutes Modell-Prompting.
-- Bei `HIGH_RISK`/`CRISIS` überschreiben deterministische Regeln jede von der KI vorgeschlagene Antwortstrategie (Eskalation auf feste, vorab redigierte Antworttexte mit Verweis auf professionelle/menschliche Hilfe ist zulässig und im Zweifel vorzuziehen).
-
-### 6.5 Context Budget
-
-Gemäß `MASTER_SPEC.md` Abschnitt 57 wird pro Anfrage nur der **minimal notwendige Kontext** zusammengestellt (Priorisierung: aktueller Gesprächskontext → aktuelle Lebenssituation → relevanter Lebenskompass → relevante aktive Ziele → relevante Insights → relevante Memory → Personalization → historische Informationen nur bei Bedarf). Dies ist sowohl ein Datenschutz- als auch ein Kostenprinzip und wird in Schritt [3]/[4] der Pipeline technisch durchgesetzt (kein „alles an den Prompt anhängen").
-
----
-
-## 7. Memory-Architektur
-
-Entsprechend `MASTER_SPEC.md` Abschnitt 26–28 werden vier Memory-Ebenen unterschieden und **unterschiedlich behandelt**:
-
-| Ebene | Persistenz | Beispiel |
+| v1.0-Modul | Zweck | Status |
 |---|---|---|
-| Conversation Memory | Kurzfristig, nicht dauerhaft | Laufender Gesprächskontext einer Session |
-| Personal Memory | Langfristig, selektiv | „Nutzer arbeitet aktuell in Bereich X" |
-| Insight Memory | Langfristig, nutzerbestätigbar | „Es scheint, dass..." (Hypothese → ggf. Insight) |
-| Development Snapshot | Periodisch verdichtet | Jährlicher/phasenbezogener Entwicklungsstand |
+| G1 JTBD Engine | aktuellen Job erkennen (`currentJTBD`, `confidence`, `reason`) | später, nur bei nachgewiesenem Bedarf |
+| G2 Context Engine (erweitert) | Tageszeit, letzte Interaktion etc. | im Prototyp nur minimal in [2] |
+| G3 Memory Engine (Retrieval) | relevante Memory abrufen | im Prototyp: nur bestätigte Erkenntnisse |
+| G4 Insight Engine | Erkenntnisse vorschlagen | im Prototyp innerhalb von [3], immer als Hypothese |
+| G5 Coach Engine / Modi | Antwortstrategie, Modi | im Prototyp innerhalb von [3]; Umfang der Modi offen |
+| G6 Recommendation Engine | Empfehlungen | später |
+| G7 Personalization Engine | implizite Präferenzen | später |
+| G8 Push Engine | Einladungen per Server-Push | zurückgestellt (ADR-015) |
+| G9 Safety & Boundaries | Schutz | **im Prototyp verpflichtend** ([1] und [4]) |
 
-Zusätzlich unterscheidet die Memory Engine zwischen **Fakt**, **Präferenz**, **Hypothese** und **Insight** (Abschnitt 28) — diese Unterscheidung wird als Feld/Typisierung im `Memory`-Datenmodell abgebildet, nicht nur als Textkonvention. Hypothesen werden nie als Fakten weiterverarbeitet oder ausgegeben.
+### 7.5 Safety: deterministisch verankert
 
-**Datenminimierung:** Es wird nicht „alles gespeichert, was gesagt wurde". Einzelne Gesprächsdetails werden nach Verdichtung in Insights/Snapshots nicht unbegrenzt vorgehalten (Abschnitt 27/81).
+Verbindlich: **Safety darf niemals ausschließlich durch die KI gewährleistet werden.**
+
+- [1] enthält deterministische Regeln, die unabhängig von der Modellantwort greifen.
+- [4] prüft die generierte Antwort zusätzlich deterministisch.
+- Bei `HIGH_RISK`/`CRISIS` überschreiben deterministische Regeln jede KI-Antwortstrategie: feste, vorab redigierte und fachlich geprüfte Texte mit Verweis auf menschliche/professionelle Hilfe.
+- Die Signalwortlisten und festen Texte werden mit qualifizierten Fachpersonen erarbeitet und geprüft (`MASTER_SPEC.md` §39).
+
+### 7.6 Context Budget
+
+*(aus `MASTER_SPEC.md` §57 v1.0)*
+
+Pro Anfrage nur **minimal notwendiger Kontext** („Minimal necessary context“ statt „alles, was wir jemals über den Nutzer wissen“). Kein „alles an den Prompt anhängen“. Das ist zugleich Datenschutz- und Kostenprinzip.
+
+Priorisierung (Zielbild aus v1.0):
+
+1. aktueller Gesprächskontext
+2. aktuelle Lebenssituation
+3. relevanter Lebenskompass
+4. relevante aktive Ziele
+5. relevante Insights (bestätigte Erkenntnisse)
+6. relevante Memory
+7. Personalization
+8. historische Informationen nur bei Bedarf
+
+Im ersten Plus-Prototyp werden nur die Stufen 1, 3 und 5 genutzt (§7.3); die übrigen kommen mit den späteren Ausbaustufen (§7.4).
+
+### 7.7 Zugriffskontrolle und Nutzungslimits
+
+- Jeder KI-Aufruf prüft **serverseitig** Authentifizierung und Plus-Berechtigung (`subscriptionTier`, synchronisiert über RevenueCat-Webhook). Der Client-Status allein genügt nicht.
+- **Nutzungslimits pro Nutzer** (z. B. Anfragen pro Zeitraum) schützen vor Missbrauch und unkalkulierbaren Kosten. Höhe und Kommunikation an den Nutzer: **offen.**
+- Bei Erreichen eines Limits bleibt die gesamte Free-Funktionalität verfügbar.
 
 ---
 
-## 8. Push-Architektur (Firebase Cloud Messaging)
+## 8. Memory (nur Plus)
 
-- FCM ist reiner **Transport-Layer**. Inhalt/Timing/Ob-überhaupt-gesendet-wird entscheidet ausschließlich die Push Engine (G8) serverseitig (Edge Function).
-- Push-Payloads enthalten **keine sensiblen personenbezogenen Inhalte** im Klartext (kein „Du hast Angst vor X"). Payloads sind generische Einladungstexte; Detailinhalte werden erst nach Öffnen der App aus dem Backend geladen.
-- Device-Token wird mit `userId` verknüpft und in Supabase gespeichert (RLS-geschützt).
+| Ebene | Persistenz | Erster Prototyp |
+|---|---|---|
+| Conversation Memory | kurzfristig, nur laufende Sitzung | ja, nicht dauerhaft gespeichert |
+| Insight Memory | langfristig, nutzerbestätigt | ja: **nur vom Nutzer bestätigte Erkenntnisse** |
+| Personal Memory | langfristig, selektiv | später |
+| Development Snapshot | periodisch verdichtet | später |
+
+- Typisierung Fakt / Präferenz / Hypothese / Insight als Feld, nicht als Textkonvention. Hypothesen werden nie als Fakten weiterverarbeitet.
+- Ob Gesprächszusammenfassungen (`Conversation.summary`) gespeichert werden: **offen.**
+- Jeder Memory-Eintrag ist für den Nutzer einsehbar, korrigierbar und löschbar.
+- Retention-Fristen: **offen.**
 
 ---
 
-## 9. Monetarisierungs-Architektur (RevenueCat)
+## 9. Psychologische Sicherheit und Schutzlogik (Free und Plus)
+
+Fachliche Vorgaben: `MASTER_SPEC.md` §37–39, `PSYCHOLOGICAL_FOUNDATION.md` §6.
+
+| Baustein | Free | Plus |
+|---|---|---|
+| Hilfehinweise (fest, offline, redaktionell gepflegt, fachlich geprüft) | ✓ jederzeit erreichbar | ✓ |
+| Schutz- und Verweisregeln für sensible Inhalte | ✓ in redaktionellen Inhalten | ✓ zusätzlich in KI-Antworten |
+| Prüfung von Freitext auf Signalwörter | **offen** (wenn, dann lokal und ohne Übertragung) | ✓ serverseitig in [1] |
+| Safety States SAFE … CRISIS | – | ✓ |
+| Deterministische Antwortprüfung | – (keine generierten Antworten) | ✓ in [4] |
+
+Technische Anforderungen:
+
+- Hilfehinweise und Schutztexte sind **im App-Paket gebündelt,** damit sie ohne Netz verfügbar sind, und **versioniert,** damit Änderungen nachvollziehbar sind.
+- Schutzlogik liegt in einem eigenen Modul (`safety/`), nicht verstreut in Feature-Modulen.
+- Schutzlogik ist mit Tests abgedeckt (§14).
+
+---
+
+## 10. Erinnerungen und Push
+
+- **Free:** nur **lokal** geplante, vom Nutzer selbst aktivierte Erinnerungen. Kein Server, kein Konto, standardmäßig aus. Technische Umsetzung über ein Paket für lokale Benachrichtigungen (**neue Abhängigkeit, Freigabe nötig**). Benachrichtigungstexte enthalten keine sensiblen Inhalte.
+- **Plus:** Server-Push ist **offen.** Falls entschieden: FCM als Transport (ADR-007), Payloads ohne sensible Inhalte, Device-Token RLS-geschützt.
+
+---
+
+## 11. Monetarisierung (nur Plus)
 
 - RevenueCat abstrahiert App Store und Google Play Billing.
-- Subscription-Status wird über RevenueCat-Webhooks serverseitig (Edge Function) empfangen und in `User.subscriptionTier` (Supabase/Postgres) synchronisiert — der Client verlässt sich nicht allein auf den lokalen RevenueCat-SDK-Zustand für sicherheitsrelevante Feature-Gates.
-- Free/Plus/Premium-Gating wird serverseitig durchgesetzt, wo es um KI-Nutzungsumfang geht (z. B. Tiefe der Coach-Begleitung), nicht nur clientseitig versteckt.
+- Abostatus wird per Webhook serverseitig empfangen und in `subscriptionTier` (`free` | `plus`) synchronisiert.
+- Plus-Berechtigungen für KI und Sync werden **serverseitig** durchgesetzt.
+- **Free-Funktionen werden nie gegated.** Es gibt keine Mengenlimits für Free-Inhalte (`MASTER_SPEC.md` §69).
 
 ---
 
-## 10. Abhängigkeiten zwischen Architekturkomponenten
+## 12. Datenschutz-, Einwilligungs- und Löschkonzept
+
+| Thema | Free | Plus |
+|---|---|---|
+| Speicherort | nur Gerät | Gerät + Supabase (EU) |
+| Übertragung an Dritte | keine (Ausnahme: vom Nutzer ausgelöster Absprung zu externer Kartensuche, §3.1) | KI-Modellanbieter (nur minimaler Kontext), RevenueCat (Abostatus) |
+| Rechtsgrundlage / Einwilligung | – | **ausdrückliche Einwilligung** für Cloud-Speicherung und KI-Verarbeitung, da Art.-9-Daten möglich |
+| Einsicht | in der App | in der App |
+| Export | ✓ (Format offen) | ✓ inkl. Cloud-Daten |
+| Löschen | alles lokal löschen (existiert bereits: „Alle Angaben zurücksetzen“) | Konto und alle Cloud-Daten löschen; Backups gemäß Retention (offen) |
+| Widerruf | – | Widerruf der Einwilligung beendet Cloud- und KI-Verarbeitung; Umgang mit vorhandenen Cloud-Daten wie Löschung |
+
+Vor produktivem Plus-Betrieb **offen bzw. zu prüfen:**
+
+- Auftragsverarbeitungsverträge (Supabase, KI-Anbieter, RevenueCat), Datenresidenz, Zero-Data-Retention beim KI-Anbieter, keine Nutzung der Daten für Modelltraining
+- Datenschutz-Folgenabschätzung (voraussichtlich erforderlich wegen Art.-9-Daten)
+- Retention-Fristen
+- Inhalte der Datenschutzinformationen für Free und Plus
+
+---
+
+## 13. Environment und Secrets
+
+*(aus `MASTER_SPEC.md` §78 v1.0)*
+
+- Secrets ausschließlich über Environment Variables / Secret Management.
+- Client (Plus): nur öffentliche Konfiguration (`SUPABASE_URL`, `SUPABASE_ANON_KEY`), gebündelt in `EnvConfig`.
+- Server: KI-Schlüssel und Webhook-Secrets nur in Supabase Secrets.
+- `.env` wird nie committet, `.env.example` wird aktuell gehalten.
+- Free benötigt keine Environment-Variablen.
+
+---
+
+## 14. Teststrategie
+
+*(aus `MASTER_SPEC.md` §79 v1.0, aktualisiert)*
+
+Tests für kritische Logik:
+
+- Lebenskompass-Transformationen (Einträge, Status von Erkenntnissen)
+- Free-Muster: Verknüpfen nur ausdrücklich angegebener Informationen, Nachvollziehbarkeit der Grundlage
+- Leitplanken der Reflexionstiefe
+- Schutzlogik: Erreichbarkeit der Hilfehinweise, Verweisregeln
+- lokale Persistenz inkl. App-Neustart und Schema-Migration
+- Export und Löschung
+- Plus: Safety States, deterministische Validierung, Memory-Filterung, Entitlements und Limits, Sync-Konflikte
+
+Zusätzlich Widget-, Integrations- und End-to-End-Tests für neue Screens und Flows. Free-Tests laufen ohne Netzwerk und ohne Backend.
+
+---
+
+## 15. Abhängigkeiten zwischen Komponenten
 
 ```text
-Flutter ──────────────► Riverpod (State Management, App-weit)
+Flutter ──► Riverpod
+        ──► lokale Datenhaltung (Free + Plus)
+        ──► lokale Benachrichtigungen (geplant)
 
-Supabase (BaaS) ───┬──► PostgreSQL (Datenbank)
-                    ├──► Edge Functions (AI-Service-Schicht)
-                    └──► Supabase Auth (E-Mail/Apple/Google)
-
-OpenAI API ─────────────► wird ausschließlich über AI Provider Interface
-                           von Edge Functions aufgerufen (6.2)
-
-RevenueCat ─────────────► Webhook in Edge Function/Backend-Endpunkt,
-                           synchronisiert User.subscriptionTier in Postgres
-
-FCM ────────────────────► Device-Token verknüpft mit userId (Supabase Auth),
-                           gespeichert in Postgres
-
-GitHub Actions ─────────► späterer Zugriff auf Signing-Zertifikate (App Store/
-                           Play Store) und Supabase-/RevenueCat-Konfiguration
-                           für Deploy-Pipelines
+nur Plus:
+Supabase ──┬─► PostgreSQL (RLS)
+           ├─► Auth
+           └─► Edge Functions ──► AI Provider Interface ──► KI-Anbieter
+RevenueCat ──► Webhook (Edge Function) ──► subscriptionTier
+FCM ──► zurückgestellt
+GitHub Actions ──► später: Secrets für Signing, Supabase, RevenueCat
 ```
 
 ---
 
-## 11. Exit- und Migrationsstrategien
+## 16. Exit- und Migrationsstrategien
 
-| Komponente | Exit-Szenario | Vorkehrung in dieser Architektur |
+| Komponente | Exit-Szenario | Vorkehrung |
 |---|---|---|
-| Supabase (BaaS) | Wechsel zu anderem BaaS oder eigenem Backend | Repository Pattern kapselt jeden Supabase-Zugriff; Domänenmodelle sind Supabase-agnostisch; Open-Source-Kern erlaubt theoretisch Self-Hosting als Zwischenschritt |
-| OpenAI (KI-Anbieter) | Wechsel zu anderem Modellanbieter | AI Provider Interface (6.2); G1–G9-Module rufen nie einen Anbieter-SDK direkt auf |
-| Supabase Edge Functions (AI-Service) | Migration auf dedizierten Backend-Service | Pipeline ist in Schritt [1]–[9] modularisiert (6.3); jedes Modul einzeln portierbar |
-| Firebase Cloud Messaging | Wechsel zu anderem Push-Anbieter | Push-Aufruf gekapselt im `notifications/`-Modul und in einer eigenen Edge Function; kein FCM-spezifischer Code in Feature-Modulen |
-| RevenueCat | Eigenimplementierung gegen Store-APIs | Subscription-Status wird als abstraktes `subscriptionTier`-Feld modelliert; Client-Feature-Gates fragen nur dieses Feld ab, nie RevenueCat-spezifische Objekte direkt |
-| Riverpod | Wechsel State-Management (unwahrscheinlich, aber der Vollständigkeit halber) | Business Logic liegt in Services/Repositories, nicht in Riverpod-spezifischen Konstrukten — reduziert Kopplung |
+| Lokale Datenhaltung | Wechsel der lokalen Speichertechnologie | Repository-Interfaces; Migration der lokalen Daten beim Update |
+| Supabase | anderes BaaS oder eigenes Backend | Repository Pattern; backend-agnostische Domänenmodelle; betrifft nur Plus |
+| KI-Anbieter | anderer Anbieter | AI Provider Interface (§7.2) |
+| Edge Functions | dedizierter Service | Pipeline in eigenständige Module getrennt (§7.3) |
+| Firebase Cloud Messaging (falls eingeführt) | anderer Push-Anbieter | Push gekapselt in einem eigenen Modul und einer eigenen Edge Function; kein FCM-spezifischer Code in Feature-Modulen |
+| RevenueCat | Eigenimplementierung | abstraktes Feld `subscriptionTier` |
+| Riverpod | anderes State Management | Business Logic in Services/Repositories |
 
 ---
 
-## 12. Offene technische Punkte (nicht blockierend für Phase 1)
+## 17. Offene technische Punkte
 
-Diese Punkte sind bewusst noch nicht entschieden. Details und Status siehe `DECISIONS.md`, Abschnitt „Bewusst nicht getroffene Entscheidungen":
+Details und Status: `DECISIONS.md`, „Bewusst nicht getroffene Entscheidungen“.
 
-- Konkrete `LifeCompass`-Versionierungsstrategie (Historientabelle vs. Event-Sourcing)
-- Konkreter passwordloser E-Mail-Auth-Mechanismus (Magic Link vs. OTP) inkl. Recovery-Flow
-- Genaues Schwellenkriterium, wann Edge Functions an Grenzen stoßen und auf dediziertes Backend migriert werden sollte
-- Retention-Fristen für Memory-/Insight-/Conversation-Daten (konkrete Zeiträume)
-- Konkrete rechtliche Prüfung des OpenAI-DPA/Datenresidenz vor Produktivbetrieb
-- Monitoring-/Error-Tracking-/Analytics-Tooling (Analytics-Prinzipien sind in `MASTER_SPEC.md` Abschnitt 82 vorgegeben, Tool-Wahl offen)
-- iOS-Signing-Strategie innerhalb GitHub Actions (Runner-Kosten/-Dauer)
-- Einsatz von `pgvector` für Memory-/Insight-Retrieval (Zeitpunkt, nicht Grundsatzentscheidung)
-
----
-
-## 13. Verbindliche Architekturprinzipien
-
-Diese Prinzipien gelten für jede spätere Implementierungsentscheidung, unabhängig von der jeweiligen Phase:
-
-1. **Product Logic > AI Provider** — die Lebenskompass-, JTBD-, Personalisierungs- und Safety-Logik ist nachvollziehbare Produkt-/Business-Logik, nicht implizites Prompt-Verhalten.
-2. **KI ist Infrastruktur, kein eigener sichtbarer App-Bereich.**
-3. **Der Coach ist eine Produktfunktion**, keine generische Chat-Oberfläche.
-4. **JTBD bleibt das Kriterium** für jede Funktion — keine Funktion ohne definierten JTBD-Bezug.
-5. **Keine statischen Persönlichkeitslabels** — Personalisierung erfolgt situativ, mit Confidence/LastObserved/Expiration.
-6. **„Alles ist möglich"** bleibt zentrales Grundprinzip — die App eröffnet Möglichkeiten, entscheidet nicht für den Nutzer.
-7. **Memory folgt Datenminimierung** — nicht alles speichern, das Wesentliche bewahren.
-8. **Keine unbegrenzte Gesprächshistorie** als persönliches Gedächtnis — Verdichtung statt Vollspeicherung.
-9. **Entwicklungsstände als verdichtete Snapshots**, nicht als Rohdatenhistorie.
-10. **Nutzerkontrolle über persönliche Daten** ist Architekturprinzip (Einsicht, Korrektur, Löschung, Export technisch vorzusehen).
-11. **Safety ist niemals allein KI-basiert** — deterministische Regeln zusätzlich zur KI-Antwort verankert (siehe 6.4).
-12. **Backend- und Modellanbieter-Abstraktion** — beide müssen austauschbar bleiben, ohne Produkt-/Coach-Logik neu zu schreiben.
+- Technologie der strukturierten lokalen Datenhaltung; lokale Verschlüsselung
+- Exportformat
+- Sync-Strategie, Konfliktauflösung, Upgrade/Downgrade
+- Paket für lokale Erinnerungen
+- Server-Push in Plus ja/nein
+- Lokale Signalwortprüfung in Free ja/nein
+- Nutzungslimits (Höhe, Kommunikation)
+- Gesprächszusammenfassungen speichern ja/nein; Retention-Fristen
+- `LifeCompass`-Versionierung
+- E-Mail-Auth-Mechanismus (Magic Link vs. OTP)
+- Rechtliche Prüfung KI-Anbieter (DPA, Datenresidenz, Retention)
+- Analytics in Free ja/nein; Tooling
+- Schwellenkriterium Edge Functions → dedizierter Service
+- `pgvector` (Zukunftsoption)
+- iOS-Signing in CI
+- Technik der Ausbaustufe „Möglichkeiten im Alltag“
 
 ---
 
-*Dieses Dokument wird bei größeren Architekturänderungen aktualisiert (vgl. `MASTER_SPEC.md`, Regel 14: „Vor größeren Änderungen die Auswirkungen auf bestehende Module prüfen")."*
+## 18. Verbindliche Architekturprinzipien
+
+1. **Local-first:** Das Gerät ist die primäre Datenquelle; Free funktioniert vollständig offline, ohne Konto und ohne Backend.
+2. **Free hängt nie von Plus-Infrastruktur ab.**
+3. **Product Logic > AI Provider.**
+4. **KI nur in Plus, nur serverseitig,** ohne Schlüssel im Client.
+5. **KI ist kein eigener App-Bereich;** sie ist in bestehende Module eingebettet. Der Coach ist eine Produktfunktion, keine generische Chat-Oberfläche.
+6. **JTBD bleibt Kriterium** für jede Funktion.
+7. **Keine statischen Persönlichkeitslabels;** Erkenntnisse haben Status und Datum.
+8. **„Alles ist möglich“:** Die App eröffnet Möglichkeiten und entscheidet nicht für den Nutzer.
+9. **Memory folgt Datenminimierung;** keine unbegrenzte Gesprächshistorie, Verdichtung statt Vollspeicherung. Entwicklungsstände (Plus) als verdichtete Snapshots, nicht als Rohdatenhistorie.
+10. **Nutzerkontrolle:** Einsicht, Korrektur, Löschung und Export sind in Free und Plus vorgesehen.
+11. **Safety ist niemals allein KI-basiert;** Hilfehinweise sind auch ohne KI und ohne Netz erreichbar.
+12. **Backend- und Modellanbieter-Abstraktion.**
+13. **Serverseitige Durchsetzung** von Berechtigungen und Limits für Plus.
+
+---
+
+## 19. Verweis-Zuordnung zu Version 1.0
+
+ADR-001 bis ADR-010 und `CLAUDE.md` v1 verweisen auf Abschnittsnummern der Version 1.0:
+
+| v1.0 | v2.0 |
+|---|---|
+| 2 System-Überblick | 3 |
+| 3 Technologie-Stack | 4 |
+| 4 Frontend / 4.1 Modulstruktur / 4.2 Regeln / 4.3 State | 5 / 5.1 / 5.2 / 5.3 |
+| 5 Backend / 5.1 Auth / 5.2 Datenbank / 5.3 Abstraktion | 6 / 6.2 / 6.2 / 6.4 |
+| 6 KI / 6.1 / 6.2 / 6.3 / 6.4 / 6.5 | 7 / 7.1 / 7.2 / 7.3–7.4 / 7.5 / 7.6 |
+| 7 Memory | 8 |
+| 8 Push | 10 |
+| 9 Monetarisierung | 11 |
+| 10 Abhängigkeiten | 15 |
+| 11 Exit | 16 |
+| 12 Offene Punkte | 17 |
+| 13 Prinzipien | 18 |
+
+---
+
+## Anhang A – Datenmodelle (Stand v1.0, Überarbeitung ausstehend)
+
+Aus `MASTER_SPEC.md` §40–51 (v1.0) unverändert übernommen. Anpassungsbedarf: §6.5.
+
+### A.1 User (v1.0 §40)
+
+```text
+User
+- id
+- email
+- displayName
+- createdAt
+- updatedAt
+- onboardingCompleted
+- subscriptionTier
+```
+
+### A.2 LifeCompass (v1.0 §41)
+
+```text
+LifeCompass
+- id
+- userId
+- identitySignals
+- values
+- needs
+- wishes
+- desiredLife
+- undesiredLife
+- boundaries
+- contribution
+- lifeAreas
+- currentPriorities
+- vision
+- updatedAt
+- version
+```
+
+Die Struktur muss versionierbar sein.
+
+### A.3 LifeArea (v1.0 §42)
+
+```text
+LifeArea
+- id
+- userId
+- type
+- title
+- relevance
+- status
+- notes
+- createdAt
+- updatedAt
+```
+
+Typen v1.0 (überholt, siehe `MASTER_SPEC.md` §6.1): Beruf, Beziehungen, Familie, Finanzen, Gesundheit, Persönlichkeit, Freizeit, Sinn, individuell. Neue Lebensbereiche müssen ohne Architekturänderung hinzugefügt werden können.
+
+### A.4 Goal (v1.0 §43)
+
+```text
+Goal
+- id
+- userId
+- title
+- description
+- lifeAreaId
+- motivation
+- status
+- targetDate
+- progress
+- createdAt
+- updatedAt
+```
+
+### A.5 Path (v1.0 §44)
+
+```text
+Path
+- id
+- userId
+- title
+- description
+- relatedWish
+- relatedNeeds
+- relatedValues
+- opportunities
+- challenges
+- openQuestions
+- firstExperiment
+- status
+- createdAt
+- updatedAt
+```
+
+Ein Nutzer kann mehrere Wege gleichzeitig betrachten.
+
+### A.6 Insight (v1.0 §45)
+
+```text
+Insight
+- id
+- userId
+- statement
+- category
+- sourceContext
+- confidence
+- userConfirmed
+- createdAt
+- updatedAt
+- expiresAt
+```
+
+### A.7 Memory (v1.0 §46)
+
+```text
+Memory
+- id
+- userId
+- type
+- content
+- importance
+- confidence
+- source
+- userConfirmed
+- createdAt
+- lastRelevantAt
+- expiresAt
+```
+
+### A.8 DevelopmentSnapshot (v1.0 §47)
+
+```text
+DevelopmentSnapshot
+- id
+- userId
+- periodStart
+- periodEnd
+- keyValues
+- keyNeeds
+- keyWishes
+- majorChanges
+- importantInsights
+- activeLifeAreas
+- currentGoals
+- openQuestions
+- developmentDirection
+- generatedAt
+- userConfirmed
+```
+
+### A.9 Recommendation (v1.0 §48)
+
+```text
+Recommendation
+- id
+- userId
+- type
+- title
+- content
+- relatedJTBD
+- relatedLifeArea
+- relatedGoal
+- relatedInsight
+- priority
+- createdAt
+- shownAt
+- interactedAt
+- dismissedAt
+```
+
+### A.10 PersonalizationProfile (v1.0 §49)
+
+```text
+PersonalizationProfile
+- userId
+- communicationStyle
+- preferredDepth
+- preferredInteractionTypes
+- preferredTimes
+- coachChallengeLevel
+- questionIntensity
+- actionOrientation
+- reflectionPreference
+- topicPreferences
+- motivationalSignals
+- explicitPreferences
+- inferredPreferences
+- updatedAt
+```
+
+### A.11 NotificationPreferences (v1.0 §50)
+
+```text
+NotificationPreferences
+- userId
+- pushEnabled
+- preferredTimes
+- preferredTypes
+- frequency
+- coachInvitationsEnabled
+- quietHours
+- updatedAt
+```
+
+### A.12 Conversation (v1.0 §51)
+
+```text
+Conversation
+- id
+- userId
+- contextType
+- relatedLifeAreaId
+- relatedGoalId
+- relatedPathId
+- startedAt
+- endedAt
+- summary
+```
+
+Einzelne Nachrichten werden nur kurzfristig verarbeitet. Langfristig wird nur relevanter Kontext verdichtet gespeichert.
+
+---
+
+*Dieses Dokument wird bei Architekturänderungen aktualisiert. Neue oder geänderte Entscheidungen werden in `DECISIONS.md` als neue Einträge protokolliert.*

@@ -4,8 +4,11 @@ Dieses Dokument protokolliert die verbindlichen technischen Entscheidungen für 
 
 Fachliche Grundlage bleibt [`MASTER_SPEC.md`](./MASTER_SPEC.md).
 
-**Freigabedatum aller Entscheidungen unten:** 2026-08-08
+**Freigabedatum ADR-001 bis ADR-010:** 2026-08-08
+**Freigabedatum ADR-011 bis ADR-017:** 2026-11-22 (strategische Neuausrichtung, Festlegungen des Product Owners)
 **Format:** Jede Entscheidung folgt dem Muster Kontext → Entscheidung → Begründung → Verworfene Alternativen → Abhängigkeiten → Exit-Strategie → Offene Punkte.
+**Historie:** Bestehende Einträge werden nicht überschrieben. Ändert sich eine Entscheidung, erhält der alte Eintrag ein datiertes **Status-Update** mit Verweis auf den neuen Eintrag.
+**Abschnittsverweise:** ADR-001 bis ADR-010 verweisen auf `MASTER_SPEC.md` v1.0 und `ARCHITECTURE.md` v1.0. Die Zuordnung zu den aktuellen Abschnitten steht in `ARCHITECTURE.md` §19 und `MASTER_SPEC.md` (Verweisabschnitte §24–25, §40–57, §77–79).
 
 ---
 
@@ -32,6 +35,7 @@ Fachliche Grundlage bleibt [`MASTER_SPEC.md`](./MASTER_SPEC.md).
 ## ADR-002: Backend/BaaS — Supabase
 
 **Status:** Entschieden
+**Status-Update 2026-11-22:** Gültig, aber **Geltungsbereich auf Plus beschränkt.** Free nutzt kein Backend (ADR-011).
 
 **Kontext:** Backend wird benötigt für Nutzerkonten, Auth, Datenpersistenz, sichere API-Kommunikation, KI-Aufrufe, Push, Subscription-Status, Memory, Entwicklungsstände (`MASTER_SPEC.md` Abschnitt 54).
 
@@ -131,6 +135,7 @@ Fachliche Grundlage bleibt [`MASTER_SPEC.md`](./MASTER_SPEC.md).
 ## ADR-006: AI-Service-Schicht — Supabase Edge Functions
 
 **Status:** Entschieden
+**Status-Update 2026-11-22:** Technologieentscheidung gültig. Der Pipeline-Umfang für den ersten Plus-Prototyp ist reduziert (ADR-014).
 
 **Kontext:** `MASTER_SPEC.md` Abschnitt 55/56 verlangt: Client → Backend → AI Service → Model Provider, mit mehrstufiger Context-Pipeline (Safety Check → Context → Memory Retrieval → Life Compass Context → JTBD → Personalization → Response Generation → Safety Validation).
 
@@ -154,6 +159,7 @@ Fachliche Grundlage bleibt [`MASTER_SPEC.md`](./MASTER_SPEC.md).
 ## ADR-007: Push Notifications — Firebase Cloud Messaging
 
 **Status:** Entschieden
+**Status-Update 2026-11-22:** **Zurückgestellt.** Free erhält keine Server-Push-Nachrichten; ob Plus Server-Push erhält, ist offen. Falls ja, bleibt FCM der vorgesehene Transport (ADR-015).
 
 **Kontext:** G8 Push Engine (`MASTER_SPEC.md` Abschnitt 36) beschreibt nur Verhalten, keine Technologie: persönliche Einladungen statt Engagement-Tricks.
 
@@ -175,6 +181,7 @@ Fachliche Grundlage bleibt [`MASTER_SPEC.md`](./MASTER_SPEC.md).
 ## ADR-008: Monetarisierung — RevenueCat
 
 **Status:** Entschieden
+**Status-Update 2026-11-22:** RevenueCat bleibt gültig. Der Kontext „drei Stufen“ ist **überholt:** Es gibt zwei Stufen (Free/Plus), und nur Plus ist kostenpflichtig (ADR-012).
 
 **Kontext:** `MASTER_SPEC.md` Abschnitt 69 verlangt drei Stufen (Free/Plus/Premium) über App Store und Google Play.
 
@@ -196,6 +203,7 @@ Fachliche Grundlage bleibt [`MASTER_SPEC.md`](./MASTER_SPEC.md).
 ## ADR-009: Authentifizierung — E-Mail (passwordless bevorzugt), Apple, Google
 
 **Status:** Entschieden, mit einem offenen Umsetzungsdetail
+**Status-Update 2026-11-22:** Verfahren gültig, **Geltungsbereich auf Plus beschränkt.** Free erfordert kein Konto (ADR-013).
 
 **Kontext:** `MASTER_SPEC.md` Abschnitt 58/59 verlangt niedrigschwelliges, vertrauensbildendes Onboarding statt Fragebogen-Charakter.
 
@@ -237,22 +245,155 @@ Fachliche Grundlage bleibt [`MASTER_SPEC.md`](./MASTER_SPEC.md).
 
 ---
 
+## ADR-011: Local-first – Free ohne Backend, Gerät als primäre Datenquelle
+
+**Status:** Entschieden (2026-11-22). Ändert den Geltungsbereich von ADR-002, ADR-003 und ADR-009.
+
+**Kontext:** Die strategische Neuausrichtung (`MASTER_SPEC.md` §69) verlangt: Free ist vollständig lokal nutzbar, ohne Konto, ohne KI, ohne verpflichtende Cloudverbindung und ohne laufende Kosten. ARCHITECTURE v1.0 setzte Supabase-Auth-UID als Schlüssel für *alle* Daten voraus. Der Code setzt Local-first bereits um (`main.dart`: kein `Supabase.initialize()`, kein `.env`-Laden).
+
+**Entscheidung:**
+- Free speichert alle Daten ausschließlich lokal und initialisiert kein Backend.
+- Das Gerät bleibt auch in Plus die primäre Datenquelle; die Cloud dient Synchronisierung und KI-Kontext.
+- Free-Module hängen nicht von Plus-Modulen ab.
+
+**Begründung:** Erfüllt die Free-Vorgaben; minimiert Datenschutzrisiken bei potenziell sensiblen Reflexionsdaten (Art. 9 DSGVO); keine Infrastrukturkosten für Free-Nutzer; Free ist robust gegen Backend-Ausfälle.
+
+**Verworfene Alternativen:**
+- *Cloud-first mit anonymem Konto für alle* – widerspricht „keine verpflichtende Cloudverbindung“.
+- *Optionale Cloud-Sicherung in Free* – widerspricht „keine laufenden Kosten“; nicht gewählt.
+
+**Abhängigkeiten:** Repository Pattern (lokale und Cloud-Implementierungen hinter denselben Interfaces).
+
+**Exit-Strategie:** Repository-Interfaces erlauben einen Wechsel der lokalen Speichertechnologie mit Datenmigration beim App-Update.
+
+**Offene Punkte:**
+- Technologie der strukturierten lokalen Datenhaltung (neue Abhängigkeit, Freigabe nach `CLAUDE.md` §5)
+- Lokale Verschlüsselung über den Schutz des Betriebssystems hinaus
+- Exportformat
+- Sync-Strategie, Konfliktauflösung, Upgrade Free → Plus, Downgrade/Kündigung, Mehrgerätenutzung
+
+---
+
+## ADR-012: Zwei Produktstufen – Free (ohne KI) und Plus (KI-Begleitung)
+
+**Status:** Entschieden (2026-11-22). Ersetzt das Drei-Stufen-Modell (Free/Plus/Premium) aus `MASTER_SPEC.md` v1.0 §69; aktualisiert den Kontext von ADR-008.
+
+**Kontext:** Das bisherige Modell begrenzte Free inhaltlich („begrenzte Reflexion“, „mehr Lebenswege“ in Plus). Das widerspricht der neuen Vorgabe, Free nicht künstlich einzuschränken.
+
+**Entscheidung:**
+- **Free:** dauerhaft kostenfrei, ohne KI, vollständig nutzbar, ohne inhaltliche Bezahlschranke und ohne Mengenlimits.
+- **Plus:** kostenpflichtig; KI-Begleitung durch dieselbe Methode, Memory, Cloud-Synchronisierung, Entwicklungsrückblicke.
+- Eine dritte Stufe wird vorerst nicht weiterentwickelt.
+- `subscriptionTier` kennt die Werte `free` und `plus`.
+
+**Begründung:** Klare Abgrenzung („Free gibt eine Methode, Plus begleitet individuell“); Kosten entstehen nur dort, wo KI und Cloud genutzt werden.
+
+**Abhängigkeiten:** ADR-008 (RevenueCat), ADR-014 (KI-Umfang).
+
+**Offene Punkte:** Preise; Umfang der Plus-Leistungen über den ersten Prototyp hinaus.
+
+---
+
+## ADR-013: Authentifizierung nur für Plus
+
+**Status:** Entschieden (2026-11-22). Schränkt ADR-009 ein.
+
+**Entscheidung:** Free erfordert kein Konto. Supabase Auth (Verfahren nach ADR-009) wird erst beim Wechsel zu Plus genutzt. Die bestehende Anmeldung (`authentication/`, Route `/sign-in`) bleibt als Plus-Grundlage im Code, ist im Free-Pfad nicht erreichbar.
+
+**Begründung:** Vorgabe „Nutzung ohne Konto“; Vertrauen und niedrige Einstiegshürde.
+
+**Offene Punkte:** wie ADR-009 (Magic Link vs. OTP, Recovery).
+
+---
+
+## ADR-014: Reduzierte KI-Pipeline für den ersten Plus-Prototyp
+
+**Status:** Entschieden (2026-11-22). Reduziert den Umfang aus ADR-006 / `ARCHITECTURE.md` v1.0 §6.3.
+
+**Kontext:** v1.0 plante neun KI-Module (G1–G9). Die Neuausrichtung verlangt, sie nicht automatisch alle umzusetzen, und Vereinfachung ist ausdrücklich erwünscht.
+
+**Entscheidung:** Erster Plus-Prototyp mit:
+- [0] Authentifizierung, Entitlement- und Limit-Prüfung (serverseitig)
+- [1] Safety Check (deterministisch, optional Moderation)
+- [2] minimale Kontextzusammenstellung (App-Kontext, relevanter Kompass-Ausschnitt, bestätigte Erkenntnisse)
+- [3] Antwortgenerierung über das AI Provider Interface
+- [4] Safety Validation (deterministisch)
+
+JTBD Engine, erweiterte Personalisierung, Recommendation Engine, Push Engine und automatische Entwicklungs-Snapshots sind **spätere Ausbaustufen** und werden nur bei nachgewiesenem Bedarf umgesetzt (`ARCHITECTURE.md` §7.4).
+
+**Begründung:** Geringere Komplexität und Kosten; Safety bleibt vollständig; die Modultrennung erlaubt späteren Ausbau ohne Umbau.
+
+**Offene Punkte:** Höhe und Kommunikation der Nutzungslimits; Umfang der Coach-Modi im Prototyp; Speicherung von Gesprächszusammenfassungen.
+
+---
+
+## ADR-015: Erinnerungen – Free nur lokal, Server-Push zurückgestellt
+
+**Status:** Entschieden (2026-11-22). Stellt ADR-007 zurück.
+
+**Entscheidung:**
+- Free: nur lokal gespeicherte, vom Nutzer selbst aktivierte Erinnerungen; standardmäßig aus; keine Server-Push-Nachrichten; kein Konto nötig.
+- Plus: Server-Push ist **offen.** Falls entschieden, bleibt FCM (ADR-007) der vorgesehene Transport.
+
+**Begründung:** Festlegung des Product Owners; passt zu „Heute“ als ruhigem Einstiegspunkt ohne Nutzungsdruck (`MASTER_SPEC.md` §19, §36).
+
+**Offene Punkte:** Paket für lokale Benachrichtigungen (neue Abhängigkeit, Freigabe nach `CLAUDE.md` §5); ob lokale Erinnerungen Teil des Free-MVP sind.
+
+---
+
+## ADR-016: Dokumentstruktur – Technik in ARCHITECTURE.md, Methodik in PSYCHOLOGICAL_FOUNDATION.md
+
+**Status:** Entschieden (2026-11-22).
+
+**Entscheidung:**
+- `MASTER_SPEC.md` beschreibt die Produktlogik; technische Abschnitte (v1.0 §23–28 teilweise, §40–57, §77–79) wurden nach `ARCHITECTURE.md` verschoben und bleiben in der Spec als Verweis stehen (stabile Nummerierung).
+- `PSYCHOLOGICAL_FOUNDATION.md` ergänzt die Spec als methodische und wissenschaftliche Grundlage.
+- Dokumenthierarchie: `MASTER_SPEC.md` > `PSYCHOLOGICAL_FOUNDATION.md` > `ARCHITECTURE.md` > `DECISIONS.md` > `CLAUDE.md` > Code.
+
+**Begründung:** Keine doppelten oder widersprüchlichen Definitionen; klare Zuständigkeit je Dokument.
+
+---
+
+## ADR-017: Schutzlogik auch ohne KI
+
+**Status:** Entschieden (2026-11-22). Verschärft die Safety-Prinzipien (zulässig nach `CLAUDE.md` §3: Sicherheitsprinzipien dürfen nur verschärft werden).
+
+**Kontext:** ARCHITECTURE v1.0 beschrieb Safety nur für die KI-Pipeline. Auch Free enthält Freitexte und sensible Themen (z. B. psychisches Wohlbefinden in „Gesundheit & Wohlbefinden“). Festlegung des Product Owners: Sensible Inhalte benötigen klare Schutz- und Verweisregeln und werden vor Veröffentlichung fachlich geprüft.
+
+**Entscheidung:**
+- Hilfehinweise sind in Free und Plus jederzeit, offline und ohne KI erreichbar; feste, versionierte, fachlich geprüfte Inhalte im App-Paket.
+- Schutzlogik liegt in einem eigenen Modul und ist getestet.
+
+**Offene Punkte:** ob Free-Freitexte lokal auf Signalwörter geprüft werden; konkrete Verweisregeln und Grenzfälle (Ausarbeitung mit Fachpersonen).
+
+---
+
 ## Bewusst nicht getroffene Entscheidungen
 
-Diese Punkte wurden absichtlich **nicht** in dieser Entscheidungsrunde fixiert, um keine verfrühten Festlegungen zu treffen, bevor die entsprechende Implementierungsphase ansteht:
+Diese Punkte sind absichtlich **nicht** fixiert. „Phase“ bezieht sich auf den Phasenplan in `MASTER_SPEC.md` §75 (v1.1).
 
 | Punkt | Warum zurückgestellt | Relevant ab |
 |---|---|---|
-| `LifeCompass`-Versionierungsstrategie (ADR-003) | Hängt von konkretem Nutzungsmuster ab, das erst bei Implementierung des Datenmodells sichtbar wird | Phase 4 (Lebenskompass) |
-| Passwordloser E-Mail-Auth-Mechanismus (ADR-009) | UX/Security/Recovery-Abwägung erfordert konkreten Implementierungsvergleich | Phase 1/2 |
-| Schwellenkriterium Edge Functions → dediziertes Backend (ADR-006) | Erfordert reale Nutzungsdaten, die vor Launch nicht existieren | Nach Launch, bei Bedarf |
-| Konkrete Modellwahl innerhalb OpenAI-Palette (ADR-005) | Implementierungsdetail, kein Architekturentscheid | Phase 6 (Coach) |
-| Retention-Fristen für Memory/Insights/Conversations | Erfordert Abwägung zwischen Produktnutzen und Datenminimierung im konkreten Fall | Phase 6/8 |
-| Monitoring-/Error-Tracking-/Analytics-Tooling | Analytics-Prinzipien sind spec-seitig vorgegeben (Abschnitt 82), Tool-Wahl nicht | Phase 11 (Qualität) |
-| iOS-Signing-Strategie in CI (ADR-010) | Erst relevant, wenn CI/CD tatsächlich aufgebaut wird | Später, nicht blockierend |
-| Einsatz von `pgvector` für Memory-/Insight-Retrieval | Zukunftsoption, kein MVP-Erfordernis | Bei Bedarf nach Phase 8 |
-| Multi-Provider-Ansatz für KI (mehrere Modelle je Aufgabe) | Für Phase 1 unnötige Komplexität; Interface (ADR-006) macht es jederzeit nachrüstbar | Bei Bedarf |
-| Technische Umsetzung „Möglichkeiten im Alltag“ (externe Kartensuche vs. In-App-Darstellung lokaler Angebote) | Produktanforderung erst als spätere Ausbaustufe beschlossen (`MASTER_SPEC.md` §9a); Vorprüfung siehe unten | Bei Einplanung der Ausbaustufe |
+| Technologie strukturierter lokaler Datenhaltung (ADR-011) | Abhängig vom Datenmodell des Reflexionsmodells | Phase 2 |
+| Lokale Verschlüsselung (ADR-011) | Abwägung Schutzbedarf vs. Komplexität | Phase 2 |
+| Exportformat (ADR-011) | Abhängig vom Datenmodell | Phase 5 |
+| Sync-Strategie, Konfliktauflösung, Upgrade/Downgrade, Mehrgerätenutzung (ADR-011) | Erst mit Plus relevant | Phase 7 |
+| Paket für lokale Erinnerungen; Erinnerungen im Free-MVP ja/nein (ADR-015) | Neue Abhängigkeit, Produktfrage | Phase 5 |
+| Server-Push in Plus ja/nein (ADR-015) | Produktfrage | Phase 10 |
+| Lokale Signalwortprüfung in Free (ADR-017) | Erfordert fachliche Ausarbeitung | Phase 1/5 |
+| Nutzungslimits Plus (ADR-014) | Erfordert Kosten- und Nutzungsdaten | Phase 8 |
+| Gesprächszusammenfassungen speichern ja/nein (ADR-014) | Datenminimierung vs. Nutzen | Phase 8 |
+| Analytics in Free ja/nein; Monitoring-/Error-Tracking-/Analytics-Tooling | Free ohne verpflichtende Cloudverbindung; Datenschutz; Analytics-Prinzipien sind spec-seitig vorgegeben (`MASTER_SPEC.md` §82), Tool-Wahl nicht | Phase 6 |
+| `LifeCompass`-Versionierungsstrategie (ADR-003) | Hängt vom neuen Datenmodell ab | Phase 2 (lokal) / Phase 7 (Cloud) |
+| Passwortloser E-Mail-Auth-Mechanismus (ADR-009) | UX/Security/Recovery-Abwägung | Phase 7 |
+| Schwellenkriterium Edge Functions → dediziertes Backend (ADR-006) | Erfordert reale Nutzungsdaten | nach Plus-Launch |
+| Konkrete Modellwahl beim KI-Anbieter (ADR-005) | Implementierungsdetail | Phase 8 |
+| Retention-Fristen für Memory/Insights/Conversations | Abwägung Nutzen vs. Datenminimierung | Phase 7/8 |
+| Rechtliche Prüfung KI-Anbieter (DPA, Datenresidenz, Zero Data Retention) (ADR-005) | vor produktivem Plus-Betrieb | Phase 8 |
+| iOS-Signing-Strategie in CI (ADR-010) | Erst relevant mit CI/CD | später |
+| Einsatz von `pgvector` | Zukunftsoption | bei Bedarf nach Phase 10 |
+| Multi-Provider-Ansatz für KI | unnötige Komplexität vor Prototyp | bei Bedarf |
+| Technische Umsetzung „Möglichkeiten im Alltag“ | Produktanforderung erst als spätere Ausbaustufe beschlossen (`MASTER_SPEC.md` §9a); Vorprüfung siehe unten | bei Einplanung der Ausbaustufe |
 
 ---
 
@@ -291,7 +432,7 @@ Diese Punkte wurden absichtlich **nicht** in dieser Entscheidungsrunde fixiert, 
 - **EWR-Bedingungen:** Seit 8. Juli 2025 gelten für Projekte mit Rechnungsadresse im EWR eigene **Google Maps Platform EEA Terms of Service.** Für die Places API gibt es u. a. Einschränkungen bei der Darstellung von Places-Inhalten zusammen mit Karten (ausgenommen Breiten-/Längengrad und `place_id`). Das Places UI Kit ist ausgenommen ([EEA-FAQ](https://developers.google.com/maps/comms/eea/faq), [Places-Anpassungen EWR](https://developers.google.com/maps/comms/eea/places), [EEA Service Specific Terms](https://cloud.google.com/archive/terms/maps-platform/eea/maps-service-terms-20251001)). **Rechtliche Prüfung erforderlich.**
 - **Nutzungsregeln:** Places-Inhalte dürfen grundsätzlich nicht zwischengespeichert werden, `place_id` ausgenommen. Es gelten Attributionspflichten (Google-Logo, Drittanbieter-Attributionen). Places-Daten auf einer Karte nur auf einer Google-Karte ([Places API Policies](https://developers.google.com/maps/documentation/places/web-service/policies)).
 - **Architektur:**
-  - Der Aufruf erfordert einen API-Schlüssel, deshalb ist er **nur serverseitig** möglich (Edge Function, Schlüssel in Secrets; ARCHITECTURE 6.2 sinngemäß).
+  - Der Aufruf erfordert einen API-Schlüssel, deshalb ist er **nur serverseitig** möglich (Edge Function, Schlüssel in Secrets; sinngemäß wie `ARCHITECTURE.md` §7.2).
   - Das ist unvereinbar mit der Free-Vorgabe „keine verpflichtende Backendinitialisierung, keine laufenden Kosten“. Eine In-App-Suche käme daher nur für Plus infrage oder gar nicht.
   - Standortdaten erreichen dann unseren Server: Datenminimierung (Ort statt exakter Koordinaten), keine Speicherung.
 
@@ -319,16 +460,20 @@ Diese Punkte wurden absichtlich **nicht** in dieser Entscheidungsrunde fixiert, 
 
 ```text
 ADR-001 Flutter ──► ADR-004 Riverpod
+                └─► ADR-011 Local-first (Free + Plus: Gerät ist primäre Datenquelle)
+                         └─► ADR-015 lokale Erinnerungen · ADR-017 Schutzlogik ohne KI
 
-ADR-002 Supabase ──┬──► ADR-003 PostgreSQL
-                    ├──► ADR-006 Edge Functions
-                    └──► ADR-009 Auth
+ADR-012 Free/Plus ──► bestimmt, was nur Plus nutzt:
 
-ADR-005 OpenAI ─────────► aufgerufen NUR über Interface in ADR-006
+  nur Plus:
+  ADR-002 Supabase ──┬──► ADR-003 PostgreSQL
+                      ├──► ADR-006 Edge Functions ──► ADR-014 reduzierte Pipeline
+                      └──► ADR-009 Auth ──► ADR-013 (nur Plus)
 
-ADR-008 RevenueCat ─────► Webhook in ADR-006 → synchronisiert Feld aus ADR-003
-
-ADR-007 FCM ────────────► Token verknüpft mit ADR-009 → gespeichert in ADR-003
+  ADR-005 OpenAI ─────────► aufgerufen NUR über Interface in ADR-006
+  ADR-008 RevenueCat ─────► Webhook in ADR-006 → subscriptionTier (free | plus)
+  ADR-007 FCM ────────────► zurückgestellt (ADR-015)
 
 ADR-010 GitHub Actions ─► späterer Zugriff auf Secrets aus ADR-002/005/008
+ADR-016 Dokumentstruktur
 ```
