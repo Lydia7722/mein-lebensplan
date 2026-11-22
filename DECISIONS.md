@@ -252,6 +252,66 @@ Diese Punkte wurden absichtlich **nicht** in dieser Entscheidungsrunde fixiert, 
 | iOS-Signing-Strategie in CI (ADR-010) | Erst relevant, wenn CI/CD tatsächlich aufgebaut wird | Später, nicht blockierend |
 | Einsatz von `pgvector` für Memory-/Insight-Retrieval | Zukunftsoption, kein MVP-Erfordernis | Bei Bedarf nach Phase 8 |
 | Multi-Provider-Ansatz für KI (mehrere Modelle je Aufgabe) | Für Phase 1 unnötige Komplexität; Interface (ADR-006) macht es jederzeit nachrüstbar | Bei Bedarf |
+| Technische Umsetzung „Möglichkeiten im Alltag“ (externe Kartensuche vs. In-App-Darstellung lokaler Angebote) | Produktanforderung erst als spätere Ausbaustufe beschlossen (`MASTER_SPEC.md` §9a); Vorprüfung siehe unten | Bei Einplanung der Ausbaustufe |
+
+---
+
+## Vorprüfung (nicht entschieden): Möglichkeiten im Alltag – lokale Angebote
+
+**Status:** Offen. Vorgeprüft am 2026-11-21, keine Implementierung, keine neue Abhängigkeit eingeführt.
+**Produktanforderung:** `MASTER_SPEC.md` §9a.
+**Hinweis:** Preise, Kontingente und Nutzungsbedingungen von Drittanbietern ändern sich. Alle Angaben sind vor einer Entscheidung erneut gegen die Originalquellen zu prüfen.
+
+### Option A – Google Maps URLs (Kandidat für die erste Ausbaustufe)
+
+- **Funktionsweise:** Die App öffnet eine Suche in Google Maps (App oder Browser) über eine URL der Form `https://www.google.com/maps/search/?api=1&query=<URL-kodierter Suchbegriff>`. `api=1` ist Pflicht, sonst werden alle Parameter ignoriert ([Google Maps URLs](https://developers.google.com/maps/documentation/urls/get-started)).
+- **Ort:**
+  - „Yoga in der Nähe“: Die Standortermittlung übernimmt Google Maps mit eigener Berechtigung. **Mein Lebensplan braucht keine Standortberechtigung.**
+  - Manuell: „Yoga Berlin“.
+- **Kosten/Schlüssel:** Für Maps URLs ist nach Google-Dokumentation kein API-Schlüssel erforderlich. Vor Umsetzung gegenprüfen.
+- **Flutter:** Öffnen externer URLs über das offizielle Paket `url_launcher` (externer Modus). Das ist eine **neue Abhängigkeit** und braucht Freigabe nach `CLAUDE.md` §5. Plattformkonfiguration beachten (Android: Paket-Sichtbarkeit/`queries`, iOS: erlaubte URL-Schemata).
+- **Datenschutz:** Mein Lebensplan überträgt selbst nichts. Erst wenn der Nutzer tippt, geht der Suchbegriff an Google, und der Nutzer verlässt die App. Darauf wird im UI und in der Datenschutzerklärung hingewiesen. Keine Tracking-Parameter. Bei sensiblen Suchbegriffen (Gesundheit, psychische Belastung) gibt es einen zusätzlichen Hinweis (`MASTER_SPEC.md` §9a).
+- **Passt zur Free-Strategie:** kein Backend, keine KI, keine laufenden Kosten, funktioniert ohne Konto.
+- **Grenzen:**
+  - Keine Darstellung oder Filterung in der App (z. B. „nur kostenlos“).
+  - Abhängigkeit von Google.
+  - Auf iOS ohne Google-Maps-App öffnet sich der Browser.
+
+### Option B – Plattformnative Karten-Apps
+
+- **iOS / Apple Maps:** URL `https://maps.apple.com/?q=<Suchbegriff>` (`q` wird wie eine Eingabe ins Suchfeld behandelt). Apple dokumentiert inzwischen ein neueres Format („Unified Maps URLs“). Das aktuelle Format ist vor Umsetzung zu prüfen.
+- **Android:** `geo:`-URI (öffnet die Standard-Karten-App des Nutzers). Vor Umsetzung prüfen.
+- **Vorteil:** Respektiert die Kartenwahl des Nutzers, keine Festlegung auf Google.
+- **Nachteil:** Zwei Plattformpfade, uneinheitliche Ergebnisse.
+- **Mögliche Kombination mit A:** Auswahl durch den Nutzer oder plattformabhängiger Standard.
+
+### Option C – Google Places API (spätere Ausbaustufe, Darstellung in der App)
+
+- **Kosten:** Seit 1. März 2025 ersetzt Google das monatliche 200-US-$-Guthaben durch **kostenlose Monatskontingente pro SKU.** Laut FAQ liegen sie für die meisten Core-Services-SKUs bei etwa 10.000 (Essentials), 5.000 (Pro) bzw. 1.000 (Enterprise) Abrufen ([Änderungen März 2025](https://developers.google.com/maps/billing-and-pricing/march-2025), [FAQ](https://developers.google.com/maps/billing-and-pricing/faq)). Die Einstufung der benötigten Places-SKUs und die Preise sind vor einer Entscheidung zu prüfen.
+- **EWR-Bedingungen:** Seit 8. Juli 2025 gelten für Projekte mit Rechnungsadresse im EWR eigene **Google Maps Platform EEA Terms of Service.** Für die Places API gibt es u. a. Einschränkungen bei der Darstellung von Places-Inhalten zusammen mit Karten (ausgenommen Breiten-/Längengrad und `place_id`). Das Places UI Kit ist ausgenommen ([EEA-FAQ](https://developers.google.com/maps/comms/eea/faq), [Places-Anpassungen EWR](https://developers.google.com/maps/comms/eea/places), [EEA Service Specific Terms](https://cloud.google.com/archive/terms/maps-platform/eea/maps-service-terms-20251001)). **Rechtliche Prüfung erforderlich.**
+- **Nutzungsregeln:** Places-Inhalte dürfen grundsätzlich nicht zwischengespeichert werden, `place_id` ausgenommen. Es gelten Attributionspflichten (Google-Logo, Drittanbieter-Attributionen). Places-Daten auf einer Karte nur auf einer Google-Karte ([Places API Policies](https://developers.google.com/maps/documentation/places/web-service/policies)).
+- **Architektur:**
+  - Der Aufruf erfordert einen API-Schlüssel, deshalb ist er **nur serverseitig** möglich (Edge Function, Schlüssel in Secrets; ARCHITECTURE 6.2 sinngemäß).
+  - Das ist unvereinbar mit der Free-Vorgabe „keine verpflichtende Backendinitialisierung, keine laufenden Kosten“. Eine In-App-Suche käme daher nur für Plus infrage oder gar nicht.
+  - Standortdaten erreichen dann unseren Server: Datenminimierung (Ort statt exakter Koordinaten), keine Speicherung.
+
+### Option D – OpenStreetMap-Daten (Nominatim, Overpass)
+
+- Offene Daten unter ODbL. Attribution „© OpenStreetMap-Mitwirkende“ ist Pflicht.
+- Der öffentliche Nominatim-Server erlaubt **höchstens 1 Anfrage pro Sekunde, summiert über alle Nutzer einer Anwendung,** und keine intensive Nutzung ([Nominatim Usage Policy](https://operations.osmfoundation.org/policies/nominatim/)). Für eine App ist das nur mit eigenem Server oder einem kommerziellen OSM-Anbieter sinnvoll, also mit Betriebsaufwand und Kosten.
+- Die Datenqualität für Kurse, Studios und Vereine schwankt regional.
+
+### Option E – Kuratierte Quellen und Partner
+
+- Z. B. Kursdatenbanken von Volkshochschulen, Vereinssuchen von Sportverbänden.
+- Inhaltlich oft passender und häufiger kostenlos, aber Verfügbarkeit, Schnittstellen und Lizenzen sind einzeln zu prüfen.
+- **Partnerschaften berühren Monetarisierung und Neutralität** und erfordern Freigabe (`CLAUDE.md` §5).
+
+### Vorläufige Einschätzung (keine Entscheidung)
+
+1. **Erste Ausbaustufe:** redaktionelle Ideen (offline, Free) plus Absprung zur externen Kartensuche per URL (Option A, ggf. mit B kombiniert). Keine Standortberechtigung, kein API-Schlüssel, kein Backend, keine laufenden Kosten.
+2. **In-App-Darstellung (C/D/E):** erst bei nachgewiesenem Bedarf, nach rechtlicher Prüfung der EWR-Bedingungen und Kostenabschätzung. Nicht in Free.
+3. **Vor Umsetzung freizugeben:** neue Abhängigkeit `url_launcher`, Plattformwahl (A/B), Hinweistexte (Verlassen der App, sensible Suchen).
 
 ---
 

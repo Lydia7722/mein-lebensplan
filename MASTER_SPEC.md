@@ -4,7 +4,9 @@
 
 ## Product, UX, AI & Technical Architecture
 
-### Version 1.0
+### Version 1.0, in Überarbeitung (Version 1.1 in Arbeit)
+
+> **Überarbeitungsstand 2026-11-21.** Die strategische Neuausrichtung läuft. Bereits überarbeitet: Abschnitt 5/6 (Lebenskompass als Reflexionsmodell) und Abschnitt 9a (Möglichkeiten im Alltag, geplante Ausbaustufe). Neu ergänzend: [`PSYCHOLOGICAL_FOUNDATION.md`](./PSYCHOLOGICAL_FOUNDATION.md). Abschnitte, die noch an das Reflexionsmodell oder die Free-/Plus-Strategie angepasst werden müssen, sind mit „⚠ Anpassung ausstehend“ markiert. Weitere Abschnitte (u. a. Monetarisierung §69, MVP-Definition §85, Phasenplan §75) werden nach Klärung der offenen Entscheidungen überarbeitet.
 
 ---
 
@@ -129,163 +131,133 @@ Sie sind ein **Gestaltungsprinzip** für Produkt, UX und Coach.
 
 Der Lebenskompass ist das methodische Zentrum der App.
 
-Er ist kein statisches Persönlichkeitsprofil.
+Er ist kein statisches Persönlichkeitsprofil und kein Fragebogen.
 
-Er ist ein dynamisches Orientierungssystem.
+Er ist ein **dynamisches Erkenntnisinstrument**: Er hilft Menschen, ihre aktuelle Lebenssituation differenziert zu erfassen, besser zu verstehen und daraus eigene Möglichkeiten für die Zukunft abzuleiten.
+
+> Methodische und wissenschaftliche Begründung: [`PSYCHOLOGICAL_FOUNDATION.md`](./PSYCHOLOGICAL_FOUNDATION.md). Das dort beschriebene Reflexionsmodell ist eine **eigene konzeptionelle Synthese** auf Basis etablierter Forschung. Es ist **nicht wissenschaftlich validiert** und wird auch nicht als validiert dargestellt.
 
 ## Kernfunktion
 
 Der Lebenskompass hilft dem Nutzer zu verstehen:
 
-* Was macht mich aus?
-* Was ist mir wichtig?
+* Wie sieht mein Leben in den Bereichen aus, die mich gerade beschäftigen?
+* Wie geht es mir damit?
 * Was brauche ich?
-* Was wünsche ich mir?
-* Wie möchte ich leben?
-* Wie möchte ich nicht leben?
-* Was möchte ich nicht?
-* Welche Möglichkeiten ergeben sich daraus?
-* Welche Wege könnte ich gehen?
+* Was ist mir wichtig – und warum?
+* Was steht mir zur Verfügung?
+* Was passt zusammen, was widerspricht sich?
+* Wie möchte ich meine Situation gestalten – und wie nicht?
+* Welche Möglichkeiten ergeben sich daraus – auch ganz konkret im Alltag (Abschnitt 9a)?
 * Was lerne ich durch meine Erfahrungen?
 
 ---
 
-# 6. LEBENSKOMPASS – METHODISCHE STRUKTUR
+# 6. LEBENSKOMPASS – REFLEXIONSMODELL
 
-Der Lebenskompass besteht aus mehreren miteinander verbundenen Ebenen.
+**Status:** vorläufige Struktur, Stand 2026-11-21. Konkrete Unterthemen, Fragen, Antwortvorschläge und Vertiefungspfade werden noch gemeinsam ausgearbeitet. Dieses Modell **ersetzt** die bisherigen „sieben Ebenen“ (Überführung siehe 6.5).
 
-## Ebene 1 – Was macht mich aus?
+Das Modell verbindet **äußere Lebensrealität** mit **innerem Erleben** in drei Ebenen:
 
-Nicht „Wer bin ich?“, da dies zu statisch wirkt.
+```text
+EBENE 1 – LEBENSWELT    ×    EBENE 2 – PERSPEKTIVEN    →    EBENE 3 – ERKENNTNISSE
+(10 Lebensbereiche)          (7 Reflexionsperspektiven)      (Hypothesen, vom Nutzer
+                                                              bestätigt, verändert
+                                                              oder verworfen)
+```
 
-Beispiele:
+Das Modell ist eine **Landkarte, kein Pensum.** Nutzer wählen die Bereiche, die sie gerade beschäftigen, und vertiefen dort so weit, wie es für sie sinnvoll ist. Nicht jeder Nutzer durchläuft alle Ebenen.
 
-* Eigenschaften
-* Interessen
-* Stärken
-* Erfahrungen
-* wiederkehrende Muster
-* Dinge, die Freude machen
-* Dinge, die Energie geben
-* Dinge, die Energie entziehen
+## 6.1 Ebene 1 – Lebenswelt
 
-Diese Informationen dürfen sich verändern.
+Vorläufig zehn Lebensbereiche:
 
----
+1. Arbeit & Beruf
+2. Finanzen & Sicherheit
+3. Gesundheit & Körper
+4. Liebe & Partnerschaft
+5. Familie & Freundschaften
+6. Wohnen & Lebensumfeld
+7. Freizeit & Erleben
+8. Persönliche Entwicklung
+9. Sinn & innere Ausrichtung
+10. Alltag & Lebensgestaltung
 
-## Ebene 2 – Was ist mir wichtig?
+Die Bereiche sind ein konzeptioneller Vorschlag und **noch nicht validiert.** Sie sollen möglichst viele Lebenssituationen abbilden, ohne Menschen in starre Kategorien einzuteilen.
 
-Werte und persönliche Prioritäten.
+* Jeder Bereich ist optional. „Trifft gerade nicht zu“ ist eine gültige Antwort.
+* Neue oder anders zugeschnittene Bereiche müssen ohne Architekturänderung möglich sein (Abschnitt 70).
+* Abgleich mit OECD, WHOQOL und Cummins sowie bekannte Lücken und Überschneidungen: `PSYCHOLOGICAL_FOUNDATION.md` Abschnitt 3.2.
 
-Beispiele:
+## 6.2 Ebene 2 – Reflexionsperspektiven
 
-* Freiheit
-* Familie
-* Sicherheit
-* Abenteuer
-* Anerkennung
-* Kreativität
-* Selbstbestimmung
-* Nähe
-* Wachstum
-* Ruhe
-* Wirkung
-* Neugier
+Jeder Lebensbereich kann aus sieben Perspektiven betrachtet werden:
 
-Nicht als starres Wertequiz.
+1. **Situation:** Wie sieht meine aktuelle Situation aus?
+2. **Erleben:** Wie geht es mir damit?
+3. **Bedürfnisse:** Was brauche ich?
+4. **Werte & Motive:** Was ist mir wirklich wichtig – und warum?
+5. **Ressourcen & Möglichkeiten:** Was steht mir zur Verfügung?
+6. **Spannungen & Zusammenhänge:** Was passt zusammen, was widerspricht sich?
+7. **Wünsche & Richtung:** Wie möchte ich meine Situation gestalten?
 
-Die KI darf Werte aus Gesprächen ableiten, muss sie aber vorsichtig als Hypothese behandeln.
+Die Reihenfolge ist eine sinnvolle Standardreihenfolge (beschreiben → verstehen → gestalten), **keine Pflicht.** Der Einstieg ist bei jeder Perspektive möglich.
 
----
+Die Abgrenzung zwischen Situation, Erleben, Bedürfnis, Wert, Motiv, Wunsch, Richtung, Ziel, Ressource und Möglichkeit ist für alle Inhalte **verbindlich** (`PSYCHOLOGICAL_FOUNDATION.md` Abschnitt 3.4). Wünsche sind nicht automatisch Ziele (Abschnitt 7).
 
-## Ebene 3 – Was brauche ich?
+## 6.3 Ebene 3 – Erkenntnisse
 
-Bedürfnisse.
+Aus der Reflexion entstehen persönliche Erkenntnisse, insbesondere:
 
-Beispiele:
+* erkannte Bedürfnisse und Werte
+* Zusammenhänge zwischen verschiedenen Lebensbereichen
+* wiederkehrende Themen und Spannungen
+* vorhandene Ressourcen
+* Wünsche und persönliche Prioritäten
+* mögliche Entwicklungsrichtungen
 
-* Sicherheit
-* Autonomie
-* Anerkennung
-* Ruhe
-* soziale Nähe
-* Gestaltungsspielraum
-* Herausforderung
-* Sinn
-* finanzielle Sicherheit
-* Zeit
+Regeln:
 
----
+* Erkenntnisse werden **nicht** als Tatsachen oder stabile Persönlichkeitsmerkmale behandelt.
+* Jede vorgeschlagene Erkenntnis ist eine **Hypothese,** die der Nutzer **bestätigen, verändern oder verwerfen** kann. Auch bestätigte Erkenntnisse beschreiben den aktuellen Stand.
+* Jede vorgeschlagene Erkenntnis macht nachvollziehbar, aus welchen Antworten sie abgeleitet ist.
+* **Free:** vom Nutzer selbst formulierte Erkenntnisse und einfache, regelbasierte, transparente Muster (z. B. „Freiheit taucht in drei Bereichen auf“), ohne KI.
+* **Plus:** zusätzlich KI-gestützte Hypothesen, nach denselben Regeln.
 
-## Ebene 4 – Was wünsche ich mir?
+## 6.4 UX-Prinzip: Offenheit mit Orientierung
 
-Wünsche und Sehnsüchte.
+Die Reflexion muss leicht, intuitiv und unbeschwert funktionieren.
 
-Beispiele:
+Jede relevante Frage ermöglicht möglichst drei Zugänge:
 
-* reich werden
-* mehr Zeit haben
-* beruflich etwas anderes machen
-* reisen
-* Familie
-* Selbstständigkeit
-* mehr Freiheit
-* etwas erschaffen
-* gesund alt werden
+* Auswahl aus passenden Vorschlägen
+* eigene Formulierung per Freitext
+* „Ich weiß es noch nicht“ bzw. Unterstützung bei der Orientierung
 
-Wünsche werden nicht automatisch als Ziele behandelt.
+Regeln:
 
----
+* Die App setzt **niemals** voraus, dass ein Nutzer bereits weiß, was ihn beschäftigt oder was er braucht.
+* Antwortvorschläge passen zur jeweiligen Frage und Perspektive, schließen sich nicht gegenseitig aus und erlauben Mehrfachauswahl, wo das inhaltlich sinnvoll ist.
+* Die Reflexion wird schrittweise vertieft. Die App bietet sinnvolle Vertiefung an, erzeugt aber **keine endlosen Frageketten.** Jede Vertiefung hat einen natürlichen Endpunkt.
+* „Ich weiß es noch nicht“ und „für heute genug“ sind gültige Zustände, kein Scheitern.
 
-## Ebene 5 – Wie möchte ich leben?
+Details, auch zur Orientierung ohne KI: `PSYCHOLOGICAL_FOUNDATION.md` Abschnitt 4.
 
-Lebensvision.
+## 6.5 Überführung der bisherigen sieben Ebenen (überholt)
 
-Nicht:
+Die bisherige Struktur „Ebene 1–7“ (MASTER_SPEC v1.0) ist durch das Reflexionsmodell ersetzt. Ihre Inhalte gehen wie folgt auf:
 
-„Was ist dein Ziel?“
+| Bisherige Ebene | Geht auf in | Anmerkung |
+|---|---|---|
+| 1 – Was macht mich aus? (Eigenschaften, Interessen, Stärken, Erfahrungen, Muster, Energiegeber/-räuber) | Ressourcen & Möglichkeiten (Stärken, Interessen, Erfahrungen); Erleben (was Energie gibt/nimmt); Erkenntnisse (wiederkehrende Muster) | **Offen:** Es gibt keinen eigenen, bereichsübergreifenden Ort für Eigenschaften und Interessen. |
+| 2 – Was ist mir wichtig? | Werte & Motive | Werte werden pro Bereich erfragt und auf Ebene 3 bereichsübergreifend zusammengeführt. |
+| 3 – Was brauche ich? | Bedürfnisse | Bisherige Beispiellisten überschneiden sich mit den Werten (Sicherheit, Ruhe, Anerkennung). Sie werden nach der Begriffsabgrenzung neu sortiert. |
+| 4 – Was wünsche ich mir? | Wünsche & Richtung | Abschnitt 7 gilt unverändert. |
+| 5 – Wie möchte ich leben? | Wünsche & Richtung; bereichsübergreifend auf Ebene 3 | – |
+| 6 – Wie möchte ich nicht leben? | Wünsche & Richtung (Einstieg über Abgrenzung) | Bleibt als ausdrücklicher Zugang erhalten. Eine Umformulierung in eine Annäherungsrichtung wird angeboten, nicht erzwungen. |
+| 7 – Was möchte ich bewirken? | Lebensbereich „Sinn & innere Ausrichtung“; Werte & Motive | Weiterhin gilt: „ZDE“ nicht im UI, kein Pflichtkonzept, der Nutzer muss keinen Zweck definieren. |
 
-Sondern:
-
-> „Wie soll sich dein Leben anfühlen und gestalten?“
-
----
-
-## Ebene 6 – Wie möchte ich nicht leben?
-
-Diese Ebene ist ausdrücklich Teil des Lebenskompasses.
-
-Menschen können häufig leichter sagen, was sie nicht möchten.
-
-Beispiele:
-
-* keine ständige Fremdbestimmung
-* keine 60-Stunden-Woche
-* keine finanzielle Abhängigkeit
-* keine oberflächlichen Beziehungen
-* keine dauernde Überforderung
-
-Diese Negativdefinitionen sind wertvolle Orientierung.
-
----
-
-## Ebene 7 – Was möchte ich bewirken?
-
-Dies ersetzt die sichtbare Verwendung des Begriffs „Zweck der Existenz“.
-
-Der Begriff ZDE darf intern als methodischer Hintergrund verwendet werden.
-
-Im UI nicht als Pflichtkonzept verwenden.
-
-Ziel:
-
-> „Was soll durch mein Leben entstehen?“
-
-Nicht vermitteln:
-
-> „Ohne einen definierten Lebenszweck ist dein Leben sinnlos.“
-
-Der Nutzer darf auch keinen „Zweck“ definieren.
+Die bisherigen Beispiellisten (Werte, Bedürfnisse, Wünsche, Negativdefinitionen) bleiben **Rohmaterial für Antwortvorschläge.** Sie werden bei der inhaltlichen Ausarbeitung nach den Qualitätskriterien (`PSYCHOLOGICAL_FOUNDATION.md` Abschnitt 7) geprüft.
 
 ---
 
@@ -372,6 +344,91 @@ Für jeden Weg:
 * welcher kleine Test möglich wäre
 
 Die App entscheidet nicht für den Nutzer.
+
+---
+
+# 9a. MÖGLICHKEITEN IM ALLTAG (geplante Ausbaustufe)
+
+**Status:** Produktanforderung für eine spätere Ausbaustufe, Stand 2026-11-21. Noch nicht terminiert, **keine Implementierung.** Technische Vorprüfung: `DECISIONS.md`, Abschnitt „Vorprüfung: Möglichkeiten im Alltag“.
+
+Leitprinzip:
+
+> **Der Lebenskompass hilft Menschen nicht nur zu verstehen, was sie möchten, sondern zeigt ihnen auch, welche Möglichkeiten sie im echten Leben haben.**
+
+## Grundidee
+
+Wenn ein Nutzer im Rahmen seiner Reflexion einen Wunsch, ein Bedürfnis oder eine Entwicklungsrichtung erkennt (Abschnitt 6.3), kann die App passende **Ideen, Aktivitäten und Angebote** vorschlagen. Optional kann der Nutzer anschließend **in seiner Umgebung** danach suchen.
+
+Beispiel: Ein Nutzer möchte sein körperliches Wohlbefinden verbessern. Die App schlägt u. a. Spaziergänge, Lauftreffs, Schwimmen, Yoga, Sportvereine oder kostenlose Bewegungsangebote vor. Auf Wunsch öffnet sie eine Suche nach „Yoga in der Nähe“ in einer Karten-App.
+
+## Zwei klar getrennte Quellen
+
+| | **Redaktionelle Ideen** | **Lokale Angebote** |
+|---|---|---|
+| Was | Arten von Aktivitäten und Möglichkeiten (z. B. „Schwimmen“, „Ehrenamt“), keine konkreten Anbieter | Konkrete Orte und Anbieter in der Umgebung |
+| Quelle | Mein Lebensplan, Teil der Methodik | Externer Dienst (zunächst Google Maps per Absprung) |
+| Geprüft | Ja, nach den Qualitätskriterien (`PSYCHOLOGICAL_FOUNDATION.md` §7) | **Nein,** nicht von Mein Lebensplan geprüft |
+| Verfügbar | Free und Plus, offline | Nur auf ausdrücklichen Wunsch, mit Internet |
+
+Die Trennung ist im UI **sprachlich und visuell** erkennbar. Lokale Ergebnisse werden **nie** als geprüft, empfohlen oder bewertet dargestellt.
+
+## Ablauf (Zielbild)
+
+```text
+Erkenntnis / Richtung (z. B. „mehr Bewegung, ohne Leistungsdruck“)
+   ↓
+Redaktionelle Ideen – immer inklusive kostenloser, niedrigschwelliger Möglichkeiten
+   ↓
+optional: „In meiner Nähe suchen“
+   ↓
+Ort: „in der Nähe“ (Standortermittlung durch die Karten-App) ODER manuell eingegebener Ort
+   ↓
+Hinweis: „Du verlässt Mein Lebensplan. Die Ergebnisse stammen von [Dienst] und wurden nicht von uns geprüft.“
+   ↓
+externe Karten-App / Browser öffnet die Suche
+   ↓
+optional zurück in der App: Idee als kleines Experiment übernehmen (Abschnitt 62)
+```
+
+## Produktprinzipien
+
+* **Standortzugriff nur freiwillig und situationsbezogen.** In der ersten Ausbaustufe fragt Mein Lebensplan **selbst keine Standortberechtigung** an. „In der Nähe“ wird von der Karten-App mit deren eigener Berechtigung aufgelöst.
+* **Manuelle Ortseingabe ist immer möglich.** Ob ein eingegebener Ort gespeichert wird, ist offen (siehe unten). Ohne ausdrücklichen Wunsch wird er nicht gespeichert.
+* **Kein Kaufzwang:** Die App setzt nicht voraus, dass Nutzer Geld ausgeben möchten. Kostenlose und niedrigschwellige Möglichkeiten sind gleichwertiger Teil jeder Ideenliste.
+* **Thematische Passung:** Vorschläge ergeben sich aus Lebensbereich und erkannter Richtung, nicht aus kommerziellen Interessen.
+* **Keine Scheinprüfung:** Kein Anbieter wird als geprüft, empfohlen oder „passend für dich“ bezeichnet, wenn keine entsprechende Prüfung erfolgt ist.
+* **Keine bezahlten Platzierungen oder Affiliate-Links** ohne gesonderte Produktentscheidung. Das ist eine Monetarisierungsfrage und erfordert Freigabe (`CLAUDE.md` §5).
+* **Sensible Suchen:** Bei Suchbegriffen mit Bezug zu Gesundheit, psychischer Belastung, Finanzen in Notlagen o. Ä. weist die App darauf hin, dass der Suchbegriff an den externen Dienst übertragen wird. **Krisen- und Hilfeangebote** bleiben feste, deterministische Hinweise der Safety-Schicht und werden nicht über eine Kartensuche vermittelt.
+* **Free und Plus (Vorschlag):** Free enthält die redaktionellen Ideen und den Absprung zur Kartensuche (keine KI, keine API-Kosten, kein Backend). Plus kann Ideen zusätzlich per KI auf die persönliche Situation zuschneiden. Die Ortssuche bleibt gleich.
+
+## Beispielhafte Zuordnung zu Lebensbereichen
+
+Nur zur Illustration, keine finalen Inhalte:
+
+| Lebensbereich | Beispiele | Kostenlose / niedrigschwellige Beispiele |
+|---|---|---|
+| Gesundheit & Körper | Yoga, Fitness, Schwimmen | Spaziergänge, Lauftreffs, Outdoor-Fitnessgeräte im Park |
+| Persönliche Entwicklung | Workshops, Kurse, Weiterbildung | Bibliotheken, offene Vorträge, Online-Kurse |
+| Freizeit & Erleben | Veranstaltungen, Kultur, Naturangebote | Wanderwege, kostenlose Museumstage, Parks |
+| Familie & Freundschaften | Familienangebote, Vereine, Freizeitaktivitäten | Spielplätze, Familienzentren, Nachbarschaftstreffs |
+| Sinn & innere Ausrichtung | Meditation, Achtsamkeit, Gemeinschaften | Offene Meditationsgruppen, Ehrenamt |
+| Arbeit & Beruf | Netzwerktreffen, Coworking, Gründungsangebote | Gründungsberatung öffentlicher Stellen, Meetups |
+
+## Zuordnung (Entwicklungsregel, Abschnitt 76)
+
+* **JTBD:** 3 – Möglichkeiten entdecken; 5 – Gestaltung
+* **Lebenskompass:** Perspektiven „Ressourcen & Möglichkeiten“ und „Wünsche & Richtung“; Ebene 3 (Entwicklungsrichtungen)
+* **Emotion:** „Ich sehe, dass ich konkret etwas tun kann.“ (Zuversicht, Selbstwirksamkeit)
+* **KI:** in Free nicht nötig; in Plus optional zur Personalisierung der Ideen
+
+## Offene Entscheidungen
+
+* Zeitpunkt der Ausbaustufe im Phasenplan (Abschnitt 75)
+* Nur Google Maps oder plattformabhängig (z. B. Apple Maps auf iOS) bzw. Wahl durch den Nutzer
+* Ob lokale Angebote später **innerhalb** der App dargestellt werden (Google Places API, OpenStreetMap o. a.). Dafür wären Kosten, EWR-Nutzungsbedingungen und Datenschutz zu prüfen, Details in `DECISIONS.md`.
+* Speicherung eines manuell eingegebenen Orts (ja/nein, lokal)
+* Umgang mit sensiblen Suchkategorien im Detail
+* Neue Paketabhängigkeit zum Öffnen externer Links (Freigabe nach `CLAUDE.md` §5)
 
 ---
 
@@ -543,6 +600,8 @@ Die App verwendet psychologische Erkenntnisse für:
 * relevante Empfehlungen
 
 Nicht für Manipulation.
+
+Die wissenschaftliche Grundlage, die abgeleitete Methodik, Übungstypen, Grenzen und Risiken sowie die Qualitätskriterien für Inhalte sind in [`PSYCHOLOGICAL_FOUNDATION.md`](./PSYCHOLOGICAL_FOUNDATION.md) beschrieben. Das Dokument ergänzt diese Spezifikation und unterscheidet ausdrücklich zwischen gut belegten Erkenntnissen, theoretischen Modellen, eigener Synthese und ungeprüften Produktannahmen.
 
 ---
 
@@ -1200,6 +1259,8 @@ Mögliche Typen:
 
 Neue Lebensbereiche müssen später ohne Architekturänderung hinzugefügt werden können.
 
+> ⚠ **Anpassung ausstehend:** Fachlich gelten jetzt die zehn Lebensbereiche aus Abschnitt 6.1. Die Typenliste oben ist überholt. Datenmodelle (`LifeCompass` §41, `LifeArea` §42, `Insight` §45) werden bei der Umsetzung des Reflexionsmodells angepasst, u. a. für Einträge pro Lebensbereich × Perspektive und den Status „bestätigt / verändert / verworfen“. Noch keine technische Umsetzung.
+
 ---
 
 # 43. DATENMODELL – GOAL
@@ -1576,6 +1637,8 @@ Fragen müssen adaptiv sein.
 
 Nicht jeder Nutzer bekommt exakt dieselben Fragen.
 
+> ⚠ **Anpassung ausstehend:** Das Onboarding wird an das Reflexionsmodell (Abschnitt 6) angepasst: Einstieg über einen oder wenige Lebensbereiche, drei Zugänge pro Frage (6.4), ein erstes nachvollziehbares Aha-Erlebnis statt bloßer Spiegelung der Antworten. Offene Frage: Einstieg über Lebensbereich, über „Was beschäftigt dich?“ oder beides (`PSYCHOLOGICAL_FOUNDATION.md` §9).
+
 ---
 
 # 59. ONBOARDING-PRINZIP
@@ -1631,6 +1694,8 @@ Nicht als kompliziertes Dashboard.
 
 Die Darstellung muss emotional verständlich sein.
 
+> ⚠ **Anpassung ausstehend:** Der Screen zeigt künftig die Landkarte aus Lebensbereichen, Perspektiven und Erkenntnissen (Abschnitt 6), ohne Vollständigkeitsanzeige. Erkenntnisse sind dort bestätigbar, veränderbar und verwerfbar.
+
 ---
 
 # 62. SCREEN „MEINE WEGE“
@@ -1656,6 +1721,8 @@ Der Nutzer kann Wege:
 * verwerfen
 * weiterentwickeln
 * ausprobieren
+
+> ⚠ **Anpassung ausstehend:** Wege leiten sich künftig aus dem Reflexionsmodell ab (Lebensbereich, Bedürfnisse, Werte, Richtung) statt aus drei Einzelantworten. Experimente erhalten einen optionalen Wenn-dann-Plan und eine Auswertung („Was hast du bemerkt?“), vgl. `PSYCHOLOGICAL_FOUNDATION.md` §2.9 und §5. Konkrete Möglichkeiten im Alltag: Abschnitt 9a.
 
 ---
 
