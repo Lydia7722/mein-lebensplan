@@ -616,7 +616,8 @@ Die **Veröffentlichung** setzt die fachliche Prüfung voraus. Der Release-Test 
 | P5 | „Was ich mitbringe“ bis zur Klärung von O9 | **freigegeben:** speichern und im Profil unter „Deine Daten“ einsehen und löschen; kein eigener Bereich | O9 |
 | P6 | Ersatz des bisherigen Onboardings | **freigegeben:** Willkommen → Einstieg nach NF §5 (ohne Fortschrittsbalken) | `MASTER_SPEC.md` §58 |
 | P7 | Vorgehen bei den Katalogtexten | **freigegeben:** Überführung und Entwicklung durch mich; neue und ungeprüfte Inhalte `provisional` | FP1, FP7, FP8 |
-| P8 | Android Auto Backup für Reflexionsdaten | **offen,** wird vor S3 vorgelegt (§2.3) | Datenschutz |
+| P8 | Gerätesicherung der Reflexionsdaten | **entschieden 2026-11-22** (ADR-019): Android B (Rückfall C), iOS C, Export/Import vorgezogen, Transparenz | Datenschutz |
+| P9 | Lokale Verschlüsselung | **freigegeben 2026-11-23 (L1–L3):** in S3 keine App-Verschlüsselung, verschlüsselungsfähig gebaut; Paket `sqlite3`; verbindliche Entscheidung spätestens vor der ersten öffentlichen Veröffentlichung | Datenschutz, ADR-018, ADR-019 |
 
 ### 11.3 Bis zur Klärung umgesetzter Standard (nichts davon gilt als entschieden)
 
@@ -741,3 +742,64 @@ Die **Veröffentlichung** setzt die fachliche Prüfung voraus. Der Release-Test 
 | E6 | **Schutzprüfung** (z. B. nach „Ich bin psychisch belastet“): zählt weder zum Budget noch als Problemvertiefung. Bei B3 wird sie nicht ungefragt gestellt, weil dann auch keine Vertiefung folgt. | **vorläufige Schutzregel [FP]:** muss vor Veröffentlichung fachlich geprüft werden (FP1, FP8). Die Schutzfragen sind `provisional` und vom Release-Test erfasst. | `engine.dart` |
 | E7 | **Korrektur und Belastung:** Nach einer Korrektur wird die Stufe aus den aktuellen Antworten neu bestimmt und kann sinken. „Die Stufe sinkt nicht“ (NF §8.2) gilt für den normalen Verlauf. | Neubewertung nach Präzisierung 3 | `derive.dart` |
 | E8 | **Perspektivwechsel und Selbstdistanz:** sind Fragen nach Nutzerwahl und zählen zum Budget wie „Erweitern“. Bei erschöpftem Budget gelten sie als bewusste Fortsetzung. | so umgesetzt | `engine.dart` |
+
+## 14. P8 und bestehende App (2026-11-22)
+
+### 14.1 Folgen von P8 für S3
+
+- Plattformregeln für die Sicherung (Android `data_extraction_rules.xml` und `backup_rules.xml`; iOS „nicht sichern“) gelten für die Reflexionsdatenbank **und** die bisherigen SharedPreferences.
+- Gerätetests Android: ob die Bedingung „nur Ende-zu-Ende verschlüsselt“ greift; sonst Rückfall C. Gerätetests iOS: Verhalten beim direkten Umzug.
+- **Exportfähigkeit von Anfang an:** Das Schema bildet alle Daten vollständig ab, einschließlich Historie. Es hat eine Schema-Version, stabile IDs und Zeitstempel. Ein späterer Export ist eine Abbildung des Schemas auf ein versioniertes Format mit Prüfsumme; ein Import prüft vollständig und schreibt in einer einzigen Transaktion (siehe `EMPFEHLUNG_LOKALE_VERSCHLUESSELUNG.md` §4.1 Nr. 4).
+- Transparenzhinweise („Wo sind meine Daten?“) werden in S9 umgesetzt; rechtliche Prüfung vor Veröffentlichung.
+
+### 14.2 Bestehende App und Test-APK
+
+| Punkt | Stand | Vorgehen |
+|---|---|---|
+| Paket-ID | `de.mahnke.meinlebensplan` (Android und iOS) | bleibt unverändert |
+| Build-Konfiguration | `android/app/build.gradle.kts`, minSdk 24 (Android 7), targetSdk nach Flutter-Standard | bleibt; Änderungen nur für P8 (Manifest und Regeldateien) und für die Einbindung des Datenbankpakets |
+| Signierung | kein eigener Release-Keystore; die bisherige `app-release.apk` ist mit dem Debug-Schlüssel dieses Rechners signiert | Test-APKs werden weiter auf diesem Rechner mit demselben Schlüssel gebaut. Dann lassen sie sich über die installierte Version installieren, und die vorhandenen Daten bleiben erhalten. Ein eigener Release-Schlüssel ist vor einer Veröffentlichung nötig. Ein Wechsel des Schlüssels erzwingt eine Neuinstallation (Datenverlust ohne Export). Das wird rechtzeitig vorgelegt. |
+| Vorhandene Daten | SharedPreferences: drei Onboarding-Antworten, interessante Wege, Beobachtungen | Migration in S3 (P4): bleiben erhalten, kein Datenverlust; Migration wird gegen einen gespeicherten Altbestand getestet |
+| Praxistest | – | Nach S4 (erster durchgängiger Ablauf) wird eine installierbare Test-APK gebaut; Installation über die bisherige Version wird geprüft |
+
+**Zu beachten:** Nach `minSdk 24` laufen auch Android 7 und 8. Dort gibt es keine Ende-zu-Ende-verschlüsselte Cloud-Sicherung; nach P8 werden die Reflexionsdaten dort nicht in die Cloud gesichert.
+
+### S2 – committet als `02755ad` (2026-11-22)
+
+### S3 – Lokale Speicherung: umgesetzt (2026-11-23, nicht committet)
+
+| Baustein | Datei |
+|---|---|
+| Schlüssel-Nahtstelle, getrennt vom Repository (S3: kein Schlüssel) | `lib/data/local/database_key.dart` |
+| Schema v1, Migrationen, Integritätsprüfung, Schutz gegen zu neues Schema und gegen Schlüssel ohne Verschlüsselung | `lib/data/local/reflection_schema.dart` |
+| Datenbankzugriff in eigenem Isolate | `lib/data/local/database_worker.dart` |
+| Speicherort, iOS-Ausschluss von Sicherungen | `lib/data/local/database_location.dart`, `ios/Runner/AppDelegate.swift` |
+| Eingabeprotokoll (versioniert) | `lib/data/reflection/input_codec.dart` |
+| Gespeicherte Datentypen | `lib/data/reflection/stored_models.dart` |
+| Verdichtung einer Sitzung, früherer Wissensstand | `lib/data/reflection/session_condenser.dart` |
+| Export/Import (versioniert, CRC-32, vollständig) | `lib/data/reflection/export_format.dart` |
+| Repository-Interface und SQLite-Implementierung | `lib/data/repositories/reflection_repository.dart`, `sqlite_reflection_repository.dart` |
+| Android-Sicherungsregeln (ADR-019, vorläufig Lösung C) | `android/app/src/main/res/xml/`, `AndroidManifest.xml` |
+| App-Start: Datenbank öffnen, bisherige Daten abgleichen; Rückfall ohne Datenbank | `lib/main.dart` |
+| „Alle Angaben zurücksetzen“ löscht auch die Datenbank | `lib/features/profile/profile_screen.dart` |
+
+**Technische Detailentscheidungen in S3 [TE]:**
+- **Bisherige Daten (P4):** Die bestehenden Funktionen (Heute, Kompass, Wege, Entwicklung) lesen und schreiben weiter über SharedPreferences, bis sie in S4–S9 umgestellt werden. Bis dahin spiegelt die Datenbank diese Daten bei jedem App-Start (`syncLegacy`, idempotent; Löschungen werden übernommen). Beim Umstellen der Funktionen wird die Datenbank zur einzigen Quelle.
+- **Ausfallsicherheit:** Kann die Datenbank nicht geöffnet werden, startet die App mit einem Platzhalter-Repository. Es werden keine Inhalte protokolliert.
+- **Verdichtung:** „Überspringen“ erzeugt keinen Eintrag. Ersetzte Antworten bleiben mit `superseded_by` erhalten (Historie). Nach einem Schutzsignal ohne Zustimmung werden die Antworten verworfen (Plan §5.5).
+- **Journal:** WAL mit `synchronous = FULL`. Löschen entfernt Datenbank, `-wal`, `-shm` und beiseitegelegte beschädigte Kopien.
+- **Integrität des Exports:** CRC-32 erkennt Beschädigung, schützt aber nicht vor absichtlicher Veränderung. Eine Passwort-Verschlüsselung der Exportdatei folgt mit der Export-Oberfläche.
+- **Build-Nummer** auf `1.0.0+2` erhöht, damit die Test-APK von der bisherigen unterscheidbar ist. Paket-ID und Build-Konfiguration sind unverändert.
+
+**Nachträge aus der Freigabe S3 (2026-11-23):**
+- **Vollständiges Zurücksetzen** (`lib/data/full_reset.dart`): Zuerst wird eine Markierung gesetzt, dann werden die bisherigen Daten gelöscht (mit Warten auf das Ende), dann die Datenbank. Erst danach wird die Markierung entfernt. Ein unterbrochenes Zurücksetzen schließt der nächste Start ab, bevor etwas importiert wird. Vorher wurden die bisherigen Daten ohne Warten gelöscht; bei sofortigem Beenden der App hätten sie zurückkehren können.
+- **App-Start** ausgelagert in `lib/app_bootstrap.dart` (testbar, ohne Oberfläche).
+- **Tests** (`test/data/migration_reset_test.dart`):
+  - Migration → Zurücksetzen → Neustart ohne alte Daten
+  - Abbruch mitten im Zurücksetzen
+  - wiederholter Start ohne Duplikate und ohne Überschreiben neuer Daten
+  - Profil-Knopf löst das vollständige Zurücksetzen aus
+- **Gerätewechsel unter Android 7–11:** nur für die interne Testphase akzeptiert, keine endgültige Produktentscheidung (ADR-019). Vor einer öffentlichen Veröffentlichung: zuverlässige Datenübertragung oder vollständiger Export/Import mit Oberfläche.
+- **Test-APKs** werden mit `tool/release/build_test_apk.sh <Stand>` gebaut und unter `dist/apk/mein-lebensplan_<Version>_<Stand>_<Datum>_<Commit>.apk` mit SHA-256-Prüfsumme abgelegt (nicht versioniert).
+
+**Nicht geprüft (Werkzeuge fehlen):** iOS-Build, Lauf auf einem Android-Gerät, Ende-zu-Ende-Bedingung (Lösung B), iOS-Ausschluss von Sicherungen.

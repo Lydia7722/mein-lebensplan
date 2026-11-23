@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sicherungsregeln für Android 6 bis 11 (ADR-019, P8).
+
+  Diese Regeln gelten dort für Cloud-Sicherung UND Gerätewechsel. Stand:
+  Lösung C – die Reflexionsdaten werden nicht gesichert.
+
+  Lösung B würde sie nur in Ende-zu-Ende-verschlüsselte Sicherungen aufnehmen
+  (ab Android 9, vor Aktivierung auf Geräten prüfen):
+    <include domain="file" path="reflection/" requireFlags="clientSideEncryption" />
+-->
+<full-backup-content>
+    <exclude domain="file" path="reflection/" />
+    <exclude domain="sharedpref" path="FlutterSharedPreferences.xml" />
+</full-backup-content>

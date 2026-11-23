@@ -23,6 +23,15 @@ abstract class LocalStateRepository {
 
   Future<List<Observation>> loadObservations();
   Future<void> saveObservations(List<Observation> observations);
+
+  /// Löscht alle hier gespeicherten Daten und wartet, bis das abgeschlossen
+  /// ist („Alle Angaben zurücksetzen“, ADR-019).
+  Future<void> clearAll();
+
+  /// Markierung für ein begonnenes, noch nicht abgeschlossenes Zurücksetzen.
+  /// Sie macht das Zurücksetzen absturzsicher (`FullReset`).
+  Future<bool> isResetPending();
+  Future<void> setResetPending(bool pending);
 }
 
 /// Sicherer Standardwert für Kontexte ohne explizites Override (z. B.
@@ -57,6 +66,23 @@ class _TransientLocalStateRepository implements LocalStateRepository {
   @override
   Future<void> saveObservations(List<Observation> observations) async {
     _observations = observations;
+  }
+
+  bool _resetPending = false;
+
+  @override
+  Future<void> clearAll() async {
+    _onboarding = const OnboardingState();
+    _interestedPaths = {};
+    _observations = const [];
+  }
+
+  @override
+  Future<bool> isResetPending() async => _resetPending;
+
+  @override
+  Future<void> setResetPending(bool pending) async {
+    _resetPending = pending;
   }
 }
 

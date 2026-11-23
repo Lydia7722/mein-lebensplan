@@ -55,3 +55,6 @@ android/key.properties
 
 # Gradle-Build-Ausgabe unter android/
 /android/build/
+
+# Archivierte Test-APKs (tool/release/build_test_apk.sh)
+/dist/

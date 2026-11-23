@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/router/main_bottom_navigation.dart';
+import '../../data/full_reset.dart';
 import '../development/development_state.dart';
 import '../onboarding/onboarding_state.dart';
 import '../paths/paths_state.dart';
@@ -123,5 +124,8 @@ class ProfileScreen extends ConsumerWidget {
     ref.read(onboardingProvider.notifier).reset();
     ref.read(interestedPathsProvider.notifier).clear();
     ref.read(observationsProvider.notifier).clear();
+    // Alle gespeicherten Bestände absturzsicher und vollständig löschen:
+    // bisherige Daten und Reflexionsdatenbank (ADR-018, ADR-019).
+    await ref.read(fullResetProvider).run();
   }
 }

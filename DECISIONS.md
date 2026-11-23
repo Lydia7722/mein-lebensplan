@@ -410,7 +410,47 @@ JTBD Engine, erweiterte Personalisierung, Recommendation Engine, Push Engine und
 
 **Offene Punkte:**
 - Lokale Verschlüsselung (weiter „bewusst nicht getroffen“; SQLCipher als vorbereiteter Weg).
-- Ausschluss der Reflexionsdaten von Android Auto Backup / iCloud-Gerätesicherung (Produktentscheidung, vor S3).
+- Ausschluss der Reflexionsdaten von Android Auto Backup / iCloud-Gerätesicherung (Produktentscheidung, vor S3) → entschieden in ADR-019.
+
+
+**Status-Update 2026-11-23 (Paketwahl, freigegeben als L2):** Statt `sqflite` wird das Paket **`sqlite3` (3.x, ab 3.5.2)** verwendet; für Tests entfällt `sqflite_common_ffi`. Zusätzlich **`path_provider`** für den Speicherort. Die Technologie SQLite und die übrigen Punkte dieses Eintrags gelten unverändert. Begründung: `docs/technik/EMPFEHLUNG_LOKALE_VERSCHLUESSELUNG.md`.
+- **Durchstich (2026-11-23):**
+  - Tests auf dem Entwicklungsrechner: Transaktionen, Rollback, erneutes Öffnen und Hintergrund-Isolate funktionieren.
+  - Android-Build mit API 24 als Mindeststufe der nativen Bibliothek; Release-APK mit `libsqlite3.so` für arm64-v8a, armeabi-v7a und x86_64.
+  - SQLite3MultipleCiphers über Build-Hooks (`source: sqlite3mc`): Host-Test und Android-Build erfolgreich; eine bestehende Klartext-Datenbank ließ sich mit `PRAGMA rekey` verschlüsseln und war danach ohne Schlüssel unlesbar.
+  - **Nicht geprüft:** iOS-Build (kein Mac verfügbar) und Lauf auf einem echten Android-Gerät (kein Gerät/Emulator).
+- **Ausdrücklich:** Das eingebundene `sqlite3` ist **nicht verschlüsselt.** Ein `PRAGMA key` würde ignoriert. Deshalb bricht das Öffnen ab, wenn ein Schlüssel geliefert wird, die eingebundene Variante aber nicht verschlüsseln kann (`EncryptionUnavailableException`). Eine spätere Verschlüsselung braucht die Variante SQLite3MultipleCiphers, eine Schlüsselverwaltung (Implementierung von `DatabaseKeyProvider`, getrennt vom Repository) und eine geprüfte Migration bestehender Daten (`PRAGMA rekey`, mit Sicherung und Test).
+
+---
+
+## ADR-019: Gerätesicherung und Weitergabe der Reflexionsdaten (P8)
+
+**Status:** Entschieden (2026-11-22) durch den Product Owner. Grundlage: `docs/technik/ENTSCHEIDUNGSVORLAGE_P8_BACKUP.md`.
+
+**Kontext:** Android und iOS sichern App-Daten standardmäßig in der Cloud des Nutzers bei Google bzw. Apple. Die App setzt dazu bisher keine Regeln. Reflexionsdaten sind sensibel (Art. 9 DSGVO); Free ist lokal (ADR-011).
+
+**Entscheidung:**
+- **Grundsatz:** Reflexionsdaten verlassen das Gerät nur Ende-zu-Ende verschlüsselt oder nach ausdrücklicher Entscheidung des Nutzers. Keine unbemerkte, intransparente Cloud-Sicherung.
+- **Android:** Cloud-Sicherung der Reflexionsdaten nur, wenn sie Ende-zu-Ende verschlüsselt ist (Displaysperre). Nachweis durch Tests auf Geräten; ohne zuverlässigen Nachweis werden sie von der Cloud-Sicherung ausgeschlossen. Der direkte Gerätewechsel bleibt nach Möglichkeit erlaubt.
+- **iOS:** Reflexionsdaten werden von iCloud- und Computer-Sicherungen ausgeschlossen.
+- Die Regeln gelten für die Reflexionsdatenbank und für die bisherigen SharedPreferences-Daten.
+- **Export und Import** werden vorgezogen und sind spätestens vor der ersten öffentlichen iOS-Veröffentlichung verfügbar: vollständig, versioniert, mit Integritätsprüfung.
+- **Transparenz:** Die App erklärt verständlich, wo die Daten liegen, welche Sicherungen stattfinden und was bei Geräteverlust oder Gerätewechsel passiert. Die Datenschutzhinweise werden vor Veröffentlichung rechtlich geprüft.
+
+**Verworfene Alternativen:** Status quo (unbemerkte Cloud-Sicherung); vollständiger Ausschluss auch des Gerätewechsels (unzumutbarer Datenverlust).
+
+**Abhängigkeiten:** ADR-011, ADR-017, ADR-018; lokale Verschlüsselung (offen, Empfehlung vorgelegt).
+
+**Exit-Strategie:** Die Regeln liegen in Plattform-Konfigurationsdateien und lassen sich mit einem App-Update ändern. Ein Export macht die Daten unabhängig von den Sicherungswegen der Plattform.
+
+**Lokale Verschlüsselung (L1, L3, freigegeben 2026-11-23):** In der internen Entwicklungsphase wird die Datenbank nicht in der App verschlüsselt; die Architektur ist verschlüsselungsfähig (ADR-018, Status-Update). **Prüfpunkt: Die lokale Verschlüsselung wird spätestens vor der ersten öffentlichen Veröffentlichung verbindlich entschieden.** Werden die Daten früher mit echten Nutzerdaten verwendet, ist eine frühere Neubewertung nötig.
+
+**Umsetzungsstand (S3, 2026-11-23):**
+- Android: Regeldateien `data_extraction_rules.xml` (ab Android 12) und `backup_rules.xml` (bis Android 11) schließen den Ordner `reflection/` und die bisherigen SharedPreferences von der Cloud-Sicherung aus. Das ist **vorläufig Lösung C**, weil die Ende-zu-Ende-Bedingung von Lösung B noch nicht auf Geräten nachgewiesen ist. Der Gerätewechsel bleibt ab Android 12 erlaubt; bis Android 11 gelten dieselben Regeln auch für den Gerätewechsel.
+- **Ausdrücklich keine endgültige Produktentscheidung (Freigabe S3, 2026-11-23):** Dass unter Android 7–11 der Gerätewechsel die Reflexionsdaten nicht überträgt, weicht vom Ziel ab, den Gerätewechsel zu erhalten. Der Zustand ist **nur für die interne Testphase** akzeptiert. **Vor einer öffentlichen Veröffentlichung** muss eine zuverlässige Datenübertragung bereitstehen, entweder nachgewiesene Lösung B oder vollständiger Export/Import mit Oberfläche.
+- iOS: Ausschluss über `isExcludedFromBackup` (Methodenkanal im `AppDelegate`), nach jedem Öffnen erneut gesetzt. Noch nicht auf einem Gerät gebaut oder geprüft.
+
+**Offene Punkte:** Gerätetests Android (Ende-zu-Ende-Bedingung für Lösung B) und iOS (Build, Ausschluss, Verhalten beim direkten Umzug); Text der Hinweise; rechtliche Prüfung.
 
 ---
 

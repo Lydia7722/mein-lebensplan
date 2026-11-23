@@ -19,6 +19,7 @@ class SharedPreferencesLocalStateRepository implements LocalStateRepository {
   static const _wishKey = 'local_state.compass_wish';
   static const _interestedPathsKey = 'local_state.interested_paths';
   static const _observationsKey = 'local_state.observations';
+  static const _resetPendingKey = 'local_state.reset_pending';
 
   @override
   Future<OnboardingState> loadOnboarding() async {
@@ -85,6 +86,32 @@ class SharedPreferencesLocalStateRepository implements LocalStateRepository {
       );
     } catch (_) {
       return null;
+    }
+  }
+
+  @override
+  Future<void> clearAll() async {
+    for (final key in [
+      _valueKey,
+      _needKey,
+      _wishKey,
+      _interestedPathsKey,
+      _observationsKey,
+    ]) {
+      await _prefs.remove(key);
+    }
+  }
+
+  @override
+  Future<bool> isResetPending() async =>
+      _prefs.getBool(_resetPendingKey) ?? false;
+
+  @override
+  Future<void> setResetPending(bool pending) async {
+    if (pending) {
+      await _prefs.setBool(_resetPendingKey, true);
+    } else {
+      await _prefs.remove(_resetPendingKey);
     }
   }
 

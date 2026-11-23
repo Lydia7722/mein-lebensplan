@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sicherungsregeln ab Android 12 (ADR-019, P8).
+
+  Stand: Lösung C (Rückfall), bis die Ende-zu-Ende-Bedingung von Lösung B auf
+  Geräten nachgewiesen ist. Die Reflexionsdaten (Ordner reflection/ und die
+  bisherigen SharedPreferences) werden NICHT in die Cloud-Sicherung
+  aufgenommen. Der direkte Gerätewechsel bleibt erlaubt: Ohne Abschnitt
+  device-transfer überträgt Android alle Daten (Android-Doku, Auto Backup).
+
+  Lösung B würde den Abschnitt cloud-backup so ersetzen (vor Aktivierung auf
+  Geräten mit "adb shell bmgr" prüfen):
+    <cloud-backup disableIfNoEncryptionCapabilities="true"> … </cloud-backup>
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="reflection/" />
+        <exclude domain="sharedpref" path="FlutterSharedPreferences.xml" />
+    </cloud-backup>
+</data-extraction-rules>

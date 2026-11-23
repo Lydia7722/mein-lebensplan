@@ -49,7 +49,7 @@ Verbindliche Konsequenzen:
 │   Repository Layer (Interfaces)                           │
 │                     │                                      │
 │   Lokale Implementierungen                                │
-│   ├─ lokale Datenhaltung (heute: SharedPreferences)       │
+│   ├─ lokale Datenhaltung (SQLite + SharedPreferences)     │
 │   ├─ redaktionelle Inhalte (in der App gebündelt)         │
 │   ├─ Hilfehinweise (fest, offline)                        │
 │   └─ lokale Erinnerungen (geplant, optional)              │
@@ -92,7 +92,7 @@ Der Flutter-Client hat **niemals** direkten Zugriff auf den KI-Modellanbieter od
 |---|---|---|---|
 | Frontend | Flutter (Dart) | Free + Plus | entschieden (ADR-001) |
 | State Management | Riverpod | Free + Plus | entschieden (ADR-004) |
-| Lokale Datenhaltung | heute `shared_preferences`; für das Reflexionsmodell ggf. strukturierte lokale Datenbank | Free + Plus | **offen** (ADR-011) |
+| Lokale Datenhaltung | SQLite über `sqlite3` für Reflexionsdaten; `shared_preferences` für bisherige Daten und Einstellungen | Free + Plus | **entschieden** (ADR-018, ADR-019) |
 | Lokale Erinnerungen | Paket für lokale Benachrichtigungen | Free + Plus | **offen**, neue Abhängigkeit, Freigabe nötig (ADR-015) |
 | Backend/BaaS | Supabase (Region EU/Frankfurt) | nur Plus | entschieden (ADR-002), Geltungsbereich eingeschränkt (ADR-011) |
 | Datenbank (Cloud) | PostgreSQL via Supabase, RLS | nur Plus | entschieden (ADR-003) |
@@ -175,9 +175,10 @@ Der Code ist modular, testbar, wartbar, dokumentiert, type-safe, möglichst weni
 
 - Alle Nutzerdaten liegen **ausschließlich auf dem Gerät.**
 - Heute über `SharedPreferencesLocalStateRepository` (Onboarding-Antworten, markierte Wege, Beobachtungen).
-- Für das Reflexionsmodell (Einträge pro Lebensbereich × Perspektive, Erkenntnisse mit Status und Datum, Experimente) ist voraussichtlich eine **strukturierte lokale Datenhaltung** nötig. Die Technologie ist **offen** (ADR-011); eine neue Abhängigkeit braucht Freigabe.
-- **Schutz auf dem Gerät:** Ob lokale Daten zusätzlich verschlüsselt werden (über den Schutz des Betriebssystems hinaus), ist **offen.**
-- **Datenverlust:** Ohne Konto gibt es kein Cloud-Backup. Nutzer werden darauf hingewiesen; der Datenexport (Format **offen**) ist die Sicherungsmöglichkeit in Free.
+- **Reflexionsdaten (seit S3):** SQLite über das Paket `sqlite3` (ADR-018) in `<App-Support>/reflection/reflection.db`, Zugriff ausschließlich über `ReflectionRepository` (`lib/data/repositories/`). Alle Datenbankzugriffe laufen in einem eigenen Isolate (`DatabaseWorker`), Transaktionen für zusammengehörige Änderungen, Schema-Version über `PRAGMA user_version`, Integritätsprüfung beim Öffnen (beschädigte Dateien werden beiseitegelegt, nicht gelöscht).
+- **Schutz auf dem Gerät:** In der internen Entwicklungsphase **keine App-Verschlüsselung** (L1); Schutz durch die Verschlüsselung des Betriebssystems. Das eingebundene `sqlite3` ist **nicht verschlüsselt.** Verschlüsselung ist vorbereitet: SQLite3MultipleCiphers über Build-Hooks, Schlüssel über `DatabaseKeyProvider` (getrennt vom Repository), Migration bestehender Daten mit `PRAGMA rekey`. **Verbindliche Entscheidung spätestens vor der ersten öffentlichen Veröffentlichung** (ADR-019, L3).
+- **Sicherungen (ADR-019):** Android – Reflexionsdaten nicht in der Cloud-Sicherung (Rückfall C, bis Lösung B auf Geräten nachgewiesen ist), Gerätewechsel erlaubt; iOS – von iCloud- und Computer-Sicherungen ausgeschlossen.
+- **Datenverlust und Export:** Export und Import (versioniert, CRC-32-Prüfsumme, vollständig) sind in der Datenschicht vorhanden (`exportAll`/`importAll`); die Oberfläche folgt vor der ersten iOS-Veröffentlichung.
 - **Versionierung der lokalen Daten:** Schema-Migrationen müssen bei App-Updates ohne Datenverlust möglich sein.
 
 ### 6.2 Plus: Cloud (Supabase)
