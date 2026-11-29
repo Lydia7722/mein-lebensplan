@@ -19,6 +19,7 @@ import '../../reflection/engine/reactions.dart';
 import '../../reflection/engine/state.dart';
 import '../../reflection/insights/candidates.dart';
 import '../../reflection/model/catalog.dart';
+import '../possibilities/experiment.dart';
 import 'insight_presentation.dart';
 import 'reflection_providers.dart';
 
@@ -33,6 +34,7 @@ final class ReflectionViewState {
     this.errorMessage,
     this.ownInsightSaved = false,
     this.savedInsights = const [],
+    this.nextStep,
   });
 
   final bool loading;
@@ -51,6 +53,9 @@ final class ReflectionViewState {
   /// In dieser Sitzung festgehaltene Erkenntnisse (für die Zusammenfassung).
   final List<String> savedInsights;
 
+  /// In dieser Sitzung geplantes Experiment (kleiner nächster Schritt, U2).
+  final String? nextStep;
+
   bool get isIdle => session == null && !loading;
 
   /// Schutzmodus aktiv; der Nutzer entscheidet über das Speichern.
@@ -67,6 +72,7 @@ final class ReflectionViewState {
     bool clearError = false,
     bool? ownInsightSaved,
     List<String>? savedInsights,
+    String? nextStep,
   }) => ReflectionViewState(
     loading: loading ?? this.loading,
     sessionId: sessionId ?? this.sessionId,
@@ -76,6 +82,7 @@ final class ReflectionViewState {
     errorMessage: clearError ? null : errorMessage ?? this.errorMessage,
     ownInsightSaved: ownInsightSaved ?? this.ownInsightSaved,
     savedInsights: savedInsights ?? this.savedInsights,
+    nextStep: nextStep ?? this.nextStep,
   );
 }
 
@@ -296,6 +303,43 @@ final class ReflectionController extends Notifier<ReflectionViewState> {
       FlowFinished(
         status == null ? FlowOutcome.rejected : FlowOutcome.completed,
       ),
+    );
+  }
+
+  /// Beendet den Möglichkeitenablauf (MÖ §2.2, §5). [experiment] wird
+  /// gespeichert und erscheint als kleiner nächster Schritt in der
+  /// Zusammenfassung (U2). [enough] = „Die Erkenntnis reicht mir“ (gilt als
+  /// abgelehnt, NF §9.6); sonst endet der Ablauf regulär (W5).
+  Future<void> finishPossibilities({
+    Experiment? experiment,
+    bool enough = false,
+  }) async {
+    if (experiment != null) {
+      final withSession = Experiment(
+        id: experiment.id,
+        what: experiment.what,
+        start: experiment.start,
+        end: experiment.end,
+        area: experiment.area ?? state.session?.thread?.area,
+        direction: experiment.direction,
+        ifThen: experiment.ifThen,
+        watchFor: experiment.watchFor,
+        success: experiment.success,
+        obstaclePlan: experiment.obstaclePlan,
+        sessionId: state.sessionId,
+        ideaId: experiment.ideaId,
+      );
+      state = state.copyWith(nextStep: experiment.what);
+      if (state.persistenceAvailable) {
+        try {
+          await _repo.saveExperiment(withSession.toStored(DateTime.now()));
+        } catch (_) {
+          state = state.copyWith(persistenceAvailable: false);
+        }
+      }
+    }
+    await send(
+      FlowFinished(enough ? FlowOutcome.rejected : FlowOutcome.completed),
     );
   }
 

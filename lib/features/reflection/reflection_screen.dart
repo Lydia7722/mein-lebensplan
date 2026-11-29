@@ -14,6 +14,7 @@ import '../../reflection/model/catalog.dart';
 import '../../reflection/model/free_text.dart';
 import '../../reflection/model/vocabulary.dart';
 import '../help/help_screen.dart';
+import '../possibilities/possibilities_flow_view.dart';
 import 'insight_flow_view.dart';
 import 'reflection_controller.dart';
 import 'reflection_providers.dart';
@@ -144,6 +145,11 @@ class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
                       InsightFlowView(
                         key: ValueKey(insightKey),
                         insightKey: insightKey,
+                        catalog: catalog,
+                        session: view.session!,
+                      ),
+                    FlowStep(kind: FlowKind.possibilities) =>
+                      PossibilitiesFlowView(
                         catalog: catalog,
                         session: view.session!,
                       ),
@@ -510,6 +516,7 @@ class _ClosedView extends ConsumerWidget {
       catalog,
       session,
       insights: view.savedInsights,
+      nextStep: view.nextStep,
     );
 
     return ListView(

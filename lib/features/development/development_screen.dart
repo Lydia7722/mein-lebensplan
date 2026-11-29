@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/router/main_bottom_navigation.dart';
 import '../help/help_screen.dart';
+import 'reflection_development_section.dart';
 import '../../core/widgets/pro_teaser.dart';
 import '../paths/paths_state.dart';
 import 'development_state.dart';
@@ -101,6 +102,7 @@ class _DevelopmentScreenState extends ConsumerState<DevelopmentScreen> {
                 style: textTheme.bodyLarge,
               ),
               const SizedBox(height: 32),
+              const ReflectionDevelopmentSection(),
               if (interestedPaths.isNotEmpty) ...[
                 Text(
                   'Wege, die dich interessiert haben',

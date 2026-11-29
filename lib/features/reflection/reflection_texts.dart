@@ -116,7 +116,7 @@ abstract final class ReflectionTexts {
 
   /// Angebote, deren Ablauf noch nicht umgesetzt ist (S6, S7).
   static bool isAvailable(OfferOption o) => switch (o.kind) {
-    OfferKind.possibilities || OfferKind.helpOrientation => false,
+    OfferKind.helpOrientation => false,
     _ => true,
   };
 }

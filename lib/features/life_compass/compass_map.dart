@@ -24,12 +24,14 @@ final class CompassData {
     required this.answers,
     required this.insights,
     required this.sessions,
+    this.experiments = const [],
   });
 
   final Catalog catalog;
   final List<StoredAnswer> answers;
   final List<StoredInsight> insights;
   final List<StoredSession> sessions;
+  final List<StoredExperiment> experiments;
 
   bool get isEmpty => answers.isEmpty && insights.isEmpty;
 }
@@ -43,6 +45,7 @@ final compassDataProvider = FutureProvider<CompassData>((ref) async {
       answers: await repo.answers(),
       insights: await repo.insights(),
       sessions: await repo.closedSessions(),
+      experiments: await repo.experiments(),
     );
   } catch (_) {
     return CompassData(
@@ -361,6 +364,7 @@ class _SessionCard extends StatelessWidget {
       session,
       data.answers,
       data.insights,
+      experiments: data.experiments,
     );
     if (summary.isEmpty) return const SizedBox.shrink();
     return Card(

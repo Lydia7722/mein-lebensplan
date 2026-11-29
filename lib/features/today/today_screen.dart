@@ -7,6 +7,7 @@ import '../help/help_screen.dart';
 import '../development/development_state.dart';
 import '../onboarding/onboarding_state.dart';
 import '../paths/paths_state.dart';
+import '../possibilities/experiment_evaluation_screen.dart';
 import '../reflection/reflection_controller.dart';
 import '../reflection/reflection_texts.dart';
 
@@ -149,7 +150,33 @@ class _ReflectionEntry extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final open = ref.watch(openReflectionSessionProvider).value;
+    final due = ref.watch(dueExperimentProvider).value;
     final textTheme = Theme.of(context).textTheme;
+    // Reihenfolge nach NF §14: fällige Auswertung vor pausierter Sitzung.
+    if (due != null) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Wie ist dein Versuch „${due.what}“ gelaufen?',
+            style: textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          FilledButton(
+            onPressed: () async {
+              await context.push('/experiment/${due.id}');
+              ref.invalidate(experimentsProvider);
+            },
+            child: const Text('Kurz zurückschauen'),
+          ),
+          const SizedBox(height: 16),
+          OutlinedButton(
+            onPressed: () => _open(context, ref, 'entry=open'),
+            child: const Text(ReflectionTexts.openEntry),
+          ),
+        ],
+      );
+    }
     if (open != null) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,

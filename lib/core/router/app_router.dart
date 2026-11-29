@@ -9,6 +9,7 @@ import '../../features/onboarding/onboarding_questions_screen.dart';
 import '../../features/onboarding/onboarding_result_screen.dart';
 import '../../features/onboarding/onboarding_state.dart';
 import '../../features/onboarding/onboarding_welcome_screen.dart';
+import '../../features/possibilities/experiment_evaluation_screen.dart';
 import '../../features/paths/path_detail_screen.dart';
 import '../../features/paths/paths_screen.dart';
 import '../../features/profile/profile_screen.dart';
@@ -81,6 +82,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         },
       ),
       GoRoute(path: '/help', builder: (context, state) => const HelpScreen()),
+      GoRoute(
+        path: '/experiment/:id',
+        builder: (context, state) => ExperimentEvaluationScreen(
+          experimentId: state.pathParameters['id']!,
+        ),
+      ),
       GoRoute(
         path: '/sign-in',
         builder: (context, state) => const SignInScreen(),

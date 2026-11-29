@@ -2,7 +2,10 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/reflection/stored_models.dart';
 import '../../data/repositories/local_state_repository.dart';
+import '../../data/repositories/reflection_repository.dart';
+import '../../reflection/model/vocabulary.dart';
 import '../onboarding/onboarding_state.dart';
 
 /// Eine konkrete Erkundungsmöglichkeit innerhalb eines Wegs — bewusst mit
@@ -808,15 +811,19 @@ int _matchScore(PathArchetype archetype, OnboardingState state) {
 /// Abschnitt 9), nur nicht mehr 1:1 aus einer einzelnen Antwort abgeleitet.
 final pathsProvider = Provider<List<PathArchetype>>((ref) {
   final state = ref.watch(onboardingProvider);
-  if (state.value == null && state.need == null && state.wish == null) {
+  final categories = ref.watch(reflectionCategoriesProvider).value ?? const {};
+  if (state.value == null &&
+      state.need == null &&
+      state.wish == null &&
+      categories.isEmpty) {
     return const [];
   }
 
+  int score(PathArchetype a) =>
+      _matchScore(a, state) + pathCategoryMatches(a, categories).length;
   final ranked = List<int>.generate(_archetypes.length, (i) => i)
     ..sort((a, b) {
-      final scoreDiff =
-          _matchScore(_archetypes[b], state) -
-          _matchScore(_archetypes[a], state);
+      final scoreDiff = score(_archetypes[b]) - score(_archetypes[a]);
       return scoreDiff != 0 ? scoreDiff : a.compareTo(b);
     });
 
@@ -859,3 +866,64 @@ final interestedPathsProvider =
     NotifierProvider<InterestedPathsNotifier, Set<String>>(
       InterestedPathsNotifier.new,
     );
+
+/// Bedürfnis- und Wertekategorien aus den gespeicherten Reflexionsantworten
+/// (S6, MÖ §7). Nur ausdrücklich gewählte Optionen, kein Freitext.
+final reflectionCategoriesProvider = FutureProvider<Set<String>>((ref) async {
+  try {
+    final answers = await ref.watch(reflectionRepositoryProvider).answers();
+    return {
+      for (final a in answers)
+        if (a.status == StoredAnswerStatus.named) ...a.categories,
+    };
+  } catch (_) {
+    return const {};
+  }
+});
+
+/// Brücke von den Merkmalen der bisherigen Wege (Onboarding-Begriffe) zu den
+/// Kategorien des Reflexionsmodells [TE]. Ableitung der Wege aus dem Modell
+/// bleibt offen (O13).
+const Map<String, List<String>> _wertCategories = {
+  'Freiheit': ['value:freedom'],
+  'Sicherheit': ['value:security'],
+  'Nähe zu anderen': ['value:care'],
+  'Wachstum': ['value:growth'],
+  'Ruhe': ['value:calm'],
+  'Wirkung': ['value:meaning', 'value:influence'],
+};
+
+const Map<String, List<String>> _beduerfnisCategories = {
+  'Sicherheit': ['need:security'],
+  'Freiraum': ['need:autonomy', 'need:freedom'],
+  'Ruhe': ['need:rest'],
+  'Nähe': ['need:connectedness'],
+  'Herausforderung': ['need:competence', 'need:freedom'],
+  'Sinn': ['need:meaning'],
+};
+
+/// Kategorien, über die ein Weg zu den genannten Angaben passt.
+Set<String> pathCategoryMatches(PathArchetype a, Set<String> categories) => {
+  for (final w in a.werte)
+    for (final c in _wertCategories[w] ?? const <String>[])
+      if (categories.contains(c)) c,
+  for (final b in a.beduerfnisse)
+    for (final c in _beduerfnisCategories[b] ?? const <String>[])
+      if (categories.contains(c)) c,
+};
+
+/// Sichtbarer Bezug je Weg („passt zu: …“, MÖ §7).
+final pathRelationsProvider = Provider<Map<String, List<String>>>((ref) {
+  final categories = ref.watch(reflectionCategoriesProvider).value ?? const {};
+  String label(String c) {
+    final code = c.substring(c.indexOf(':') + 1);
+    return c.startsWith('need:')
+        ? NeedCategory.fromCode(code).label
+        : ValueCategory.fromCode(code).label;
+  }
+
+  return {
+    for (final a in _archetypes)
+      a.id: [for (final c in pathCategoryMatches(a, categories)) label(c)],
+  };
+});

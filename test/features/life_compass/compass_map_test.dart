@@ -85,6 +85,9 @@ final class _Fake implements ReflectionRepository {
   Future<void> reconfirmInsight(String id) async => reconfirmed.add(id);
 
   @override
+  Future<List<StoredExperiment>> experiments() async => const [];
+
+  @override
   dynamic noSuchMethod(Invocation invocation) =>
       throw UnimplementedError(invocation.memberName.toString());
 }

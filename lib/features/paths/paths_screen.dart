@@ -19,6 +19,7 @@ class PathsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final paths = ref.watch(pathsProvider);
+    final relations = ref.watch(pathRelationsProvider);
     final interested = ref.watch(interestedPathsProvider);
     final textTheme = Theme.of(context).textTheme;
 
@@ -44,6 +45,7 @@ class PathsScreen extends ConsumerWidget {
                   child: _PathListItem(
                     path: path,
                     interested: interested.contains(path.id),
+                    relations: relations[path.id] ?? const [],
                     onTap: () => context.push('/paths/${path.id}'),
                   ),
                 ),
@@ -71,10 +73,14 @@ class _PathListItem extends StatelessWidget {
     required this.path,
     required this.interested,
     required this.onTap,
+    this.relations = const [],
   });
 
   final PathArchetype path;
   final bool interested;
+
+  /// Sichtbarer Bezug zu genannten Bedürfnissen und Werten (MÖ §7).
+  final List<String> relations;
   final VoidCallback onTap;
 
   @override
@@ -96,6 +102,13 @@ class _PathListItem extends StatelessWidget {
                   Text(path.title, style: textTheme.headlineSmall),
                   const SizedBox(height: 4),
                   Text(path.teaser, style: textTheme.bodyMedium),
+                  if (relations.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      'passt zu: ${relations.join(', ')}',
+                      style: textTheme.bodySmall,
+                    ),
+                  ],
                 ],
               ),
             ),

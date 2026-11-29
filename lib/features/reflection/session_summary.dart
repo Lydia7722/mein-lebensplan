@@ -69,8 +69,9 @@ final class SessionSummary {
     Catalog catalog,
     StoredSession session,
     List<StoredAnswer> answers,
-    List<StoredInsight> insights,
-  ) {
+    List<StoredInsight> insights, {
+    List<StoredExperiment> experiments = const [],
+  }) {
     final b = _Builder(catalog);
     final areas = <String>[];
     for (final a in answers) {
@@ -87,6 +88,11 @@ final class SessionSummary {
           if (i.sessionId == session.id && i.status != InsightStatus.rejected)
             i.text,
       ],
+      nextStep: experiments
+          .where((e) => e.data['sessionId'] == session.id)
+          .map((e) => e.data['what'] as String?)
+          .nonNulls
+          .firstOrNull,
     );
   }
 }
