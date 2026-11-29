@@ -10,11 +10,14 @@ import 'package:mein_lebensplan/content/catalog_loader.dart';
 import 'package:mein_lebensplan/data/reflection/session_condenser.dart';
 import 'package:mein_lebensplan/data/reflection/stored_models.dart';
 import 'package:mein_lebensplan/data/repositories/reflection_repository.dart';
+import 'package:mein_lebensplan/features/help_flows/help_flow_definitions.dart';
+import 'package:mein_lebensplan/features/help_flows/help_flow_view.dart';
 import 'package:mein_lebensplan/features/reflection/reflection_providers.dart';
 import 'package:mein_lebensplan/features/reflection/reflection_texts.dart';
 import 'package:mein_lebensplan/main.dart';
 import 'package:mein_lebensplan/reflection/engine/inputs.dart';
 import 'package:mein_lebensplan/reflection/engine/state.dart';
+import 'package:mein_lebensplan/reflection/model/vocabulary.dart';
 
 /// Repository im Arbeitsspeicher (Widget-Tests ohne Datenbank-Isolate).
 final class _MemoryRepository implements ReflectionRepository {
@@ -56,6 +59,12 @@ final class _MemoryRepository implements ReflectionRepository {
 
   @override
   Future<PriorKnowledge> loadPriorKnowledge() async => PriorKnowledge.empty;
+
+  final savedInsights = <StoredInsight>[];
+
+  @override
+  Future<void> saveInsight(StoredInsight insight) async =>
+      savedInsights.add(insight);
 
   @override
   dynamic noSuchMethod(Invocation invocation) =>
@@ -130,11 +139,12 @@ void main() {
     expect(find.text(ReflectionTexts.skip), findsOneWidget);
     expect(find.byType(LinearProgressIndicator), findsNothing);
     expect(find.textContaining('Frage 1 von'), findsNothing);
-    // A6 startet eine Hilfeführung (S7) und ist noch nicht wählbar.
+    // A6 startet Hilfeführung 13.6 und ist seit S7 wählbar.
     expect(
-      find.textContaining('Ich möchte etwas ändern, weiß aber nicht wie ('),
+      find.text('Ich möchte etwas ändern, weiß aber nicht wie'),
       findsOneWidget,
     );
+    expect(find.textContaining(ReflectionTexts.comingLater), findsNothing);
     expect(repo.inputs.values.single, hasLength(1));
   });
 
@@ -199,5 +209,100 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(ReflectionTexts.closedCalm), findsOneWidget);
     expect(find.text(ReflectionTexts.help), findsWidgets);
+  });
+
+  group('Hilfeführungen (S7, NF §13)', () {
+    Future<void> tapText(WidgetTester tester, String text) async {
+      await tester.ensureVisible(find.text(text).first);
+      await tester.tap(find.text(text).first);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('13.3 über „Ich weiß es noch nicht → Hilfe zur Orientierung“: '
+        'eigene Worte festhalten, danach Angebot (W9)', (tester) async {
+      final repo = await pumpApp(tester, '/reflection?entry=direct');
+      await tester.tap(find.text('Arbeit & Beruf'));
+      await tester.pump();
+      await tapText(tester, ReflectionTexts.next);
+      await tester.tap(find.text('Ich bin berufstätig und insgesamt stabil.'));
+      await tester.pump();
+      await tapText(tester, ReflectionTexts.next);
+      // Bis zur Richtungsfrage über „Andere Richtung wählen“.
+      await tester.tap(
+        find.text('Mehr Klarheit über Aufgaben und Erwartungen'),
+      );
+      await tester.pump();
+      await tapText(tester, ReflectionTexts.next);
+      await tapText(tester, ReflectionTexts.otherDirection);
+      await tapText(tester, Perspective.direction.label);
+      await tapText(tester, ReflectionTexts.dontKnow);
+      await tapText(tester, ReflectionTexts.helpOrientation);
+
+      expect(find.text(helpFlows['13.3']!.title), findsOneWidget);
+      await tapText(tester, HelpFlowTexts.next);
+      await tapText(tester, 'über Energie');
+      expect(
+        find.text('Wann hast du dich zuletzt lebendig gefühlt?'),
+        findsOneWidget,
+      );
+      await tester.enterText(find.byType(TextField), 'Beim Gärtnern');
+      await tapText(tester, HelpFlowTexts.next);
+      // Endpunkt: eigene Worte (vorbelegt), Erkundungsexperiment, weiter.
+      expect(find.text(HelpFlowTexts.keepWords), findsWidgets);
+      await tester.tap(
+        find.widgetWithText(FilledButton, HelpFlowTexts.keepWords),
+      );
+      await tester.pumpAndSettle();
+      expect(repo.savedInsights.single.text, 'Beim Gärtnern');
+      expect(find.text('Wie möchtest du weitermachen?'), findsOneWidget);
+      final log = repo.inputs.values.single;
+      expect(log.last, isA<FlowFinished>());
+      // Keine Freitexte der Hilfeführung im Eingabeprotokoll.
+      expect(
+        log.whereType<AnswerGiven>().where((a) => a.freeText != null),
+        isEmpty,
+      );
+    });
+
+    testWidgets('„Ich komme nicht weiter“: freie Auswahl, 13.6 endet im '
+        'Experiment-Format', (tester) async {
+      await pumpApp(tester, '/reflection?entry=direct');
+      await tester.tap(find.byTooltip('Weitere Möglichkeiten'));
+      await tester.pumpAndSettle();
+      await tapText(tester, ReflectionTexts.stuck);
+      expect(find.text(HelpFlowTexts.chooseTitle), findsOneWidget);
+      for (final f in helpFlows.values) {
+        expect(find.text(f.title), findsOneWidget);
+      }
+      expect(find.text(helpFlowCloseTitle), findsOneWidget);
+      await tapText(tester, helpFlows['13.6']!.title);
+      for (var i = 0; i < 2; i++) {
+        await tapText(tester, HelpFlowTexts.skip);
+      }
+      await tester.enterText(find.byType(TextField), 'Abends 10 Minuten lesen');
+      await tapText(tester, HelpFlowTexts.next);
+      await tapText(tester, HelpFlowTexts.skip);
+      await tapText(
+        tester,
+        '${HelpFlowTexts.tryLittle} – ${HelpFlowTexts.tryLittleHint}',
+      );
+      expect(find.text('Ein kleiner Versuch'), findsOneWidget);
+      expect(find.text('Abends 10 Minuten lesen'), findsOneWidget);
+    });
+
+    testWidgets('13.1: ohne Bereichswahl ruhiger Satz, dann Angebot', (
+      tester,
+    ) async {
+      await pumpApp(tester, '/reflection?entry=open');
+      await tapText(tester, ReflectionTexts.dontKnow);
+      await tapText(tester, ReflectionTexts.helpOrientation);
+      expect(find.text(helpFlows['13.1']!.title), findsOneWidget);
+      await tapText(tester, HelpFlowTexts.next);
+      await tapText(tester, 'mit einem Gefühl');
+      await tapText(tester, HelpFlowTexts.noArea);
+      expect(find.text(helpFlows['13.1']!.closingText!), findsOneWidget);
+      await tapText(tester, HelpFlowTexts.next);
+      expect(find.byType(HelpFlowView), findsNothing);
+    });
   });
 }

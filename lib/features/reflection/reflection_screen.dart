@@ -14,6 +14,7 @@ import '../../reflection/model/catalog.dart';
 import '../../reflection/model/free_text.dart';
 import '../../reflection/model/vocabulary.dart';
 import '../help/help_screen.dart';
+import '../help_flows/help_flow_view.dart';
 import '../possibilities/possibilities_flow_view.dart';
 import 'insight_flow_view.dart';
 import 'reflection_controller.dart';
@@ -99,12 +100,8 @@ class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
                 onSelected: (kind) => controller.send(Control(kind)),
                 itemBuilder: (context) => const [
                   PopupMenuItem(
-                    enabled: false,
                     value: ControlKind.stuck,
-                    child: ListTile(
-                      title: Text(ReflectionTexts.stuck),
-                      subtitle: Text(ReflectionTexts.comingLater),
-                    ),
+                    child: Text(ReflectionTexts.stuck),
                   ),
                   PopupMenuItem(
                     value: ControlKind.pause,
@@ -150,6 +147,15 @@ class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
                       ),
                     FlowStep(kind: FlowKind.possibilities) =>
                       PossibilitiesFlowView(
+                        catalog: catalog,
+                        session: view.session!,
+                      ),
+                    FlowStep(kind: FlowKind.help, :final helpFlowId) =>
+                      HelpFlowView(
+                        key: ValueKey(
+                          'help-$helpFlowId-${view.session?.helpFlowsCompleted}',
+                        ),
+                        helpFlowId: helpFlowId,
                         catalog: catalog,
                         session: view.session!,
                       ),
@@ -214,10 +220,8 @@ class _QuestionViewState extends ConsumerState<_QuestionView> {
     return text;
   }
 
-  /// Optionen, deren Ablauf erst später kommt (A6 startet Hilfeführung 13.6).
-  bool _availableInS4(AnswerOption o) =>
-      o.selectsConcern != Concern.a6Change &&
-      (o.selectsConcern?.enabled ?? true);
+  /// Optionen, deren Ablauf erst später kommt.
+  bool _availableInS4(AnswerOption o) => o.selectsConcern?.enabled ?? true;
 
   void _toggle(AnswerOption option) {
     setState(() {
@@ -340,10 +344,9 @@ class _QuestionViewState extends ConsumerState<_QuestionView> {
               title: const Text(ReflectionTexts.leaveOpen),
               onTap: () => Navigator.pop(context, ControlKind.leaveOpen),
             ),
-            const ListTile(
-              enabled: false,
-              title: Text(ReflectionTexts.helpOrientation),
-              subtitle: Text(ReflectionTexts.comingLater),
+            ListTile(
+              title: const Text(ReflectionTexts.helpOrientation),
+              onTap: () => Navigator.pop(context, ControlKind.helpOrientation),
             ),
           ],
         ),

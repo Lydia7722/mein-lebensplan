@@ -25,6 +25,7 @@ final class CompassData {
     required this.insights,
     required this.sessions,
     this.experiments = const [],
+    this.lifeSituations = const [],
   });
 
   final Catalog catalog;
@@ -32,6 +33,9 @@ final class CompassData {
   final List<StoredInsight> insights;
   final List<StoredSession> sessions;
   final List<StoredExperiment> experiments;
+
+  /// Aktive Lebenssituationen (RM §4 Nr. 3: jederzeit „nicht mehr aktuell“).
+  final List<LifeSituationEntry> lifeSituations;
 
   bool get isEmpty => answers.isEmpty && insights.isEmpty;
 }
@@ -46,6 +50,7 @@ final compassDataProvider = FutureProvider<CompassData>((ref) async {
       insights: await repo.insights(),
       sessions: await repo.closedSessions(),
       experiments: await repo.experiments(),
+      lifeSituations: await _activeSituations(repo),
     );
   } catch (_) {
     return CompassData(
@@ -75,6 +80,10 @@ abstract final class CompassTexts {
   static const discard = 'Verwerfen';
   static const sessions = 'Deine letzten Reflexionen';
   static const change = 'Antwort ändern';
+  static const situations = 'Deine Lebenssituation';
+  static const situationsHint =
+      'Du hast das genannt. Fragen dazu passen sich daran an.';
+  static const notCurrent = 'Nicht mehr aktuell';
 }
 
 class CompassMap extends ConsumerWidget {
@@ -114,6 +123,8 @@ class CompassMap extends ConsumerWidget {
           style: textTheme.bodyMedium,
         ),
         const SizedBox(height: 16),
+        if (data.lifeSituations.isNotEmpty)
+          _LifeSituations(entries: data.lifeSituations),
         for (final area in LifeArea.values) _AreaCard(area: area, data: data),
         if (themes.isNotEmpty)
           _InsightList(title: CompassTexts.themes, insights: themes),
@@ -128,6 +139,63 @@ class CompassMap extends ConsumerWidget {
             _SessionCard(session: s, data: data),
         ],
       ],
+    );
+  }
+}
+
+/// Nur aktive Lebenssituationen; ohne Datenbank keine.
+Future<List<LifeSituationEntry>> _activeSituations(
+  ReflectionRepository repo,
+) async {
+  try {
+    return [
+      for (final s in await repo.lifeSituations())
+        if (s.active) s,
+    ];
+  } catch (_) {
+    return const [];
+  }
+}
+
+/// Lebenssituationen mit „Nicht mehr aktuell“ (RM §4 Nr. 3).
+class _LifeSituations extends ConsumerWidget {
+  const _LifeSituations({required this.entries});
+
+  final List<LifeSituationEntry> entries;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final textTheme = Theme.of(context).textTheme;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(CompassTexts.situations, style: textTheme.titleMedium),
+            const SizedBox(height: 4),
+            Text(CompassTexts.situationsHint, style: textTheme.bodySmall),
+            for (final e in entries)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(e.type.label),
+                trailing: TextButton(
+                  onPressed: () async {
+                    try {
+                      await ref
+                          .read(reflectionRepositoryProvider)
+                          .setLifeSituation(e.type, active: false);
+                    } catch (_) {
+                      // Ohne Datenbank bleibt die Angabe unverändert.
+                    }
+                    ref.invalidate(compassDataProvider);
+                  },
+                  child: const Text(CompassTexts.notCurrent),
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

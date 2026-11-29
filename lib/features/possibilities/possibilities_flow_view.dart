@@ -57,10 +57,18 @@ class PossibilitiesFlowView extends ConsumerStatefulWidget {
     super.key,
     required this.catalog,
     required this.session,
+    this.startWithExperiment = false,
+    this.suggestedWhat,
   });
 
   final Catalog catalog;
   final SessionState session;
+
+  /// Hilfeführungen 13.3/13.6: direkt ins Experiment-Format (NF §13.6).
+  final bool startWithExperiment;
+
+  /// Vorbelegung „Was möchtest du ausprobieren?“ mit eigenen Worten.
+  final String? suggestedWhat;
 
   @override
   ConsumerState<PossibilitiesFlowView> createState() =>
@@ -68,10 +76,12 @@ class PossibilitiesFlowView extends ConsumerStatefulWidget {
 }
 
 class _PossibilitiesFlowViewState extends ConsumerState<PossibilitiesFlowView> {
-  _Step _step = _Step.intro;
+  late _Step _step = widget.startWithExperiment
+      ? _Step.experiment
+      : _Step.intro;
   final _entry = TextEditingController();
   final _own = TextEditingController();
-  final _what = TextEditingController();
+  late final _what = TextEditingController(text: widget.suggestedWhat);
   final _ifThen = TextEditingController();
   final _watch = TextEditingController();
   final _success = TextEditingController();

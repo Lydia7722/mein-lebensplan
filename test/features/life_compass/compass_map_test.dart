@@ -87,6 +87,26 @@ final class _Fake implements ReflectionRepository {
   @override
   Future<List<StoredExperiment>> experiments() async => const [];
 
+  final situations = <LifeSituationType, bool>{
+    LifeSituationType.retirement: true,
+  };
+
+  @override
+  Future<List<LifeSituationEntry>> lifeSituations() async => [
+    for (final e in situations.entries)
+      LifeSituationEntry(
+        type: e.key,
+        since: DateTime(2026, 11),
+        active: e.value,
+      ),
+  ];
+
+  @override
+  Future<void> setLifeSituation(
+    LifeSituationType type, {
+    required bool active,
+  }) async => situations[type] = active;
+
   @override
   dynamic noSuchMethod(Invocation invocation) =>
       throw UnimplementedError(invocation.memberName.toString());
@@ -132,5 +152,13 @@ void main() {
     await tester.tap(find.text(CompassTexts.stillValid));
     await tester.pumpAndSettle();
     expect(fake.reconfirmed, ['old']);
+
+    // Lebenssituation: jederzeit „nicht mehr aktuell“ (RM §4 Nr. 3).
+    expect(find.text(CompassTexts.situations), findsOneWidget);
+    expect(find.text(LifeSituationType.retirement.label), findsOneWidget);
+    await tester.tap(find.text(CompassTexts.notCurrent));
+    await tester.pumpAndSettle();
+    expect(fake.situations[LifeSituationType.retirement], isFalse);
+    expect(find.text(CompassTexts.situations), findsNothing);
   });
 }

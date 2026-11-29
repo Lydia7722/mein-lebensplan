@@ -19,6 +19,7 @@ import '../../reflection/engine/reactions.dart';
 import '../../reflection/engine/state.dart';
 import '../../reflection/insights/candidates.dart';
 import '../../reflection/model/catalog.dart';
+import '../../reflection/model/vocabulary.dart';
 import '../possibilities/experiment.dart';
 import 'insight_presentation.dart';
 import 'reflection_providers.dart';
@@ -341,6 +342,38 @@ final class ReflectionController extends Notifier<ReflectionViewState> {
     await send(
       FlowFinished(enough ? FlowOutcome.rejected : FlowOutcome.completed),
     );
+  }
+
+  /// Beendet eine Hilfeführung (NF §13, Endpunkt → W9). Antworten aus der
+  /// Führung werden nicht gespeichert; nur [keepText] („eigene Worte
+  /// festhalten“, 13.3) wird auf ausdrücklichen Wunsch als eigene
+  /// Erkenntnis abgelegt. [area] beginnt einen Faden (13.1).
+  Future<void> finishHelp({LifeArea? area, String? keepText}) async {
+    final session = state.session;
+    if (keepText != null && session != null) {
+      state = state.copyWith(savedInsights: [...state.savedInsights, keepText]);
+      final id = state.sessionId;
+      if (id != null && state.persistenceAvailable) {
+        try {
+          await _repo.saveInsight(
+            StoredInsight(
+              id: '$id/H${session.helpFlowsCompleted}',
+              type: 'F',
+              status: InsightStatus.confirmed,
+              text: keepText,
+              basisAnswerIds: const [],
+              areas: [?session.thread?.area],
+              createdAt: DateTime.now(),
+              confirmedAt: DateTime.now(),
+              sessionId: id,
+            ),
+          );
+        } catch (_) {
+          state = state.copyWith(persistenceAvailable: false);
+        }
+      }
+    }
+    await send(FlowFinished(FlowOutcome.completed, selectedArea: area));
   }
 
   /// Beendet einen Erkenntnisablauf ohne Speichern, wenn die Grundlage nicht

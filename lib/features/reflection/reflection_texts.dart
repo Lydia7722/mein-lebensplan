@@ -114,11 +114,8 @@ abstract final class ReflectionTexts {
     null => '',
   };
 
-  /// Angebote, deren Ablauf noch nicht umgesetzt ist (S6, S7).
-  static bool isAvailable(OfferOption o) => switch (o.kind) {
-    OfferKind.helpOrientation => false,
-    _ => true,
-  };
+  /// Seit S7 sind alle Abläufe umgesetzt.
+  static bool isAvailable(OfferOption o) => true;
 }
 
 /// Texte des Erkenntnisablaufs und der Zusammenfassung (S5, VORLÄUFIG [A]).

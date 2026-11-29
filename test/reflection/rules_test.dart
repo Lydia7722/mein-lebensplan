@@ -1,5 +1,5 @@
 // Testregeln T1–T25 (NF §17) auf dem Test-Katalog.
-// T18 (Hilfeführungen ≤ 4 Fragen) folgt mit den Inhalten der Abläufe (S7),
+// T18 (Hilfeführungen ≤ 4 Fragen) steht in test/features/help_flows (S7),
 // T23 (Plus) mit den Plus-Schnittstellen (S9).
 
 import 'package:flutter_test/flutter_test.dart';
