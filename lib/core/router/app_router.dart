@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../authentication/sign_in_screen.dart';
 import '../../features/development/development_screen.dart';
+import '../../features/help/help_screen.dart';
 import '../../features/life_compass/life_compass_screen.dart';
 import '../../features/onboarding/onboarding_questions_screen.dart';
 import '../../features/onboarding/onboarding_result_screen.dart';
@@ -11,6 +12,7 @@ import '../../features/onboarding/onboarding_welcome_screen.dart';
 import '../../features/paths/path_detail_screen.dart';
 import '../../features/paths/paths_screen.dart';
 import '../../features/profile/profile_screen.dart';
+import '../../features/reflection/reflection_screen.dart';
 import '../../features/today/today_screen.dart';
 
 /// Route-Struktur des Free-MVP: Onboarding-Flow + "Heute" + "Lebenskompass"
@@ -68,6 +70,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/profile',
         builder: (context, state) => const ProfileScreen(),
       ),
+      GoRoute(
+        path: '/reflection',
+        builder: (context, state) {
+          final params = state.uri.queryParameters;
+          final entry =
+              ReflectionEntry.values.asNameMap()[params['entry']] ??
+              ReflectionEntry.open;
+          return ReflectionScreen(entry: entry, sessionId: params['session']);
+        },
+      ),
+      GoRoute(path: '/help', builder: (context, state) => const HelpScreen()),
       GoRoute(
         path: '/sign-in',
         builder: (context, state) => const SignInScreen(),

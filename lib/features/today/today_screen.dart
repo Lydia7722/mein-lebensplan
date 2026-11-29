@@ -3,9 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/main_bottom_navigation.dart';
+import '../help/help_screen.dart';
 import '../development/development_state.dart';
 import '../onboarding/onboarding_state.dart';
 import '../paths/paths_state.dart';
+import '../reflection/reflection_controller.dart';
+import '../reflection/reflection_texts.dart';
 
 /// Der tägliche Anker nach dem Onboarding (MASTER_SPEC.md Abschnitt 19/60).
 ///
@@ -38,21 +41,26 @@ class TodayScreen extends ConsumerWidget {
         onboarding.wish != null;
 
     return Scaffold(
+      appBar: AppBar(actions: const [HelpAccessButton()]),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
           child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('${_greeting()}.', style: textTheme.displaySmall),
-                const SizedBox(height: 24),
-                if (hasCompass)
-                  ..._filledState(context, ref, textTheme, onboarding)
-                else
-                  ..._emptyState(context, textTheme),
-              ],
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('${_greeting()}.', style: textTheme.displaySmall),
+                  const SizedBox(height: 24),
+                  if (hasCompass)
+                    ..._filledState(context, ref, textTheme, onboarding)
+                  else
+                    ..._emptyState(context, textTheme),
+                  const SizedBox(height: 32),
+                  const _ReflectionEntry(),
+                ],
+              ),
             ),
           ),
         ),
@@ -125,5 +133,50 @@ class TodayScreen extends ConsumerWidget {
         ),
       ],
     ];
+  }
+}
+
+/// Einstieg in die Reflexion (NF §5.1) und Wiederaufnahme einer offenen
+/// Sitzung (NF §14: höchstens ein offenes Element).
+class _ReflectionEntry extends ConsumerWidget {
+  const _ReflectionEntry();
+
+  Future<void> _open(BuildContext context, WidgetRef ref, String query) async {
+    await context.push('/reflection?$query');
+    ref.invalidate(openReflectionSessionProvider);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final open = ref.watch(openReflectionSessionProvider).value;
+    final textTheme = Theme.of(context).textTheme;
+    if (open != null) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(ReflectionTexts.resumeQuestion, style: textTheme.titleMedium),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: [
+              FilledButton(
+                onPressed: () =>
+                    _open(context, ref, 'entry=resume&session=${open.id}'),
+                child: const Text(ReflectionTexts.resume),
+              ),
+              OutlinedButton(
+                onPressed: () =>
+                    _open(context, ref, 'entry=restart&session=${open.id}'),
+                child: const Text(ReflectionTexts.startNew),
+              ),
+            ],
+          ),
+        ],
+      );
+    }
+    return OutlinedButton(
+      onPressed: () => _open(context, ref, 'entry=open'),
+      child: const Text(ReflectionTexts.openEntry),
+    );
   }
 }

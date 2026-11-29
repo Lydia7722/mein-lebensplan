@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/router/main_bottom_navigation.dart';
+import '../help/help_screen.dart';
 import '../onboarding/onboarding_state.dart';
 
 const _levelLabels = [
@@ -37,7 +39,7 @@ class _LifeCompassScreenState extends ConsumerState<LifeCompassScreen> {
     final current = [state.value, state.need, state.wish];
 
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(actions: const [HelpAccessButton()]),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 8),
@@ -71,6 +73,12 @@ class _LifeCompassScreenState extends ConsumerState<LifeCompassScreen> {
                 if (i < onboardingQuestions.length - 1)
                   const SizedBox(height: 32),
               ],
+              const SizedBox(height: 40),
+              // Direkter Einstieg in die Reflexion (NF §5.1).
+              OutlinedButton(
+                onPressed: () => context.push('/reflection?entry=direct'),
+                child: const Text('Einen Bereich näher betrachten'),
+              ),
               const SizedBox(height: 24),
             ],
           ),

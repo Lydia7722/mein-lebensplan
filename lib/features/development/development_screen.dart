@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/router/main_bottom_navigation.dart';
+import '../help/help_screen.dart';
 import '../../core/widgets/pro_teaser.dart';
 import '../paths/paths_state.dart';
 import 'development_state.dart';
@@ -85,7 +86,7 @@ class _DevelopmentScreenState extends ConsumerState<DevelopmentScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(actions: const [HelpAccessButton()]),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 8),
