@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/router/main_bottom_navigation.dart';
 import '../help/help_screen.dart';
+import 'compass_map.dart';
 import '../onboarding/onboarding_state.dart';
 
 const _levelLabels = [
@@ -53,7 +54,22 @@ class _LifeCompassScreenState extends ConsumerState<LifeCompassScreen> {
                 'darfst jede Antwort jederzeit ändern.',
                 style: textTheme.bodyLarge,
               ),
-              const SizedBox(height: 40),
+              const SizedBox(height: 24),
+              // Direkter Einstieg in die Reflexion (NF §5.1).
+              OutlinedButton(
+                onPressed: () async {
+                  await context.push('/reflection?entry=direct');
+                  ref.invalidate(compassDataProvider);
+                },
+                child: const Text('Einen Bereich näher betrachten'),
+              ),
+              const SizedBox(height: 32),
+              const CompassMap(),
+              const SizedBox(height: 32),
+              if (current.any((c) => c != null)) ...[
+                Text('Dein erster Kompass', style: textTheme.titleMedium),
+                const SizedBox(height: 16),
+              ],
               for (var i = 0; i < onboardingQuestions.length; i++) ...[
                 _CompassLevel(
                   label: _levelLabels[i],
@@ -73,12 +89,6 @@ class _LifeCompassScreenState extends ConsumerState<LifeCompassScreen> {
                 if (i < onboardingQuestions.length - 1)
                   const SizedBox(height: 32),
               ],
-              const SizedBox(height: 40),
-              // Direkter Einstieg in die Reflexion (NF §5.1).
-              OutlinedButton(
-                onPressed: () => context.push('/reflection?entry=direct'),
-                child: const Text('Einen Bereich näher betrachten'),
-              ),
               const SizedBox(height: 24),
             ],
           ),

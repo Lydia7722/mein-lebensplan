@@ -277,12 +277,12 @@ void main() {
     await repo.syncLegacy(const LegacySnapshot(valueLabel: 'Freiheit'));
 
     final export = await repo.exportAll();
-    final data = (parseExport(export, maxSchemaVersion: 1)).tables;
+    final data = (parseExport(export, maxSchemaVersion: reflectionSchemaVersion)).tables;
     await repo.deleteAll();
     expect(await repo.answers(), isEmpty);
 
     await repo.importAll(export);
-    final reimported = parseExport(await repo.exportAll(), maxSchemaVersion: 1);
+    final reimported = parseExport(await repo.exportAll(), maxSchemaVersion: reflectionSchemaVersion);
     expect(reimported.tables, data);
 
     final broken = export.replaceFirst('Geduld', 'Ungeduld');
@@ -293,7 +293,7 @@ void main() {
     expect((await repo.bringAlong()).single.text, 'Geduld');
 
     final tooNew = export.replaceFirst(
-      '"schemaVersion": 1',
+      '"schemaVersion": $reflectionSchemaVersion',
       '"schemaVersion": 9',
     );
     await expectLater(

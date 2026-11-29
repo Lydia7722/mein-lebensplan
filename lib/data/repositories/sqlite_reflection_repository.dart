@@ -113,7 +113,20 @@ final class SqliteReflectionRepository implements ReflectionRepository {
     _now(),
   ));
 
+  @override
+  Future<List<StoredSession>> closedSessions() async {
+    final rows = await _worker.run(
+      _selectAll,
+      "SELECT * FROM sessions WHERE status IN ('closed', 'protection') "
+      'ORDER BY closed_at DESC, started_at DESC',
+    );
+    return rows.map(_session).toList();
+  }
+
   // Wissensstand ------------------------------------------------------------
+  @override
+  Future<void> saveAnswers(List<StoredAnswer> answers) =>
+      _worker.run(_insertAnswers, answers.map(_answerRow).toList());
 
   @override
   Future<List<StoredAnswer>> answers({bool currentOnly = true}) async {
@@ -444,6 +457,7 @@ Map<String, Object?> _insightRow(StoredInsight i) => {
   'confirmed_at': i.confirmedAt?.millisecondsSinceEpoch,
   'basis': i.basis.name,
   'basis_changed_at': i.basisChangedAt?.millisecondsSinceEpoch,
+  'session_id': i.sessionId,
 };
 
 StoredInsight _insight(Map<String, Object?> r) => StoredInsight(
@@ -458,6 +472,7 @@ StoredInsight _insight(Map<String, Object?> r) => StoredInsight(
   confirmedAt: _date(r['confirmed_at']),
   basis: InsightBasis.values.byName(r['basis'] as String),
   basisChangedAt: _date(r['basis_changed_at']),
+  sessionId: r['session_id'] as String?,
 );
 
 LifeSituationEntry _lifeSituation(Map<String, Object?> r) => LifeSituationEntry(
@@ -822,6 +837,14 @@ void _replaceAll(Database db, Map<String, List<Map<String, Object?>>> tables) {
       for (final row in tables[table]!) {
         _insertRow(db, table, row);
       }
+    }
+  });
+}
+
+void _insertAnswers(Database db, List<Map<String, Object?>> rows) {
+  _transaction(db, () {
+    for (final row in rows) {
+      _insertRow(db, 'answers', row, replace: true);
     }
   });
 }

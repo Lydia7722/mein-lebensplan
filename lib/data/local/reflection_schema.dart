@@ -9,7 +9,7 @@ import 'package:sqlite3/sqlite3.dart';
 import 'database_key.dart';
 
 /// Aktuelle Schema-Version (`PRAGMA user_version`).
-const int reflectionSchemaVersion = 1;
+const int reflectionSchemaVersion = 2;
 
 /// Migrationen: Index i hebt das Schema von Version i auf i + 1.
 /// Bestehende Einträge werden nie geändert, nur neue angehängt.
@@ -108,6 +108,11 @@ const List<String> reflectionMigrations = [
   CREATE TABLE legacy_interested_paths (
     path_id TEXT PRIMARY KEY
   );
+  ''',
+  // 1 → 2 (S5): Sitzung einer Erkenntnis, für die Abschluss-Zusammenfassung
+  // im Kompass (U2).
+  '''
+  ALTER TABLE insights ADD COLUMN session_id TEXT;
   ''',
 ];
 

@@ -114,11 +114,30 @@ abstract final class ReflectionTexts {
     null => '',
   };
 
-  /// Angebote, deren Ablauf erst mit S5–S7 kommt.
-  static bool isAvailableInS4(OfferOption o) => switch (o.kind) {
-    OfferKind.possibilities ||
-    OfferKind.insight ||
-    OfferKind.helpOrientation => false,
+  /// Angebote, deren Ablauf noch nicht umgesetzt ist (S6, S7).
+  static bool isAvailable(OfferOption o) => switch (o.kind) {
+    OfferKind.possibilities || OfferKind.helpOrientation => false,
     _ => true,
   };
+}
+
+/// Texte des Erkenntnisablaufs und der Zusammenfassung (S5, VORLÄUFIG [A]).
+abstract final class InsightTexts {
+  static const basisIntro = 'Grundlage:';
+  static const ownWords = 'Du hast geschrieben:';
+  static const fits = 'Passt';
+  static const rephrase = 'Anders formulieren';
+  static const doesNotFit = 'Passt nicht';
+  static const add = 'Hinzufügen';
+  static const notNow = 'Nicht jetzt';
+  static const keep = 'Festhalten';
+  static const ownFormulation = 'In deinen Worten';
+  static const userPromptHint = 'Mir ist klar geworden, dass …';
+  static const saidSoFar = 'Das hast du bisher gesagt:';
+  static const summaryNeeds = 'Was du brauchst:';
+  static const summaryValues = 'Was dir wichtig ist:';
+  static const summaryInsights = 'Was du festgehalten hast:';
+  static const keepQuestion = 'Möchtest du etwas festhalten?';
+  static const kept = 'Festgehalten.';
+  static const nextStep = 'Dein kleiner nächster Schritt:';
 }

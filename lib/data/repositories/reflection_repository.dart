@@ -33,6 +33,10 @@ abstract interface class ReflectionRepository {
   /// Jüngste nicht abgeschlossene Sitzung (für „Dort weitermachen?“).
   Future<StoredSession?> latestOpenSession();
 
+  /// Abgeschlossene Sitzungen, neueste zuerst (Zusammenfassungen im Kompass,
+  /// U2).
+  Future<List<StoredSession>> closedSessions();
+
   /// Verdichtet eine beendete Sitzung in einer Transaktion: Antworten,
   /// Ablehnungen und Lebenssituationen bleiben, das Protokoll wird gelöscht.
   /// [keepAnswers] `false`: nach einem Schutzsignal ohne Zustimmung
@@ -46,6 +50,9 @@ abstract interface class ReflectionRepository {
 
   // Wissensstand --------------------------------------------------------------
   Future<List<StoredAnswer>> answers({bool currentOnly = true});
+
+  /// Speichert Antworten direkt (z. B. Übernahme des ersten Kompasses, P4).
+  Future<void> saveAnswers(List<StoredAnswer> answers);
   Future<PriorKnowledge> loadPriorKnowledge();
 
   /// Korrigiert eine gespeicherte Antwort. Alles Abhängige wird in einer
@@ -130,6 +137,10 @@ final class UnavailableReflectionRepository implements ReflectionRepository {
       _unavailable();
   @override
   Future<StoredSession?> latestOpenSession() async => null;
+  @override
+  Future<List<StoredSession>> closedSessions() async => const [];
+  @override
+  Future<void> saveAnswers(List<StoredAnswer> answers) async => _unavailable();
   @override
   Future<void> condenseSession(
     String sessionId,

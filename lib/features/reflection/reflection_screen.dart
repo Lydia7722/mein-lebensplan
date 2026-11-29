@@ -14,9 +14,11 @@ import '../../reflection/model/catalog.dart';
 import '../../reflection/model/free_text.dart';
 import '../../reflection/model/vocabulary.dart';
 import '../help/help_screen.dart';
+import 'insight_flow_view.dart';
 import 'reflection_controller.dart';
 import 'reflection_providers.dart';
 import 'reflection_texts.dart';
+import 'session_summary.dart';
 
 /// Wie der Screen geöffnet wurde.
 enum ReflectionEntry { open, direct, resume, restart }
@@ -138,6 +140,13 @@ class _ReflectionScreenState extends ConsumerState<ReflectionScreen> {
                       catalog: catalog,
                       session: view.session!,
                     ),
+                    FlowStep(kind: FlowKind.insight, :final insightKey?) =>
+                      InsightFlowView(
+                        key: ValueKey(insightKey),
+                        insightKey: insightKey,
+                        catalog: catalog,
+                        session: view.session!,
+                      ),
                     FlowStep() => const _FlowPlaceholder(),
                     SessionClosed() => _ClosedView(
                       reaction: reaction,
@@ -396,6 +405,7 @@ class _OfferView extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(vertical: 16),
       children: [
         if (reaction.helpVisible) const _HelpHint(),
+        SaidSoFar(catalog: catalog, session: session),
         Text('Wie möchtest du weitermachen?', style: textTheme.headlineSmall),
         const SizedBox(height: 16),
         for (final o in reaction.options) _offerTile(context, controller, o),
@@ -427,7 +437,7 @@ class _OfferView extends ConsumerWidget {
     ReflectionController controller,
     OfferOption o,
   ) {
-    final available = ReflectionTexts.isAvailableInS4(o);
+    final available = ReflectionTexts.isAvailable(o);
     String? subtitle;
     if (!available) {
       subtitle = ReflectionTexts.comingLater;
@@ -495,18 +505,12 @@ class _ClosedView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final textTheme = Theme.of(context).textTheme;
     final calm = reaction.kind == CloseKind.calm;
-    final areas = [for (final t in session.threads) t.area.label];
-    final named = <String>[];
-    for (final id in reaction.summaryAnswerIds) {
-      final a = session.answer(id);
-      if (a == null) continue;
-      for (final optionId in a.optionIds) {
-        final o = catalog.option(optionId);
-        if (o != null && !o.isOther) named.add(o.label);
-      }
-      final text = a.freeText?.reveal();
-      if (text != null && text.isNotEmpty) named.add('„$text“');
-    }
+    final view = ref.watch(reflectionControllerProvider);
+    final summary = SessionSummary.fromState(
+      catalog,
+      session,
+      insights: view.savedInsights,
+    );
 
     return ListView(
       padding: const EdgeInsets.symmetric(vertical: 24),
@@ -516,39 +520,16 @@ class _ClosedView extends ConsumerWidget {
           const SizedBox(height: 24),
           const _HelpHint(),
         ] else ...[
-          if (areas.isNotEmpty) ...[
-            Text(
-              ReflectionTexts.closedSummaryIntro,
-              style: textTheme.titleMedium,
-            ),
-            const SizedBox(height: 8),
-            Text(areas.join(', '), style: textTheme.bodyLarge),
-            const SizedBox(height: 16),
-          ],
-          if (named.isNotEmpty) ...[
-            Text(
-              ReflectionTexts.closedNamedIntro,
-              style: textTheme.titleMedium,
-            ),
-            const SizedBox(height: 8),
-            for (final n in named)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Text('· $n', style: textTheme.bodyLarge),
-              ),
-            const SizedBox(height: 16),
-          ],
+          SessionSummaryView(summary: summary),
           Text(
             ReflectionTexts.closedAcknowledgement,
             style: textTheme.bodyLarge,
           ),
           const SizedBox(height: 16),
-          const ListTile(
-            enabled: false,
-            contentPadding: EdgeInsets.zero,
-            title: Text('Möchtest du etwas festhalten?'),
-            subtitle: Text(ReflectionTexts.comingLater),
-          ),
+          if (view.ownInsightSaved)
+            Text(InsightTexts.kept, style: textTheme.bodyLarge)
+          else
+            const OwnInsightField(),
         ],
         const SizedBox(height: 24),
         FilledButton(

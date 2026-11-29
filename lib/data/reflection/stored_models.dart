@@ -81,6 +81,7 @@ final class StoredInsight {
     this.confirmedAt,
     this.basis = InsightBasis.current,
     this.basisChangedAt,
+    this.sessionId,
   });
 
   final String id;
@@ -96,6 +97,10 @@ final class StoredInsight {
   final DateTime? confirmedAt;
   final InsightBasis basis;
   final DateTime? basisChangedAt;
+
+  /// Sitzung, in der die Erkenntnis entstand (U2); `null` bei Erkenntnissen
+  /// außerhalb einer Sitzung.
+  final String? sessionId;
 }
 
 final class InsightRevision {

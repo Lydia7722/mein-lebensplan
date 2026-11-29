@@ -17,7 +17,9 @@ import '../../reflection/engine/engine.dart';
 import '../../reflection/engine/inputs.dart';
 import '../../reflection/engine/reactions.dart';
 import '../../reflection/engine/state.dart';
+import '../../reflection/insights/candidates.dart';
 import '../../reflection/model/catalog.dart';
+import 'insight_presentation.dart';
 import 'reflection_providers.dart';
 
 @immutable
@@ -29,6 +31,8 @@ final class ReflectionViewState {
     this.reaction,
     this.persistenceAvailable = true,
     this.errorMessage,
+    this.ownInsightSaved = false,
+    this.savedInsights = const [],
   });
 
   final bool loading;
@@ -40,6 +44,12 @@ final class ReflectionViewState {
   /// dann ohne Speicherung weiter).
   final bool persistenceAvailable;
   final String? errorMessage;
+
+  /// Typ F beim Abschluss gespeichert.
+  final bool ownInsightSaved;
+
+  /// In dieser Sitzung festgehaltene Erkenntnisse (für die Zusammenfassung).
+  final List<String> savedInsights;
 
   bool get isIdle => session == null && !loading;
 
@@ -55,6 +65,8 @@ final class ReflectionViewState {
     bool? persistenceAvailable,
     String? errorMessage,
     bool clearError = false,
+    bool? ownInsightSaved,
+    List<String>? savedInsights,
   }) => ReflectionViewState(
     loading: loading ?? this.loading,
     sessionId: sessionId ?? this.sessionId,
@@ -62,6 +74,8 @@ final class ReflectionViewState {
     reaction: reaction ?? this.reaction,
     persistenceAvailable: persistenceAvailable ?? this.persistenceAvailable,
     errorMessage: clearError ? null : errorMessage ?? this.errorMessage,
+    ownInsightSaved: ownInsightSaved ?? this.ownInsightSaved,
+    savedInsights: savedInsights ?? this.savedInsights,
   );
 }
 
@@ -220,6 +234,100 @@ final class ReflectionController extends Notifier<ReflectionViewState> {
         ),
         keepAnswers: keepAnswers,
         finalStatus: SessionStatus.protection,
+      );
+    } catch (_) {
+      state = state.copyWith(persistenceAvailable: false);
+    }
+  }
+
+  /// Beendet den Erkenntnisablauf (EL §6.2). [status] `null` = verworfen.
+  /// [text] ersetzt den Vorschlag (Status „verändert“) bzw. ist die eigene
+  /// Formulierung (Typ D).
+  Future<void> finishInsight(
+    InsightPresentation p, {
+    InsightStatus? status,
+    String? text,
+  }) async {
+    final id = state.sessionId;
+    if (status != null && id != null && state.persistenceAvailable) {
+      try {
+        if (p.type == InsightType.a) {
+          await _repo.addBringAlong(
+            BringAlongItem(
+              id: '$id/${p.candidate.key}',
+              text: text ?? p.statement,
+              group: 'strengths',
+              sourceAnswerId: p.candidate.answerIds.isEmpty
+                  ? null
+                  : storedAnswerId(id, p.candidate.answerIds.first),
+              createdAt: DateTime.now(),
+            ),
+          );
+        } else {
+          await _repo.saveInsight(
+            StoredInsight(
+              id: '$id/${p.candidate.key}',
+              type: p.type.name.toUpperCase(),
+              status: status,
+              text: text ?? p.statement,
+              basisAnswerIds: [
+                for (final a in p.candidate.answerIds) storedAnswerId(id, a),
+              ],
+              areas: {
+                for (final a in p.candidate.answerIds)
+                  ?state.session?.answer(a)?.area,
+              }.toList(),
+              createdAt: DateTime.now(),
+              confirmedAt: DateTime.now(),
+              sessionId: id,
+            ),
+          );
+        }
+      } catch (_) {
+        state = state.copyWith(persistenceAvailable: false);
+      }
+    }
+    if (status != null && p.type != InsightType.a) {
+      state = state.copyWith(
+        savedInsights: [...state.savedInsights, text ?? p.statement],
+      );
+    }
+    await send(
+      FlowFinished(
+        status == null ? FlowOutcome.rejected : FlowOutcome.completed,
+      ),
+    );
+  }
+
+  /// Beendet einen Erkenntnisablauf ohne Speichern, wenn die Grundlage nicht
+  /// mehr besteht (Plan §6.4). Gilt nicht als Ablehnung.
+  Future<void> abandonInsight() =>
+      send(const FlowFinished(FlowOutcome.completed));
+
+  /// Eigene Erkenntnis beim Abschluss (Typ F, NF §14: „Möchtest du etwas
+  /// festhalten?“).
+  Future<void> keepOwnInsight(String text) async {
+    final id = state.sessionId;
+    final session = state.session;
+    if (session == null) return;
+    state = state.copyWith(
+      ownInsightSaved: true,
+      savedInsights: [...state.savedInsights, text],
+    );
+    if (id == null || !state.persistenceAvailable) return;
+    try {
+      await _repo.saveInsight(
+        StoredInsight(
+          id: '$id/F',
+          type: 'F',
+          status: InsightStatus.confirmed,
+          text: text,
+          basisAnswerIds: const [],
+          areas: [for (final t in session.threads) t.area],
+          createdAt: DateTime.now(),
+          confirmedAt: DateTime.now(),
+          sessionId: id,
+        ),
       );
     } catch (_) {
       state = state.copyWith(persistenceAvailable: false);
