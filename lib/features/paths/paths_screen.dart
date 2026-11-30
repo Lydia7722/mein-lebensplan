@@ -53,10 +53,8 @@ class PathsScreen extends ConsumerWidget {
                 const SizedBox(height: 16),
                 const ProTeaser(
                   text:
-                      'Dein persönlicher KI-Coach (Plus) schaut sich '
-                      'genauer an, wo du gerade stehst, und leitet daraus '
-                      'ab, welche Wege gerade am stimmigsten für dich '
-                      'sind.',
+                      'In Plus schaut ein persönlicher KI-Coach mit dir, '
+                      'welche Wege gerade zu dir passen.',
                 ),
               ],
             ],
