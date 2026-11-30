@@ -144,3 +144,25 @@ final onboardingProvider =
     NotifierProvider<OnboardingNotifier, OnboardingState>(
       OnboardingNotifier.new,
     );
+
+/// Gesetzte Markierungen beim App-Start (aus `bootstrapApp`).
+final initialLocalFlagsProvider = Provider<Set<LocalFlag>>((ref) => const {});
+
+/// Einmalige Markierungen der Oberfläche (S9): Willkommen gesehen (P6),
+/// erster Kompass übernommen oder gelöscht (P4).
+class LocalFlagsNotifier extends Notifier<Set<LocalFlag>> {
+  @override
+  Set<LocalFlag> build() => ref.watch(initialLocalFlagsProvider);
+
+  Future<void> set(LocalFlag flag) async {
+    state = {...state, flag};
+    await ref.read(localStateRepositoryProvider).setFlag(flag, true);
+  }
+
+  /// Nach dem Zurücksetzen (Profil).
+  void clear() => state = const {};
+}
+
+final localFlagsProvider = NotifierProvider<LocalFlagsNotifier, Set<LocalFlag>>(
+  LocalFlagsNotifier.new,
+);

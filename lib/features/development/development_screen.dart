@@ -149,7 +149,7 @@ class _DevelopmentScreenState extends ConsumerState<DevelopmentScreen> {
                 const SizedBox(height: 16),
                 const ProTeaser(
                   text:
-                      'In der Pro-Version erkennt dein Coach Muster in '
+                      'In der Plus-Version erkennt dein Coach Muster in '
                       'deinen Beobachtungen und gibt dir gezielte Impulse, '
                       'wo noch Potenzial liegt.',
                 ),

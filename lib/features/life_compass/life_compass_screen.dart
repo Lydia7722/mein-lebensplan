@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/router/main_bottom_navigation.dart';
 import '../help/help_screen.dart';
 import 'compass_map.dart';
+import '../../data/repositories/local_state_repository.dart';
 import '../onboarding/onboarding_state.dart';
 
 const _levelLabels = [
@@ -66,11 +67,20 @@ class _LifeCompassScreenState extends ConsumerState<LifeCompassScreen> {
               const SizedBox(height: 32),
               const CompassMap(),
               const SizedBox(height: 32),
+              // Bisherige Onboarding-Antworten nur, wenn vorhanden (P4, P6).
               if (current.any((c) => c != null)) ...[
                 Text('Dein erster Kompass', style: textTheme.titleMedium),
                 const SizedBox(height: 16),
+                if (!ref
+                    .watch(localFlagsProvider)
+                    .contains(LocalFlag.legacyCompassDecided))
+                  const _LegacyDecisionCard(),
               ],
-              for (var i = 0; i < onboardingQuestions.length; i++) ...[
+              for (
+                var i = 0;
+                current.any((c) => c != null) && i < onboardingQuestions.length;
+                i++
+              ) ...[
                 _CompassLevel(
                   label: _levelLabels[i],
                   current: current[i],
@@ -95,6 +105,52 @@ class _LifeCompassScreenState extends ConsumerState<LifeCompassScreen> {
         ),
       ),
       bottomNavigationBar: const MainBottomNavigation(currentIndex: 1),
+    );
+  }
+}
+
+abstract final class LegacyCompassTexts {
+  static const hint =
+      'Diese Antworten stammen aus der früheren Einführung. Möchtest du sie '
+      'behalten?';
+  static const keep = 'Übernehmen';
+  static const delete = 'Löschen';
+}
+
+/// Einmaliger Hinweis zu den bisherigen Onboarding-Antworten (P4).
+class _LegacyDecisionCard extends ConsumerWidget {
+  const _LegacyDecisionCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final flags = ref.read(localFlagsProvider.notifier);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(LegacyCompassTexts.hint),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              children: [
+                FilledButton(
+                  onPressed: () => flags.set(LocalFlag.legacyCompassDecided),
+                  child: const Text(LegacyCompassTexts.keep),
+                ),
+                OutlinedButton(
+                  onPressed: () {
+                    ref.read(onboardingProvider.notifier).reset();
+                    flags.set(LocalFlag.legacyCompassDecided);
+                  },
+                  child: const Text(LegacyCompassTexts.delete),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

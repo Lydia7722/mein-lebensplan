@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/router/main_bottom_navigation.dart';
 import '../help/help_screen.dart';
+import '../help/test_version_note.dart';
 import '../../data/full_reset.dart';
 import '../development/development_state.dart';
 import '../onboarding/onboarding_state.dart';
@@ -56,19 +57,21 @@ class ProfileScreen extends ConsumerWidget {
                 style: textTheme.bodyLarge,
               ),
               const SizedBox(height: 48),
-              Text('Von vorn beginnen', style: textTheme.labelLarge),
+              Text('Deine Daten', style: textTheme.labelLarge),
               const SizedBox(height: 8),
               Text(
                 'Deine Angaben werden ausschließlich auf diesem Gerät '
                 'gespeichert. Du kannst sie jederzeit vollständig '
-                'zurücksetzen.',
+                'löschen.',
                 style: textTheme.bodyMedium,
               ),
               const SizedBox(height: 16),
               OutlinedButton(
                 onPressed: () => _confirmReset(context, ref),
-                child: const Text('Alle Angaben zurücksetzen'),
+                child: const Text('Alle Daten löschen'),
               ),
+              const SizedBox(height: 24),
+              const TestVersionNote(),
               const SizedBox(height: 24),
             ],
           ),
@@ -102,10 +105,11 @@ class ProfileScreen extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Wirklich zurücksetzen?'),
+        title: const Text('Wirklich alles löschen?'),
         content: const Text(
-          'Dein Lebenskompass, deine Wege und deine Beobachtungen werden '
-          'von diesem Gerät gelöscht.',
+          'Deine Reflexionen, Erkenntnisse, Versuche, Wege und '
+          'Beobachtungen werden vollständig von diesem Gerät gelöscht. '
+          'Das lässt sich nicht rückgängig machen.',
         ),
         actions: [
           TextButton(
@@ -114,7 +118,7 @@ class ProfileScreen extends ConsumerWidget {
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Zurücksetzen'),
+            child: const Text('Löschen'),
           ),
         ],
       ),
@@ -125,6 +129,7 @@ class ProfileScreen extends ConsumerWidget {
     ref.read(onboardingProvider.notifier).reset();
     ref.read(interestedPathsProvider.notifier).clear();
     ref.read(observationsProvider.notifier).clear();
+    ref.read(localFlagsProvider.notifier).clear();
     // Alle gespeicherten Bestände absturzsicher und vollständig löschen:
     // bisherige Daten und Reflexionsdatenbank (ADR-018, ADR-019).
     await ref.read(fullResetProvider).run();

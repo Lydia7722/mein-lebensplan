@@ -2,11 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../authentication/sign_in_screen.dart';
+import '../../data/repositories/local_state_repository.dart';
 import '../../features/development/development_screen.dart';
 import '../../features/help/help_screen.dart';
 import '../../features/life_compass/life_compass_screen.dart';
-import '../../features/onboarding/onboarding_questions_screen.dart';
-import '../../features/onboarding/onboarding_result_screen.dart';
 import '../../features/onboarding/onboarding_state.dart';
 import '../../features/onboarding/onboarding_welcome_screen.dart';
 import '../../features/possibilities/experiment_evaluation_screen.dart';
@@ -38,6 +37,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       onboarding.value != null ||
       onboarding.need != null ||
       onboarding.wish != null;
+  // Willkommen nur beim ersten Start (P6).
+  final welcomeSeen = ref
+      .read(localFlagsProvider)
+      .contains(LocalFlag.welcomeSeen);
 
   return GoRouter(
     initialLocation: '/onboarding',
@@ -45,7 +48,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       // Wiederhergestellter Lebenskompass (z. B. nach App-Neustart): direkt
       // zu "Heute" statt erneut den Einstiegs-Screen zu zeigen, der für
       // Erstnutzer ohne bisherigen Stand gedacht ist.
-      if (hasCompass && state.matchedLocation == '/onboarding') {
+      if ((hasCompass || welcomeSeen) &&
+          state.matchedLocation == '/onboarding') {
         return '/today';
       }
       return null;
@@ -95,14 +99,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/onboarding',
         builder: (context, state) => const OnboardingWelcomeScreen(),
-      ),
-      GoRoute(
-        path: '/onboarding/questions',
-        builder: (context, state) => const OnboardingQuestionsScreen(),
-      ),
-      GoRoute(
-        path: '/onboarding/result',
-        builder: (context, state) => const OnboardingResultScreen(),
       ),
     ],
   );

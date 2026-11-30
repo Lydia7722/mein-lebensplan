@@ -45,6 +45,10 @@ Future<AppBootstrap> bootstrapApp({
   final onboarding = await local.loadOnboarding();
   final interestedPaths = await local.loadInterestedPaths();
   final observations = await local.loadObservations();
+  final flags = {
+    for (final flag in LocalFlag.values)
+      if (await local.loadFlag(flag)) flag,
+  };
 
   // Die bisherigen Funktionen schreiben bis zu ihrer Umstellung weiter in
   // SharedPreferences; die Datenbank spiegelt diesen Stand (P4).
@@ -82,6 +86,7 @@ Future<AppBootstrap> bootstrapApp({
       initialOnboardingStateProvider.overrideWithValue(onboarding),
       initialInterestedPathsProvider.overrideWithValue(interestedPaths),
       initialObservationsProvider.overrideWithValue(observations),
+      initialLocalFlagsProvider.overrideWithValue(flags),
     ],
   );
 }

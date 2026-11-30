@@ -198,7 +198,7 @@ void main() {
     await boot.reflection.close();
   });
 
-  testWidgets('„Alle Angaben zurücksetzen“ im Profil löst das vollständige '
+  testWidgets('„Alle Daten löschen“ im Profil löst das vollständige '
       'Zurücksetzen aus', (tester) async {
     final recorder = _RecordingReset();
     await tester.pumpWidget(
@@ -214,10 +214,10 @@ void main() {
         .routerConfig!;
     (router as dynamic).go('/profile');
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Alle Angaben zurücksetzen'));
-    await tester.tap(find.text('Alle Angaben zurücksetzen'));
+    await tester.ensureVisible(find.text('Alle Daten löschen'));
+    await tester.tap(find.text('Alle Daten löschen'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Zurücksetzen'));
+    await tester.tap(find.text('Löschen'));
     await tester.pumpAndSettle();
     expect(recorder.runs, 1);
   });

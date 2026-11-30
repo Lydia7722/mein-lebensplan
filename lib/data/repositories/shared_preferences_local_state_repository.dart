@@ -20,6 +20,20 @@ class SharedPreferencesLocalStateRepository implements LocalStateRepository {
   static const _interestedPathsKey = 'local_state.interested_paths';
   static const _observationsKey = 'local_state.observations';
   static const _resetPendingKey = 'local_state.reset_pending';
+  static String _flagKey(LocalFlag flag) => 'local_state.flag.${flag.name}';
+
+  @override
+  Future<bool> loadFlag(LocalFlag flag) async =>
+      _prefs.getBool(_flagKey(flag)) ?? false;
+
+  @override
+  Future<void> setFlag(LocalFlag flag, bool value) async {
+    if (value) {
+      await _prefs.setBool(_flagKey(flag), true);
+    } else {
+      await _prefs.remove(_flagKey(flag));
+    }
+  }
 
   @override
   Future<OnboardingState> loadOnboarding() async {
@@ -99,6 +113,9 @@ class SharedPreferencesLocalStateRepository implements LocalStateRepository {
       _observationsKey,
     ]) {
       await _prefs.remove(key);
+    }
+    for (final flag in LocalFlag.values) {
+      await _prefs.remove(_flagKey(flag));
     }
   }
 

@@ -4,12 +4,20 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/router/main_bottom_navigation.dart';
 import '../help/help_screen.dart';
+import '../help/test_version_note.dart';
 import '../development/development_state.dart';
 import '../onboarding/onboarding_state.dart';
 import '../paths/paths_state.dart';
 import '../possibilities/experiment_evaluation_screen.dart';
 import '../reflection/reflection_controller.dart';
 import '../reflection/reflection_texts.dart';
+
+abstract final class TodayTexts {
+  // S9: ersetzt den Verweis auf das bisherige Onboarding (P6).
+  static const empty =
+      'Du musst heute nichts erledigen. Wenn du magst, schau in Ruhe auf '
+      'das, was dich gerade beschäftigt.';
+}
 
 /// Der tägliche Anker nach dem Onboarding (MASTER_SPEC.md Abschnitt 19/60).
 ///
@@ -60,6 +68,8 @@ class TodayScreen extends ConsumerWidget {
                     ..._emptyState(context, textTheme),
                   const SizedBox(height: 32),
                   const _ReflectionEntry(),
+                  const SizedBox(height: 32),
+                  const TestVersionNote(),
                 ],
               ),
             ),
@@ -71,18 +81,7 @@ class TodayScreen extends ConsumerWidget {
   }
 
   List<Widget> _emptyState(BuildContext context, TextTheme textTheme) {
-    return [
-      Text(
-        'Du hast deinen Lebenskompass noch nicht ausgefüllt. Wenn du '
-        'magst, können wir das jetzt gemeinsam angehen.',
-        style: textTheme.bodyLarge,
-      ),
-      const SizedBox(height: 16),
-      TextButton(
-        onPressed: () => context.go('/onboarding'),
-        child: const Text('Jetzt starten'),
-      ),
-    ];
+    return [Text(TodayTexts.empty, style: textTheme.bodyLarge)];
   }
 
   List<Widget> _filledState(

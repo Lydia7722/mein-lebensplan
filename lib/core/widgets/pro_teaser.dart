@@ -33,7 +33,7 @@ class ProTeaser extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Demnächst in Pro',
+                  'Demnächst in Plus',
                   style: textTheme.labelLarge?.copyWith(
                     color: colorScheme.onSecondaryContainer,
                   ),

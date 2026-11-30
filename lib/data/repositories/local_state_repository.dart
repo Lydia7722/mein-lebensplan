@@ -32,6 +32,19 @@ abstract class LocalStateRepository {
   /// Sie macht das Zurücksetzen absturzsicher (`FullReset`).
   Future<bool> isResetPending();
   Future<void> setResetPending(bool pending);
+
+  /// Kleine Einstellungen (S9); werden mit [clearAll] gelöscht.
+  Future<bool> loadFlag(LocalFlag flag);
+  Future<void> setFlag(LocalFlag flag, bool value);
+}
+
+/// Einmalige Markierungen der Oberfläche.
+enum LocalFlag {
+  /// Willkommen gesehen; der Einstieg erscheint nicht erneut (P6).
+  welcomeSeen,
+
+  /// Hinweis „Dein erster Kompass: übernehmen oder löschen“ entschieden (P4).
+  legacyCompassDecided,
 }
 
 /// Sicherer Standardwert für Kontexte ohne explizites Override (z. B.
@@ -40,6 +53,15 @@ abstract class LocalStateRepository {
 /// Für echte Persistenz überschreibt `main.dart` [localStateRepositoryProvider]
 /// mit `SharedPreferencesLocalStateRepository`.
 class _TransientLocalStateRepository implements LocalStateRepository {
+  final Set<LocalFlag> _flags = {};
+
+  @override
+  Future<bool> loadFlag(LocalFlag flag) async => _flags.contains(flag);
+
+  @override
+  Future<void> setFlag(LocalFlag flag, bool value) async =>
+      value ? _flags.add(flag) : _flags.remove(flag);
+
   OnboardingState _onboarding = const OnboardingState();
   Set<String> _interestedPaths = {};
   List<Observation> _observations = const [];
@@ -75,6 +97,7 @@ class _TransientLocalStateRepository implements LocalStateRepository {
     _onboarding = const OnboardingState();
     _interestedPaths = {};
     _observations = const [];
+    _flags.clear();
   }
 
   @override
