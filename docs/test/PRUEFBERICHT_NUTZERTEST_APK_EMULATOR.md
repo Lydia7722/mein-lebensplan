@@ -22,6 +22,17 @@ Alle Durchläufe liefen nacheinander auf **demselben Gerätestand**. Spätere Be
 | Start nach dem Update | direkt „Heute“, alte Angaben und Beobachtung erhalten, Test-Hinweis sichtbar (`00_update_heute.png`) |
 | Kompass | einmaliger Hinweis „Diese Antworten stammen aus der früheren Einführung …“ mit *Übernehmen* / *Löschen* (P4, `01_update_kompass_p4.png`); nach *Übernehmen* verschwindet er |
 
+## 1a. Endgültige APK und Neuinstallation
+
+Endgültige APK: `mein-lebensplan_1.0.0+3_Nutzertest_2026-11-30_2689eb7.apk` (enthält die Korrektur aus §3). Erneut als Update installiert: Kompass-Landkarte ohne „Gedanken“ unter den Bedürfnissen, Lebenssituation mit „Nicht mehr aktuell“ (`U3_kompass_landkarte*.png`). Danach deinstalliert und neu installiert:
+
+| Schritt | Ergebnis |
+|---|---|
+| Erster Start | Willkommen mit Hilfe-Symbol und Test-Hinweis (`02_neuinstallation_willkommen.png`) |
+| „Los geht's“ | offener Einstieg „Was beschäftigt dich gerade?“, kein Fortschrittsbalken (`03_neuinstallation_einstieg.png`) |
+| Zurück | Sitzung pausiert; „Heute“ fragt „Dort weitermachen oder neu beginnen?“ (`04_heute_wiederaufnahme.png`) |
+| App neu gestartet | kein Willkommen mehr, direkt „Heute“ mit Wiederaufnahme |
+
 ## 2. Beispiele NF §16 und Hilfeführung 13.3
 
 Screenshots: `docs/test/screenshots/`, Präfix je Beispiel.
