@@ -1,18 +1,14 @@
 // Redaktionelle Überarbeitung des regelbasierten Entwurfs.
 //
 // S1: Bereiche 1–3 (Arbeit, Finanzen, Gesundheit) sind durchgesehen.
-// S8: Bereiche 4–10 folgen. Alle Inhalte bleiben `provisional`, bis sie
+// S8 (K8, 2026-11-30): Bereiche 4–10 sind durchgesehen. Alle Inhalte bleiben `provisional`, bis sie
 // fachlich geprüft sind (P7, FP1, FP7, FP8).
 
 import 'package:mein_lebensplan/reflection/model/catalog.dart';
 import 'package:mein_lebensplan/reflection/model/vocabulary.dart';
 
 /// Bereiche, deren Inhalte redaktionell durchgesehen sind.
-const Set<LifeArea> editedAreas = {
-  LifeArea.work,
-  LifeArea.finances,
-  LifeArea.health,
-};
+const Set<LifeArea> editedAreas = {...LifeArea.values};
 
 /// Ergänzte Optionen je Abschnitt (am Ende angehängt, damit die IDs der
 /// Recherche-Optionen stabil bleiben).
@@ -188,6 +184,53 @@ const Map<String, Map<String, Object?>> optionOverrides = {
     'needs': ['support'],
   },
   'o.health.tensions.05': {'protection': 'sensitive'},
+
+  // K6 (PO-Auftrag 2026-11-29): Plausibilitätsprüfung der Wertezuordnung.
+  // Fehlende Zuordnungen ergänzt, unpassende ersetzt; Kategorien nach RM 6.4.
+  // Gesundheit zählt als Sicherheit (Schutz des Wohlergehens).
+  'o.health.values.01': {
+    'values': ['security'],
+  },
+  // Würde und Respekt meinen gleichberechtigte Behandlung, nicht Echtheit.
+  'o.health.values.03': {
+    'values': ['fairness'],
+  },
+  'o.love.values.02': {
+    'values': ['care'],
+  },
+  'o.love.values.04': {
+    'values': ['fairness'],
+  },
+  'o.love.values.10': {
+    'values': ['care', 'tradition'],
+  },
+  'o.family.values.04': {
+    'values': ['fairness'],
+  },
+  'o.home.values.05': {
+    'values': ['care'],
+  },
+  'o.home.values.07': {
+    'values': ['care'],
+  },
+  'o.home.values.08': {
+    'values': ['freedom'],
+  },
+  'o.leisure.values.03': {
+    'values': ['stimulation'],
+  },
+  'o.leisure.values.05': {
+    'values': ['enjoyment'],
+  },
+  'o.meaning.values.09': {
+    'values': ['growth'],
+  },
+  'o.everyday.values.04': {
+    'values': ['achievement'],
+  },
+  'o.everyday.values.06': {
+    'values': ['security'],
+  },
 };
 
 AnswerOption override(String reference, AnswerOption option) {

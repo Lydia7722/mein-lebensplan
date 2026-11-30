@@ -116,6 +116,10 @@ void main(List<String> args) {
   stdout.writeln(
     'Ideen: ${ideas.values.fold(0, (a, b) => a + b)} — je Bereich: ${_byArea(ideas)}',
   );
+  final lowIdeas = catalog.ideas
+      .where((i) => !i.meta.deprecated && i.lowThreshold)
+      .length;
+  stdout.writeln('Ideen kostenlos/niedrigschwellig: $lowIdeas');
   stdout.writeln(
     'Ideen je Richtung: ${ideaDirs.entries.map((e) => '${e.key?.code ?? 'ohne'} ${e.value}').join(', ')}',
   );

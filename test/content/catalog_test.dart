@@ -102,11 +102,23 @@ void main() {
     }
   });
 
-  test('Bereiche 1–3 sind redaktionell überarbeitet', () {
-    const edited = {LifeArea.work, LifeArea.finances, LifeArea.health};
-    for (final q in catalog.questions.where((q) => edited.contains(q.area))) {
+  test('alle Bereiche sind redaktionell überarbeitet (K8)', () {
+    for (final q in catalog.questions) {
       expect(q.meta.editorial, EditorialStatus.edited, reason: q.id);
     }
+  });
+
+  test('Mindestanforderungen K1–K5 (PO-Auftrag 2026-11-29)', () {
+    expect(checkContentMinimums(catalog), isEmpty);
+  });
+
+  test('K7: „Gewalt und Bedrohung“ nennt beide Hilfetelefone', () {
+    final h = catalog.helpResources.firstWhere((h) => h.id == 'h.violence');
+    expect(h.title, 'Gewalt und Bedrohung');
+    expect(h.contact, contains('116 016'));
+    expect(h.contact, contains('0800 123 99 00'));
+    expect(h.text, contains('Mo–Do 8–20 Uhr, Fr 8–15 Uhr'));
+    expect(h.meta.reviewStatus, ReviewStatus.provisional);
   });
 
   test('Katalog ist reproduzierbar serialisierbar', () {

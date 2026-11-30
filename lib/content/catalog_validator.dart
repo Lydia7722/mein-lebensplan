@@ -171,3 +171,115 @@ CatalogValidationReport validateCatalog(Catalog catalog) {
     List.unmodifiable(blockers),
   );
 }
+
+/// Inhaltliche Mindestanforderungen K1–K5 (PO-Auftrag 2026-11-29). Liefert
+/// die Abweichungen; ein Test verlangt eine leere Liste.
+List<String> checkContentMinimums(Catalog catalog) {
+  final issues = <String>[];
+  final live = catalog.questions.where((q) => !q.meta.deprecated).toList();
+  final core = live.where((q) => q.kind == QuestionKind.core).toList();
+  final areaCore = core.where((q) => q.area != null).toList();
+  AnswerOption? opt(String id) => catalog.option(id);
+
+  // K1: höchstens 40 % reine Freitext-Kernfragen.
+  final free = areaCore.where((q) => q.optionIds.isEmpty).length;
+  if (free * 100 > areaCore.length * 40) {
+    issues.add('K1: $free von ${areaCore.length} Kernfragen ohne Optionen');
+  }
+  // K1: mindestens zwei Fragen mit Optionen je Zelle.
+  for (final area in LifeArea.values) {
+    for (final p in Perspective.values) {
+      final n = live
+          .where(
+            (q) =>
+                q.area == area &&
+                q.perspective == p &&
+                q.optionIds.isNotEmpty &&
+                (q.kind == QuestionKind.core ||
+                    q.kind == QuestionKind.deepening),
+          )
+          .length;
+      if (n < 2) issues.add('K1: ${area.code}.${p.code} hat $n Fragen');
+    }
+  }
+  // K1: ergänzte Kernfragen 4–8 Optionen plus „Etwas anderes“.
+  for (final q in areaCore.where((q) => (q.rank ?? 0) > 0)) {
+    if (q.optionIds.isEmpty) continue;
+    final options = [for (final id in q.optionIds) ?opt(id)];
+    final regular = options.where((o) => !o.isOther).length;
+    if (regular < 4 || regular > 8) {
+      issues.add('K1: ${q.id} hat $regular Optionen');
+    }
+    if (!options.any((o) => o.isOther)) {
+      issues.add('K1: ${q.id} ohne „Etwas anderes“');
+    }
+  }
+  // K2: Grundbedürfnisse in jeder Bedürfnisfrage mit Optionen.
+  const base = [
+    NeedCategory.autonomy,
+    NeedCategory.competence,
+    NeedCategory.connectedness,
+  ];
+  for (final q in areaCore.where(
+    (q) => q.perspective == Perspective.needs && q.optionIds.isNotEmpty,
+  )) {
+    final needs = {for (final id in q.optionIds) ...?opt(id)?.needs};
+    for (final n in base) {
+      if (!needs.contains(n)) issues.add('K2: ${q.id} ohne ${n.code}');
+    }
+  }
+  // Optionen je Bereich (über die Fragen der Zelle).
+  final byArea = <LifeArea, Set<AnswerOption>>{};
+  for (final q in live.where((q) => q.area != null)) {
+    for (final id in q.optionIds) {
+      final o = opt(id);
+      if (o != null && !o.meta.deprecated) {
+        (byArea[q.area!] ??= {}).add(o);
+      }
+    }
+  }
+  for (final area in LifeArea.values) {
+    final options = byArea[area] ?? const <AnswerOption>{};
+    // K3: mindestens 4 Optionen mit Querverbindung.
+    final cross = options.where((o) => o.crossLinks.isNotEmpty).length;
+    if (cross < 4) issues.add('K3: ${area.code} hat $cross Querverbindungen');
+    // K4: Bereiche 4–10 mit mindestens 2 Paaren, beide Pole wählbar.
+    if (area.index >= 3) {
+      final poles = <TensionPair, Set<TensionPole>>{};
+      for (final o in options) {
+        for (final t in o.tensions) {
+          (poles[t.pair] ??= {}).add(t.pole);
+        }
+      }
+      final pairs = poles.values
+          .where((s) => s.contains(TensionPole.a) && s.contains(TensionPole.b))
+          .length;
+      if (pairs < 2) issues.add('K4: ${area.code} hat $pairs Spannungspaare');
+    }
+  }
+  // K5: Ideen.
+  final ideas = catalog.ideas.where((i) => !i.meta.deprecated).toList();
+  for (final area in LifeArea.values) {
+    final own = ideas.where((i) => i.area == area).toList();
+    if (own.length < 12) issues.add('K5: ${area.code} hat ${own.length} Ideen');
+    final dirs = own.map((i) => i.direction).toSet();
+    for (final d in [
+      PossibilityDirection.m3Reduce,
+      PossibilityDirection.m7Keep,
+    ]) {
+      if (!dirs.contains(d)) issues.add('K5: ${area.code} ohne ${d.code}');
+    }
+  }
+  final low = ideas.where((i) => i.lowThreshold).length;
+  if (low * 3 < ideas.length) {
+    issues.add('K5: nur $low von ${ideas.length} Ideen niedrigschwellig');
+  }
+  for (final i in ideas) {
+    if (i.direction == null) issues.add('K5: ${i.id} ohne Richtung');
+    final t = i.text.toLowerCase();
+    if (t.startsWith('du ') || t.contains('solltest') || t.contains('musst')) {
+      issues.add('K5: ${i.id} imperativ');
+    }
+  }
+  return issues;
+}

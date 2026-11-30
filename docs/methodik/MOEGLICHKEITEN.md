@@ -266,3 +266,13 @@ Konsolidierte Liste: `NUTZERFUEHRUNG.md` §19. Dieses Dokument betrifft:
 | 4 | Ableitung der Wege aus dem Modell statt Archetyp-Matching | Produkt-/Methodikentscheidung (Phase 3) |
 | 5 | Sicherheitsgrenzen für Experimente in Gesundheit und Finanzen | fachliche Prüfung |
 | 6 | Validierung: Führen Experimente mit Auswertung zu Rückkehr ohne Druck? (Annahme A5) | Nutzertest |
+
+---
+
+## 12. Festlegungen aus dem PO-Auftrag „Nutzertest-APK“ (2026-11-29) [F]
+
+Festgelegt durch den Product Owner am 2026-11-29, umgesetzt am 2026-11-30. Entscheidung: `DECISIONS.md` ADR-020.
+
+- **K5:** Je Bereich mindestens 12 Ideen über M1–M7 (§3). Mindestens ein Drittel ist kostenlos oder niedrigschwellig (Merkmal `low_threshold`). M3 „Weglassen, loslassen“ und M7 „Beibehalten, beobachten, annehmen“ sind in jedem Bereich vertreten und gleichwertig. Ideen sind als Möglichkeiten formuliert, nie als Aufforderung.
+- **U2:** Ein im Möglichkeitenablauf festgehaltener Versuch (§5) erscheint als „kleiner nächster Schritt“ in der Zusammenfassung der Sitzung und in „Entwicklung“.
+- Die ergänzten Ideen sind `provisional` und fachlich zu prüfen; Sicherheitsgrenzen für Experimente in Gesundheit und Finanzen bleiben offen (§11 Nr. 5).

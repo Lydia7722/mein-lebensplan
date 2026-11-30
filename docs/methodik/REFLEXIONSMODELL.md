@@ -445,3 +445,22 @@ Die konsolidierte Liste aller offenen Entscheidungen und fachlichen Prüfpunkte 
 | 5 | Selbsteinschätzungsskalen im Erleben (`BESTANDSAUFNAHME.md` §4.4) | Methodikentscheidung |
 | 6 | weitere Themen aus TXT §18 (Bildung, Politik, Kultur, Digitalität, Sexualität, Migration) als Querschnittsthemen oder Unterthemen | Methodikentscheidung |
 | 7 | Arbeitsbeschreibung „Alltag & Lebensgestaltung“ (hier aus TXT §12.1 übernommen) bestätigen | Bestätigung |
+
+---
+
+## 11. Festlegungen aus dem PO-Auftrag „Nutzertest-APK“ (2026-11-29) [F]
+
+Festgelegt durch den Product Owner am 2026-11-29, umgesetzt am 2026-11-30 im Katalog-Generator (`tool/catalog/enrichment.dart`). Alle ergänzten Inhalte bleiben `provisional` und sind fachlich zu prüfen (FP1). Entscheidung: `DECISIONS.md` ADR-020.
+
+| # | Festlegung [F] | Umsetzung |
+|---|---|---|
+| K1 | Kernfragen erhalten 4–8 Antwortvorschläge plus „Etwas anderes …“ und „Ich weiß es noch nicht“. Je Zelle mindestens 2 Fragen mit Vorschlägen; höchstens 40 % reine Freitext-Kernfragen. | „Ich weiß es noch nicht“ ist bei jeder Frage als ständiges Bedienelement vorhanden (NF R1) und wird nicht zusätzlich als Option geführt [A, Bestätigung offen]. Die Folgefrage „Warum ist dir das wichtig?“ bleibt offen. |
+| K2 | Jede Bedürfnisfrage enthält die Grundbedürfnisse Selbstbestimmung, Wirksamkeit/Können und Verbundenheit (§6.3). | in jeder Bedürfnisfrage mit Optionen, bereichsspezifisch formuliert |
+| K3 | Je Bereich mindestens 4 Optionen mit Querverbindung (`cross_links`). | Verknüpfung bleibt ein Angebot (NF R7) |
+| K4 | Bereiche 4–10 haben mindestens 2 Spannungspaare (§9), deren beide Pole einzeln wählbar sind. | beschreibend formuliert, ohne Wertung |
+| K5 | Je Bereich mindestens 12 Ideen über M1–M7 (`MOEGLICHKEITEN.md` §3), mindestens ein Drittel kostenlos oder niedrigschwellig, Beibehalten und Loslassen gleichwertig, kein Imperativ. | Merkmal `low_threshold` je Idee |
+| K6 | Plausibilitätsprüfung der Wertezuordnung (§6.4). | fehlende Zuordnungen ergänzt, unpassende ersetzt (`editorial.dart`) |
+| K7 | Hilfehinweis „Gewalt und Bedrohung“ geschlechtsneutral mit beiden Hilfetelefonen; Hilfetexte bleiben fachlich zu prüfen (FP). | 116 016 (rund um die Uhr) und 0800 123 99 00 (Mo–Do 8–20, Fr 8–15 Uhr) |
+| K8 | Bereiche 4–10 vom Entwurf auf redigiert. | Status `edited`, weiterhin `provisional` |
+
+Die Mindestwerte prüft `checkContentMinimums` in `lib/content/catalog_validator.dart` als Test.

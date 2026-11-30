@@ -23,6 +23,7 @@ import 'package:mein_lebensplan/reflection/model/vocabulary.dart';
 
 import 'authored_content.dart' as authored;
 import 'editorial.dart' as editorial;
+import 'enrichment.dart' as enrichment;
 import 'rules.dart' as rules;
 
 const _sourcePath = 'docs/methodik/lebenskompass_methodik_recherche.txt';
@@ -422,6 +423,27 @@ Catalog buildCatalog(List<ResearchCell> cells) {
       );
     }
 
+    // K2: fehlende Grundbedürfnisse; K3/K4: ergänzte Pole und
+    // Querverbindungen der ersten Kernfrage (am Ende angehängt).
+    final firstAdds = <enrichment.O>[
+      if (cell.perspective == Perspective.needs)
+        for (final MapEntry(key: need, value: label)
+            in enrichment.baseNeedLabels(cell.area).entries)
+          if (!cellOptions.any((o) => o.needs.contains(need)))
+            enrichment.O(label, needs: [need], k: 'K2'),
+      ...?enrichment.appendToFirstQuestion['q.$prefix.1'],
+    ];
+    for (final spec in firstAdds) {
+      cellOptions.add(
+        _enrichedOption(
+          spec,
+          id: 'o.$prefix.${(cellOptions.length + 1).toString().padLeft(2, '0')}',
+          area: cell.area,
+          perspective: cell.perspective,
+        ),
+      );
+    }
+
     // Allgemeine Muster nach Regeln (nur wo noch kein Pfad gesetzt ist).
     for (var i = 0; i < cellOptions.length; i++) {
       final generic = rules.genericPathFor(cellOptions[i], cell.perspective);
@@ -435,6 +457,41 @@ Catalog buildCatalog(List<ResearchCell> cells) {
     for (var r = 0; r < cell.coreQuestions.length; r++) {
       final text = cell.coreQuestions[r];
       final isWhy = text.startsWith('Warum');
+      final qid = 'q.$prefix.${r + 1}';
+      // K1: weitere Kernfragen mit Optionen.
+      final added = r == 0 ? null : enrichment.coreQuestionOptions[qid];
+      if (added != null) {
+        final ids = <String>[];
+        for (final spec in [...added, enrichment.O(enrichment.other)]) {
+          final id =
+              'o.$prefix.q${r + 1}.${(ids.length + 1).toString().padLeft(2, '0')}';
+          ids.add(id);
+          options.add(
+            _enrichedOption(
+              spec,
+              id: id,
+              area: cell.area,
+              perspective: cell.perspective,
+            ),
+          );
+        }
+        questions.add(
+          Question(
+            id: qid,
+            kind: QuestionKind.core,
+            area: cell.area,
+            perspective: cell.perspective,
+            rank: r,
+            focus: rules.focusFor(text),
+            text: text,
+            variants: editorial.variants[qid] ?? const {},
+            answerType: AnswerType.multi,
+            optionIds: ids,
+            meta: metaFor('TXT ${cell.reference}; Optionen $_enrichSource'),
+          ),
+        );
+        continue;
+      }
       questions.add(
         Question(
           id: 'q.$prefix.${r + 1}',
@@ -448,7 +505,13 @@ Catalog buildCatalog(List<ResearchCell> cells) {
           text: text,
           variants: editorial.variants['q.$prefix.${r + 1}'] ?? const {},
           answerType: r == 0 ? AnswerType.multi : AnswerType.freeText,
-          optionIds: r == 0 ? cellOptions.map((o) => o.id).toList() : const [],
+          // „Etwas anderes“ steht immer am Ende, auch nach Ergänzungen.
+          optionIds: r == 0
+              ? [
+                  ...cellOptions.where((o) => !o.isOther).map((o) => o.id),
+                  ...cellOptions.where((o) => o.isOther).map((o) => o.id),
+                ]
+              : const [],
           meta: metaFor('TXT ${cell.reference}'),
         ),
       );
@@ -462,16 +525,40 @@ Catalog buildCatalog(List<ResearchCell> cells) {
     for (var i = 0; i < cell.nextSteps.length; i++) {
       final label = _cleanLabel(cell.nextSteps[i]);
       if (label.startsWith('Etwas anderes')) continue;
+      final ideaId =
+          'i.${cell.area.code}.${(i + 1).toString().padLeft(2, '0')}';
       ideas.add(
         Idea(
-          id: 'i.${cell.area.code}.${(i + 1).toString().padLeft(2, '0')}',
+          id: ideaId,
           area: cell.area,
           text: label,
           direction:
-              editorial
-                  .ideaDirections['i.${cell.area.code}.${(i + 1).toString().padLeft(2, '0')}'] ??
+              editorial.ideaDirections[ideaId] ??
+              enrichment.ideaDirections[ideaId] ??
               rules.ideaDirection(label),
+          lowThreshold: enrichment.lowThresholdExisting.contains(ideaId),
           meta: metaFor('TXT ${cell.reference}'),
+        ),
+      );
+    }
+  }
+
+  // K5: ergänzte Ideen je Bereich, Nummerierung fortgesetzt.
+  for (final MapEntry(key: area, value: specs)
+      in enrichment.addedIdeas.entries) {
+    var count = ideas.where((i) => i.area == area).length;
+    for (final spec in specs) {
+      ideas.add(
+        Idea(
+          id: 'i.${area.code}.${(++count).toString().padLeft(2, '0')}',
+          area: area,
+          text: spec.text,
+          direction: spec.direction,
+          lowThreshold: spec.lowThreshold,
+          meta: EntryMeta(
+            source: '$_enrichSource, K5',
+            editorial: EditorialStatus.edited,
+          ),
         ),
       );
     }
@@ -490,6 +577,45 @@ Catalog buildCatalog(List<ResearchCell> cells) {
     crossLinkHints: hints,
     helpResources: authored.helpResources(),
   );
+}
+
+const _enrichSource = enrichment.source;
+
+/// Option aus der Anreicherung: Regeln der Perspektive, ausdrücklich
+/// gesetzte Merkmale haben Vorrang.
+AnswerOption _enrichedOption(
+  enrichment.O spec, {
+  required String id,
+  required LifeArea area,
+  required Perspective perspective,
+}) {
+  final base = rules.annotate(
+    id: id,
+    area: area,
+    perspective: perspective,
+    label: spec.label,
+    meta: EntryMeta(
+      source: '$_enrichSource, ${spec.k}',
+      editorial: EditorialStatus.edited,
+    ),
+  );
+  if (base.isOther) return base;
+  final json = base.toJson();
+  void put(String key, List<Object>? list) {
+    if (list == null) return;
+    if (list.isEmpty) {
+      json.remove(key);
+    } else {
+      json[key] = list;
+    }
+  }
+
+  put('needs', spec.needs?.map((e) => e.code).toList());
+  put('values', spec.values?.map((e) => e.code).toList());
+  put('tensions', spec.tensions?.map((e) => e.toJson() as Object).toList());
+  put('cross_links', spec.cross?.map((e) => e.code).toList());
+  if (spec.direction != null) json['direction'] = spec.direction!.code;
+  return AnswerOption.fromJson(json);
 }
 
 String _cleanLabel(String label) {

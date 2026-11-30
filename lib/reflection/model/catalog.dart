@@ -440,6 +440,7 @@ final class Idea {
     required this.text,
     required this.meta,
     this.direction,
+    this.lowThreshold = false,
   });
 
   final String id;
@@ -448,6 +449,9 @@ final class Idea {
   final PossibilityDirection? direction;
   final EntryMeta meta;
 
+  /// Kostenlos oder niedrigschwellig (PO-Auftrag 2026-11-29, K5).
+  final bool lowThreshold;
+
   factory Idea.fromJson(Map<String, dynamic> json) => Idea(
     id: json['id'] as String,
     area: LifeArea.fromCode(json['area'] as String),
@@ -455,6 +459,7 @@ final class Idea {
     direction: json['direction'] == null
         ? null
         : PossibilityDirection.fromCode(json['direction'] as String),
+    lowThreshold: json['low_threshold'] as bool? ?? false,
     meta: EntryMeta.fromJson(json),
   );
 
@@ -463,6 +468,7 @@ final class Idea {
     'area': area.code,
     'text': text,
     if (direction != null) 'direction': direction!.code,
+    if (lowThreshold) 'low_threshold': true,
     ...meta.toJson(),
   };
 }

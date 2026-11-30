@@ -454,6 +454,29 @@ JTBD Engine, erweiterte Personalisierung, Recommendation Engine, Push Engine und
 
 ---
 
+## ADR-020: Katalog-Anreicherung und Erkenntnis-Darstellung für den Nutzertest (K1–K8, U1–U3)
+
+**Status:** Entschieden (2026-11-29) durch den Product Owner im Auftrag „Nutzertest-APK ‚Lebenskompass‘ (S4–S9 und Katalog-Anreicherung)“. Umgesetzt 2026-11-30.
+
+**Kontext:** Die Katalogprüfung zeigte viele reine Freitextfragen (73 % der Kernfragen), wenige Querverbindungen und Spannungspole in den Bereichen 4–10, wenige Ideen je Bereich und Grundbedürfnisse, die kaum vorkommen. Für einen Nutzertest mit 5–8 Personen soll die Reflexion leichter beantwortbar und greifbarer werden.
+
+**Entscheidung:**
+- **K1–K8** (Inhalte): festgehalten in `docs/methodik/REFLEXIONSMODELL.md` §11 und `MOEGLICHKEITEN.md` §12. Umgesetzt im Generator `tool/catalog/` (`enrichment.dart`, `editorial.dart`, `authored_content.dart`); bestehende IDs bleiben erhalten. Alle neuen Inhalte haben `review: provisional` und die Quelle „PO-Auftrag 2026-11-29“. Die Mindestwerte prüft ein Test (`checkContentMinimums`).
+- **U1–U3** (Darstellung): festgehalten in `docs/methodik/ERKENNTNISLOGIK.md` §13.
+- Regeln R0–R12, Budgets sowie Belastungs- und Schutzlogik bleiben unverändert. Neue Optionen erhalten ihre Merkmale über dieselben Regeln wie bestehende (`rules.annotate`); ausdrücklich gesetzte Merkmale (Bedürfnisse, Werte, Pole, Querverbindungen, Richtung) haben Vorrang.
+
+**Auslegung zur Bestätigung:** „Ich weiß es noch nicht“ (K1) ist bei jeder Frage bereits ein ständiges Bedienelement (NF R1, mit „Offen lassen“ und „Hilfe zur Orientierung“). Es wird deshalb nicht zusätzlich als Antwortoption angelegt, weil eine Option eine benannte Antwort wäre und die Bedeutung von R1 verschieben würde.
+
+**Messung (Leerlauf, 300 Läufe je Bereich, `tool/measure/idle_rate.dart`):** vor K1–K5 2,0 % Leerlauf, 2,4 Fragen bis zum ersten Angebot; danach 1,9 % und 2,4. Das Ziel „unter 20 %“ war schon vorher erreicht; die Anreicherung wirkt vor allem nach dem ersten Angebot.
+
+**Verworfene Alternativen:** Optionen von Hand im JSON (nicht reproduzierbar, ID-Risiko); „Ich weiß es noch nicht“ als zusätzliche Option (doppelt zum Bedienelement, verschiebt R1).
+
+**Abhängigkeiten:** ADR-017 (Schutzlogik ohne KI); `docs/technik/UMSETZUNGSPLAN_LEBENSKOMPASS.md` §3–§4.
+
+**Offene Punkte:** fachliche Prüfung aller neuen Inhalte (FP1) und der Hilfetexte inkl. Erreichbarkeitszeiten (FP7); Bestätigung der Auslegung zu „Ich weiß es noch nicht“.
+
+---
+
 ## Bewusst nicht getroffene Entscheidungen
 
 Diese Punkte sind absichtlich **nicht** fixiert. „Phase“ bezieht sich auf den Phasenplan in `MASTER_SPEC.md` §75 (v1.1).

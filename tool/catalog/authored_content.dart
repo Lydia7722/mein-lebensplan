@@ -399,12 +399,16 @@ List<HelpResource> helpResources() => [
   HelpResource(
     id: 'h.violence',
     title: 'Gewalt und Bedrohung',
+    // K7 (PO-Auftrag 2026-11-29): geschlechtsneutral, beide Nummern;
+    // Erreichbarkeit fachlich zu prüfen (FP).
     text:
-        'Das Hilfetelefon „Gewalt gegen Frauen“ berät rund um die Uhr, '
-        'kostenfrei und anonym, auch Angehörige.',
-    contact: '116 016',
+        'Beratung ist kostenfrei und anonym, auch für Angehörige. '
+        'Hilfetelefon „Gewalt gegen Frauen“: 116 016, rund um die Uhr. '
+        'Hilfetelefon „Gewalt an Männern“: 0800 123 99 00, '
+        'Mo–Do 8–20 Uhr, Fr 8–15 Uhr.',
+    contact: '116 016 · 0800 123 99 00',
     areas: const [LifeArea.love, LifeArea.family, LifeArea.home],
-    meta: meta('NEU (RM 8.2)'),
+    meta: meta('NEU (RM 8.2; K7 PO-Auftrag 2026-11-29)'),
   ),
   HelpResource(
     id: 'h.debt',

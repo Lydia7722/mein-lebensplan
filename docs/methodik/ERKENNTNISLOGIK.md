@@ -238,3 +238,15 @@ Konsolidierte Liste: `NUTZERFUEHRUNG.md` §19. Dieses Dokument betrifft:
 | 6 | Wiederaufgreifen verworfener Erkenntnisse in Plus (§9) | Produktentscheidung |
 | 7 | Visuelle Unterscheidung Vorschlag/Erkenntnis (§10.2) | UX-Entscheidung |
 | 8 | Nutzertest: Werden Free-Muster als hilfreich oder banal erlebt? (Annahme A3) | Validierung |
+
+---
+
+## 13. Festlegungen aus dem PO-Auftrag „Nutzertest-APK“ (2026-11-29) [F]
+
+Festgelegt durch den Product Owner am 2026-11-29, umgesetzt am 2026-11-30 (S5). Entscheidung: `DECISIONS.md` ADR-020.
+
+| # | Festlegung [F] | Umsetzung |
+|---|---|---|
+| U1 | Die eigenen Worte des Nutzers werden wörtlich gespiegelt („Du hast geschrieben: …“), nicht umformuliert. | Erkenntnisablauf und Angebotsansicht zeigen Freitexte unverändert |
+| U2 | Jede Sitzung endet mit einer greifbaren Zusammenfassung: Bedürfnisse, Werte, Erkenntnis, nächster kleiner Schritt. Sie ist im Kompass wieder auffindbar. | Abschlussansicht; „Deine letzten Reflexionen“ im Kompass |
+| U3 | Die Kompass-Landkarte „Was ich über mich weiß“ zeigt je Bereich Bedürfnisse und Werte, wiederkehrende Themen und festgehaltene Erkenntnisse; jede Angabe ist änderbar. | keine Punktwerte, keine Fortschrittsanzeige |
