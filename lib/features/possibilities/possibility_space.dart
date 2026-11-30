@@ -125,8 +125,12 @@ String? _relation(Catalog catalog, SessionState s) {
     for (final id in a.optionIds) {
       final o = catalog.option(id);
       if (o == null || o.isOther) continue;
-      if (a.perspective == Perspective.needs) need = o.label;
-      if (a.perspective == Perspective.valuesMotives) value = o.label;
+      if (a.perspective == Perspective.needs && o.needs.isNotEmpty) {
+        need = o.label;
+      }
+      if (a.perspective == Perspective.valuesMotives && o.values.isNotEmpty) {
+        value = o.label;
+      }
     }
   }
   final label = need ?? value;

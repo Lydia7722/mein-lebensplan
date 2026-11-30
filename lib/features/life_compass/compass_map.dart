@@ -221,6 +221,10 @@ class _AreaCard extends ConsumerWidget {
       for (final id in a.optionIds) {
         final o = data.catalog.option(id);
         if (o == null || o.isOther) continue;
+        // Präzisierungen aus Pfadfragen tragen keine Kategorie.
+        if (identical(target, needs) ? o.needs.isEmpty : o.values.isEmpty) {
+          continue;
+        }
         if (target.any((e) => e.$2 == o.label)) continue;
         target.add((a, o.label));
       }

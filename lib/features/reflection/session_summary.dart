@@ -110,9 +110,11 @@ final class _Builder {
     for (final id in optionIds) {
       final o = catalog.option(id);
       if (o == null || o.isOther || o.selectsArea != null) continue;
+      // Nur Optionen mit Bedürfnis- bzw. Wertekategorie zählen als solche;
+      // Präzisierungen aus Pfadfragen (z. B. „Gedanken“) sind Angaben.
       final target = switch (perspective) {
-        Perspective.needs => needs,
-        Perspective.valuesMotives => values,
+        Perspective.needs when o.needs.isNotEmpty => needs,
+        Perspective.valuesMotives when o.values.isNotEmpty => values,
         _ => named,
       };
       if (!target.contains(o.label)) target.add(o.label);
