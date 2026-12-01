@@ -362,7 +362,7 @@ final class _Run {
     final pq = _pendingQuestion(input.questionId);
     final question = catalog.question(pq.questionId)!;
     for (final id in input.optionIds) {
-      if (!question.optionIds.contains(id)) {
+      if (!question.acceptsOption(id)) {
         throw ReflectionInputError(
           'Option $id gehört nicht zu ${question.id}.',
         );
@@ -796,7 +796,7 @@ final class _Run {
     }
     final question = catalog.question(old.questionId)!;
     for (final id in input.optionIds) {
-      if (!question.optionIds.contains(id)) {
+      if (!question.acceptsOption(id)) {
         throw ReflectionInputError(
           'Option $id gehört nicht zu ${question.id}.',
         );

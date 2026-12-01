@@ -760,3 +760,19 @@ Zentrale Liste für `NUTZERFUEHRUNG.md`, `REFLEXIONSMODELL.md`, `ERKENNTNISLOGIK
 | FP8 | Ergänzte Vertiefungspfade und Schutzlogik (`REFLEXIONSMODELL.md` §7, §8), neue Antwortoptionen (z. B. Ruhestand-Spannung) |
 | FP9 | Sensible Muster in Free (`ERKENNTNISLOGIK.md` §3.4); Sicherheitsgrenzen für Experimente (`MOEGLICHKEITEN.md` §5.2) |
 | FP10 | Plus: Belastungserkennung aus ausdrücklichen Aussagen |
+
+### 19.3 Schutzmerkmale aus Schlagwörtern – zur fachlichen Prüfung [FP] (Stand 2026-12-01)
+
+**Grundsatz (PO-Entscheidung 2026-12-01, `DECISIONS.md` ADR-021):** Schutzmerkmale (`protection`) dürfen ohne fachliche Prüfung nur **vorsichtiger**, nie lockerer werden. Die folgenden Zuordnungen entstehen über Schlagwörter der Generator-Regeln. Sie sind möglicherweise zu vorsichtig, bleiben aber **unverändert**, bis die fachliche Prüfung entscheidet.
+
+| Option | Zuordnung (Schlagwort) | Einschätzung |
+|---|---|---|
+| `o.meaning.resources.08` „Erfahrung mit Krisen“ | `sensitive` („krise“) | Beschreibt eine Ressource (bewältigte Erfahrung), keine aktuelle Belastung. Vermutlich zu vorsichtig. Folge: Der Faden gilt als sensibel, Muster-Erkenntnisse entfallen dort. |
+| `o.finances.resources.05` „Schuldenberatung“, `o.finances.resources.dp1.1.02` „Schuldnerberatung“ | `sensitive` („schulden“) | Nennt ein Hilfsangebot, keine Belastung. Das Thema Schulden ist aber oft schambesetzt. Prüfen, ob ein Hilfsangebot als Ressource ohne Schutzmerkmal gelten kann. |
+| `o.finances.tensions.06` „Ich möchte unabhängig sein, bin aber auf Unterstützung angewiesen.“, `o.meaning.tensions.11` „Ich bin gerade auf Unterstützung angewiesen“ | `sensitive` („angewiesen“) | Beschreibt einen Spannungspol, nicht zwingend eine Notlage. Möglicherweise zu vorsichtig. Angewiesensein kann aber auf eine belastende Abhängigkeit hinweisen. |
+| `o.leisure.experience.10` „Schuldgefühl“, `o.leisure.experience.q2.06` „Schuldig, wenn ich nichts tue“ | `sensitive` („schuld“) | Alltägliches schlechtes Gewissen in der Freizeit. Vermutlich zu vorsichtig. Im Bereich Finanzen oder Familie ist dasselbe Wort enger mit Scham verbunden. |
+
+Bereits entschieden (2026-12-01, vorläufig [FP]):
+- „Ich erlebe Zweifel oder Verlust an Orientierung.“ ohne Lebenssituation *Trauer*; bleibt `sensitive`.
+- Sicherheitsfrage Liebe, Option „Meistens“: `sensitive`.
+- `o.love.situation.05` „Ich erlebe eine Trennung oder einen Verlust.“ ist zurückgezogen und aufgeteilt in „Ich erlebe eine Trennung.“ (*Trennung*, `sensitive`) und „Ich trauere um einen Menschen.“ (*Trauer*, `sensitive`). Die alte ID wird nicht wieder vergeben; gespeicherte Antworten bleiben lesbar.

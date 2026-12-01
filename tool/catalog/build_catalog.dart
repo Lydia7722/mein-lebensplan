@@ -265,6 +265,10 @@ Catalog buildCatalog(List<ResearchCell> cells) {
         ),
       );
       option = editorial.override(cell.reference, option);
+      // Zurückgezogene Optionen werden nicht mehr erzeugt; ihre ID bleibt
+      // vergeben (Zählung läuft weiter) und der bisherige Eintrag bleibt
+      // als `deprecated` lesbar (_keepDeprecated, ID-Register).
+      if (editorial.retiredOptions.containsKey(id)) continue;
       cellOptions.add(option);
     }
 
@@ -510,6 +514,15 @@ Catalog buildCatalog(List<ResearchCell> cells) {
               ? [
                   ...cellOptions.where((o) => !o.isOther).map((o) => o.id),
                   ...cellOptions.where((o) => o.isOther).map((o) => o.id),
+                ]
+              : const [],
+          retiredOptionIds: r == 0
+              ? [
+                  for (final id in editorial.retiredOptions.keys)
+                    if (RegExp(
+                      '^o\\.${RegExp.escape(prefix)}\\.\\d+\$',
+                    ).hasMatch(id))
+                      id,
                 ]
               : const [],
           meta: metaFor('TXT ${cell.reference}'),

@@ -487,6 +487,25 @@ JTBD Engine, erweiterte Personalisierung, Recommendation Engine, Push Engine und
 
 ---
 
+## ADR-021: Schutzmerkmale nur vorsichtiger, nie lockerer ohne fachliche Prüfung
+
+**Status:** Entschieden (2026-12-01) durch den Product Owner.
+
+**Kontext:** Schutzmerkmale (`protection`) und Lebenssituationen der Antwortoptionen entstehen im Generator teils über Schlagwörter (`tool/catalog/rules.dart`). Die Durchsicht vom 2026-12-01 fand Fehlzuordnungen in beide Richtungen.
+
+**Entscheidung:**
+- Ohne fachliche Prüfung dürfen Schutzmerkmale nur **verschärft** werden (z. B. `none` → `sensitive`), nie gelockert.
+- Zuordnungen, die vermutlich zu vorsichtig sind, bleiben unverändert und stehen zur Prüfung in `docs/methodik/NUTZERFUEHRUNG.md` §19.3.
+- Fehlzuordnungen einer Lebenssituation dürfen korrigiert werden, wenn das Schutzmerkmal gleich bleibt oder strenger wird.
+- Muss eine Option inhaltlich getrennt werden, wird sie zurückgezogen (`deprecated`, ID nie neu vergeben, in `retired_options` der Frage weiter abspielbar) und durch neue Optionen mit neuen IDs ersetzt.
+- Alle so geänderten Inhalte bleiben `provisional` [FP].
+
+**Umsetzung 2026-12-01:** „Zweifel oder Verlust an Orientierung“ ohne *Trauer*; Sicherheitsfrage Liebe „Meistens“ → `sensitive`; `o.love.situation.05` aufgeteilt in Trennung (`o.love.situation.12`) und Trauer (`o.love.situation.13`).
+
+**Abhängigkeiten:** ADR-017 (Schutzlogik auch ohne KI), ADR-020.
+
+---
+
 ## Bewusst nicht getroffene Entscheidungen
 
 Diese Punkte sind absichtlich **nicht** fixiert. „Phase“ bezieht sich auf den Phasenplan in `MASTER_SPEC.md` §75 (v1.1).

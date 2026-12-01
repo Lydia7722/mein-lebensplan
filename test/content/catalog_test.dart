@@ -112,6 +112,29 @@ void main() {
     expect(checkContentMinimums(catalog), isEmpty);
   });
 
+  test('Aufteilung von o.love.situation.05 (2026-12-01, FP)', () {
+    final q = catalog.question('q.love.situation.1')!;
+    final old = catalog.option('o.love.situation.05')!;
+    expect(old.meta.deprecated, isTrue);
+    expect(q.optionIds, isNot(contains(old.id)));
+    expect(q.retiredOptionIds, [old.id]);
+    final labels = {
+      for (final id in q.optionIds) catalog.option(id)!.label: id,
+    };
+    final separation = catalog.option(labels['Ich erlebe eine Trennung.']!)!;
+    final grief = catalog.option(labels['Ich trauere um einen Menschen.']!)!;
+    expect(separation.lifeSituation, LifeSituationType.separation);
+    expect(grief.lifeSituation, LifeSituationType.grief);
+    for (final o in [separation, grief]) {
+      expect(o.protection, ProtectionTag.sensitive);
+      expect(o.meta.reviewStatus, ReviewStatus.provisional);
+      expect(o.id, isNot(old.id));
+    }
+    expect(catalog.options.last.id, isNotEmpty);
+    expect(catalog.option('o.love.situation.11')!.isOther, isTrue);
+    expect(q.optionIds.last, 'o.love.situation.11');
+  });
+
   test('Metadaten-Korrekturen 2026-12-01 (FP)', () {
     final loss = catalog.option('o.meaning.situation.04')!;
     expect(loss.lifeSituation, isNull);

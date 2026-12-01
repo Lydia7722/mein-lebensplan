@@ -2267,13 +2267,17 @@
         "o.love.situation.02",
         "o.love.situation.03",
         "o.love.situation.04",
-        "o.love.situation.05",
         "o.love.situation.06",
         "o.love.situation.07",
         "o.love.situation.08",
         "o.love.situation.09",
         "o.love.situation.10",
+        "o.love.situation.12",
+        "o.love.situation.13",
         "o.love.situation.11"
+      ],
+      "retired_options": [
+        "o.love.situation.05"
       ],
       "source": "TXT 6.2",
       "review": "provisional",
@@ -11353,16 +11357,6 @@
       "editorial": "edited"
     },
     {
-      "id": "o.love.situation.05",
-      "label": "Ich erlebe eine Trennung oder einen Verlust.",
-      "burden": "none",
-      "protection": "sensitive",
-      "life_situation": "separation",
-      "source": "TXT 6.2",
-      "review": "provisional",
-      "editorial": "edited"
-    },
-    {
       "id": "o.love.situation.06",
       "label": "Ich lebe getrennt von meinem Partner oder meiner Partnerin.",
       "burden": "none",
@@ -11416,6 +11410,26 @@
       "protection": "none",
       "is_other": true,
       "source": "TXT 6.2",
+      "review": "provisional",
+      "editorial": "edited"
+    },
+    {
+      "id": "o.love.situation.12",
+      "label": "Ich erlebe eine Trennung.",
+      "burden": "none",
+      "protection": "sensitive",
+      "life_situation": "separation",
+      "source": "NEU (PO-Entscheidung 2026-12-01, Aufteilung o.love.situation.05)",
+      "review": "provisional",
+      "editorial": "edited"
+    },
+    {
+      "id": "o.love.situation.13",
+      "label": "Ich trauere um einen Menschen.",
+      "burden": "none",
+      "protection": "sensitive",
+      "life_situation": "grief",
+      "source": "NEU (PO-Entscheidung 2026-12-01, Aufteilung o.love.situation.05)",
       "review": "provisional",
       "editorial": "edited"
     },
@@ -22803,6 +22817,17 @@
       "source": "NEU (RM 7.2, 8)",
       "review": "provisional",
       "editorial": "edited"
+    },
+    {
+      "id": "o.love.situation.05",
+      "label": "Ich erlebe eine Trennung oder einen Verlust.",
+      "burden": "none",
+      "protection": "sensitive",
+      "life_situation": "separation",
+      "source": "TXT 6.2",
+      "review": "provisional",
+      "editorial": "edited",
+      "deprecated": true
     }
   ],
   "paths": [

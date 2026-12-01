@@ -138,4 +138,20 @@ void main() {
     expect(step.state.answers.length, before);
     expect(step.reaction, isA<ShowOffer>());
   });
+
+  test('Altdaten: Eingabeprotokoll mit zurückgezogener Option bleibt '
+      'abspielbar (o.love.situation.05)', () {
+    final engine = ReflectionEngine(catalog);
+    final log = <ReflectionInput>[
+      const StartSession.direct(LifeArea.love),
+      const AnswerGiven(
+        'q.love.situation.1',
+        optionIds: ['o.love.situation.05'],
+      ),
+    ];
+    final replayed = engine.replay(log);
+    final a = replayed.state.answers.last;
+    expect(a.optionIds, ['o.love.situation.05']);
+    expect(catalog.option('o.love.situation.05')!.label, contains('Trennung'));
+  });
 }

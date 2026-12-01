@@ -294,6 +294,7 @@ final class Question {
     this.optionIds = const [],
     this.allowsFreeText = true,
     this.isWhyQuestion = false,
+    this.retiredOptionIds = const [],
   });
 
   final String id;
@@ -324,6 +325,14 @@ final class Question {
   /// Zählt für die Grenze der Warum-Fragen (NF §6).
   final bool isWhyQuestion;
 
+  /// Zurückgezogene Optionen dieser Frage: nicht mehr angeboten, aber in
+  /// gespeicherten Eingaben weiter gültig (Altdaten bleiben lesbar).
+  final List<String> retiredOptionIds;
+
+  /// Gilt [id] als Option dieser Frage (aktuell oder zurückgezogen)?
+  bool acceptsOption(String id) =>
+      optionIds.contains(id) || retiredOptionIds.contains(id);
+
   String textFor(LifeSituationType? situation) =>
       (situation == null ? null : variants[situation]) ?? text;
 
@@ -350,6 +359,10 @@ final class Question {
     optionIds: (json['options'] as List<dynamic>? ?? const []).cast<String>(),
     allowsFreeText: json['allows_free_text'] as bool? ?? true,
     isWhyQuestion: json['why'] as bool? ?? false,
+    retiredOptionIds: [
+      for (final id in json['retired_options'] as List<dynamic>? ?? const [])
+        id as String,
+    ],
   );
 
   Map<String, dynamic> toJson() => {
@@ -367,6 +380,7 @@ final class Question {
     if (optionIds.isNotEmpty) 'options': optionIds,
     if (!allowsFreeText) 'allows_free_text': false,
     if (isWhyQuestion) 'why': true,
+    if (retiredOptionIds.isNotEmpty) 'retired_options': retiredOptionIds,
     ...meta.toJson(),
   };
 }

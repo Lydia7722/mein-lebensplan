@@ -1326,6 +1326,8 @@ o.love.situation.08
 o.love.situation.09
 o.love.situation.10
 o.love.situation.11
+o.love.situation.12
+o.love.situation.13
 o.love.situation.q2.01
 o.love.situation.q2.02
 o.love.situation.q2.03

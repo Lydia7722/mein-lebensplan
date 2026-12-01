@@ -103,6 +103,20 @@ CatalogValidationReport validateCatalog(Catalog catalog) {
     if (o.label.trim().isEmpty) errors.add('${o.id}: leeres Label');
   }
 
+  // 4a. Zurückgezogene Optionen bleiben als `deprecated` lesbar.
+  for (final q in catalog.questions) {
+    for (final id in q.retiredOptionIds) {
+      final o = catalog.option(id);
+      if (o == null) {
+        errors.add('${q.id}: zurückgezogene Option $id fehlt');
+      } else if (!o.meta.deprecated) {
+        errors.add('${q.id}: zurückgezogene Option $id ist nicht deprecated');
+      } else if (q.optionIds.contains(id)) {
+        errors.add('${q.id}: zurückgezogene Option $id wird noch angeboten');
+      }
+    }
+  }
+
   // 5. Pfade.
   for (final p in catalog.paths) {
     if (p.questionIds.isEmpty) errors.add('${p.id}: Pfad ohne Fragen');

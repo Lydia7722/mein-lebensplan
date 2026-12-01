@@ -10,11 +10,32 @@ import 'package:mein_lebensplan/reflection/model/vocabulary.dart';
 /// Bereiche, deren Inhalte redaktionell durchgesehen sind.
 const Set<LifeArea> editedAreas = {...LifeArea.values};
 
+/// Zurückgezogene Recherche-Optionen (ID → Grund). Sie werden nicht mehr
+/// angeboten, ihre ID wird nie neu vergeben, gespeicherte Antworten bleiben
+/// über den `deprecated`-Eintrag lesbar.
+const Map<String, String> retiredOptions = {
+  'o.love.situation.05':
+      'PO-Entscheidung 2026-12-01: aufgeteilt in „Ich erlebe eine Trennung.“ '
+      'und „Ich trauere um einen Menschen.“',
+};
+
 /// Ergänzte Optionen je Abschnitt (am Ende angehängt, damit die IDs der
 /// Recherche-Optionen stabil bleiben).
 const Map<String, List<({String label, String source})>> addedOptions = {
   // Auslöser des TXT-Pfads 3.6, der in der Recherche keine Option hat.
   '3.6': [(label: 'Ich weiß nicht, was ich kann', source: 'TXT 3.6, RM 7.1')],
+  // PO-Entscheidung 2026-12-01: Aufteilung von o.love.situation.05
+  // („Ich erlebe eine Trennung oder einen Verlust.“) [FP].
+  '6.2': [
+    (
+      label: 'Ich erlebe eine Trennung.',
+      source: 'PO-Entscheidung 2026-12-01, Aufteilung o.love.situation.05',
+    ),
+    (
+      label: 'Ich trauere um einen Menschen.',
+      source: 'PO-Entscheidung 2026-12-01, Aufteilung o.love.situation.05',
+    ),
+  ],
   // Auslöser des TXT-Pfads 4.6, der in der Recherche keine Option hat.
   '4.6': [
     (label: 'Ich weiß nicht, wo ich Unterstützung finde', source: 'TXT 4.6'),
