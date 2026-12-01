@@ -555,7 +555,7 @@ class _ClosedView extends ConsumerWidget {
         FilledButton(
           onPressed: () {
             ref.read(reflectionControllerProvider.notifier).reset();
-            _leave(context);
+            _leave(context, ref);
           },
           child: const Text(ReflectionTexts.backToToday),
         ),
@@ -580,7 +580,7 @@ class _PausedView extends ConsumerWidget {
         FilledButton(
           onPressed: () {
             ref.read(reflectionControllerProvider.notifier).reset();
-            _leave(context);
+            _leave(context, ref);
           },
           child: const Text(ReflectionTexts.backToToday),
         ),
@@ -678,11 +678,9 @@ class _HelpHint extends StatelessWidget {
   );
 }
 
-/// Zurück zu „Heute“: schließt den Screen, wenn er geöffnet wurde.
-void _leave(BuildContext context) {
-  if (context.canPop()) {
-    context.pop();
-  } else {
-    context.go('/today');
-  }
+/// Zurück zu „Heute“, unabhängig davon, von wo aus die Reflexion begann
+/// (PO-Entscheidung 2026-12-01). „Heute“ lädt die offene Sitzung neu.
+void _leave(BuildContext context, WidgetRef ref) {
+  ref.invalidate(openReflectionSessionProvider);
+  context.go('/today');
 }

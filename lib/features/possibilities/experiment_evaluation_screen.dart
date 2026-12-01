@@ -145,9 +145,7 @@ class _ExperimentEvaluationScreenState
                         ),
                         const SizedBox(height: 24),
                         FilledButton(
-                          onPressed: () => context.canPop()
-                              ? context.pop()
-                              : context.go('/today'),
+                          onPressed: () => context.go('/today'),
                           child: const Text(ReflectionTexts.backToToday),
                         ),
                       ]

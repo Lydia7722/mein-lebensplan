@@ -14,6 +14,8 @@ import 'package:mein_lebensplan/features/help_flows/help_flow_definitions.dart';
 import 'package:mein_lebensplan/features/help_flows/help_flow_view.dart';
 import 'package:mein_lebensplan/features/reflection/reflection_providers.dart';
 import 'package:mein_lebensplan/features/reflection/reflection_texts.dart';
+import 'package:mein_lebensplan/features/life_compass/life_compass_screen.dart';
+import 'package:mein_lebensplan/features/today/today_screen.dart';
 import 'package:mein_lebensplan/main.dart';
 import 'package:mein_lebensplan/reflection/engine/inputs.dart';
 import 'package:mein_lebensplan/reflection/engine/state.dart';
@@ -220,6 +222,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(ReflectionTexts.closedCalm), findsOneWidget);
     expect(find.text(ReflectionTexts.help), findsWidgets);
+  });
+
+  testWidgets('„Zurück zu Heute“ führt auch aus dem Kompass zu „Heute“', (
+    tester,
+  ) async {
+    await pumpApp(tester, '/life-compass');
+    await tester.tap(find.text('Einen Bereich näher betrachten'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Weitere Möglichkeiten'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(ReflectionTexts.close));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(ReflectionTexts.backToToday));
+    await tester.tap(find.text(ReflectionTexts.backToToday));
+    await tester.pumpAndSettle();
+    expect(find.byType(TodayScreen), findsOneWidget);
+    expect(find.byType(LifeCompassScreen), findsNothing);
   });
 
   group('Hilfeführungen (S7, NF §13)', () {
