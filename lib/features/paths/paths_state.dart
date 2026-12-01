@@ -78,21 +78,22 @@ class PathArchetype {
 }
 
 String _connection(String value, String need, String wish, String closing) {
-  return 'Diese Verbindung ergibt sich aus dem, was du uns erzählt hast: '
-      'dass dir gerade $value wichtig ist, dass du vor allem $need brauchst '
-      'und dass du dir wünschst, $wish. $closing';
+  return 'Du hast gesagt: Dir ist gerade $value wichtig. Du brauchst vor '
+      'allem $need. Und du wünschst dir, $wish. $closing';
 }
 
+// Texte der Wege: VORLÄUFIG [A], fachlich zu prüfen. Überarbeitet am
+// 2026-12-01 (PO-Entscheidung): Du-Form, keine Imperative, Sätze möglichst
+// unter 20 Wörtern, Inhalt und Bedeutung unverändert.
 final List<PathArchetype> _archetypes = [
   PathArchetype(
     id: 'entschleunigung',
     title: 'Entschleunigung',
     teaser: 'Weniger, nicht mehr.',
     einordnung:
-        'Manche Phasen fühlen sich nicht danach an, dass etwas fehlt, '
-        'sondern danach, dass zu viel gleichzeitig da ist. Entschleunigung '
-        'ist kein Rückzug aus dem Leben, sondern der Versuch, wieder '
-        'Abstand zwischen die Dinge zu bekommen.',
+        'Manchmal fehlt nichts, sondern es ist zu viel gleichzeitig da. '
+        'Entschleunigung ist kein Rückzug aus dem Leben. Sie ist der '
+        'Versuch, wieder Abstand zwischen die Dinge zu bekommen.',
     facets: const [
       'Weniger Termine, mehr Lücken dazwischen',
       'Ein Kopf, der nicht ständig vorausdenkt',
@@ -102,34 +103,34 @@ final List<PathArchetype> _archetypes = [
       PathExperiment(
         mode: 'weglassen',
         text:
-            'Streich diese Woche einen einzigen Termin, der nicht '
+            'Diese Woche einen einzigen Termin streichen, der nicht '
             'zwingend nötig ist.',
       ),
       PathExperiment(
         mode: 'beobachten',
         text:
-            'Bemerke einen Tag lang, wann sich etwas in dir entspannt — '
-            'ohne dass du dafür etwas verändern musst.',
+            'Einen Tag lang bemerken, wann sich etwas in dir entspannt. '
+            'Ohne dafür etwas zu verändern.',
       ),
       PathExperiment(
         mode: 'verändern',
         text:
-            'Leg zwischen zwei festen Terminen an einem Tag eine kleine '
-            'Lücke ein, in der nichts geplant ist.',
+            'An einem Tag eine kleine Lücke zwischen zwei Terminen '
+            'lassen, in der nichts geplant ist.',
       ),
     ],
     moreExperiments: const [
       PathExperiment(
         mode: 'sprechen',
         text:
-            'Sag jemandem, der viel von dir erwartet, dass du diese '
-            'Woche eine Sache weniger übernimmst.',
+            'Jemandem, der viel von dir erwartet, sagen: Diese Woche '
+            'übernimmst du eine Sache weniger.',
       ),
       PathExperiment(
         mode: 'aufschreiben',
         text:
-            'Schreib auf, was passieren würde, wenn du eine Woche '
-            'lang niemandem sofort antworten würdest.',
+            'Aufschreiben, was passieren würde, wenn du eine Woche lang '
+            'niemandem sofort antwortest.',
       ),
     ],
     questions: const [
@@ -145,7 +146,7 @@ final List<PathArchetype> _archetypes = [
       s.value?.phrase ?? 'dir wichtige Dinge',
       s.need?.phrase ?? 'das, was dir gerade fehlt',
       s.wish?.phrase ?? 'ein neuer Anfang',
-      'Drei Signale, die in eine ähnliche Richtung zeigen: weniger, '
+      'Vielleicht zeigt das in eine Richtung: weniger, '
       'nicht mehr.',
     ),
     werte: const {'Ruhe'},
@@ -157,10 +158,9 @@ final List<PathArchetype> _archetypes = [
     title: 'Aufbruch',
     teaser: 'Energie, die einen Anfang sucht.',
     einordnung:
-        'Manchmal ist es nicht ein einzelner Wunsch, sondern das '
-        'Zusammentreffen mehrerer Kräfte, das eine Aufbruchsstimmung '
-        'erzeugt — der Wunsch, sich zu entwickeln, gepaart mit Lust auf '
-        'echten Einsatz.',
+        'Aufbruchsstimmung entsteht oft nicht aus einem einzelnen Wunsch. '
+        'Mehrere Kräfte treffen zusammen: der Wunsch, dich zu entwickeln, '
+        'und Lust auf echten Einsatz.',
     facets: const [
       'Ein Anfang, der noch offen ist',
       'Energie, die gerade nach einem Ziel sucht',
@@ -170,34 +170,34 @@ final List<PathArchetype> _archetypes = [
       PathExperiment(
         mode: 'ausprobieren',
         text:
-            'Beginne diese Woche etwas ganz Kleines, das mit deinem '
-            'Anfangsgedanken zu tun hat — es muss nicht fertig werden.',
+            'Diese Woche etwas ganz Kleines beginnen, das mit deinem '
+            'Anfangsgedanken zu tun hat. Es muss nicht fertig werden.',
       ),
       PathExperiment(
         mode: 'sprechen',
         text:
-            'Erzähl jemandem von der Idee, bevor sie zu ausgereift '
-            'klingt — und schau, welche Fragen zurückkommen.',
+            'Jemandem von der Idee erzählen, solange sie noch unfertig '
+            'ist. Und schauen, welche Fragen zurückkommen.',
       ),
       PathExperiment(
         mode: 'verändern',
         text:
-            'Räum einer bestehenden Aufgabe mehr Anspruch ein, statt '
-            'eine komplett neue zu beginnen.',
+            'Einer bestehenden Aufgabe mehr Anspruch geben, statt eine '
+            'ganz neue zu beginnen.',
       ),
     ],
     moreExperiments: const [
       PathExperiment(
         mode: 'aufschreiben',
         text:
-            'Schreib die ersten drei Schritte auf, die zu deinem '
-            'Vorhaben gehören würden — ohne sie schon zu gehen.',
+            'Die ersten drei Schritte deines Vorhabens aufschreiben, '
+            'ohne sie schon zu gehen.',
       ),
       PathExperiment(
         mode: 'Raum schaffen',
         text:
-            'Blockier dir ein festes Zeitfenster für den Anfang, '
-            'bevor der Alltag es sich wieder zurückholt.',
+            'Ein festes Zeitfenster für den Anfang reservieren, bevor '
+            'der Alltag es sich zurückholt.',
       ),
     ],
     questions: const [
@@ -206,8 +206,8 @@ final List<PathArchetype> _archetypes = [
       'Was würdest du tun, wenn du sicher wüsstest, dass es gelingt?',
     ],
     moreQuestions: const [
-      'Was hält dich bisher vom Anfangen ab — fehlende Zeit, fehlende '
-          'Klarheit, oder etwas anderes?',
+      'Was hält dich bisher vom Anfangen ab: Zeit, Klarheit oder etwas '
+          'anderes?',
       'Wer könnte dir beim Anfangen helfen, ohne dir die Sache '
           'abzunehmen?',
     ],
@@ -215,8 +215,7 @@ final List<PathArchetype> _archetypes = [
       s.value?.phrase ?? 'dir wichtige Dinge',
       s.need?.phrase ?? 'das, was dir gerade fehlt',
       s.wish?.phrase ?? 'ein neuer Anfang',
-      'Alle drei Antworten deuten auf denselben Punkt: dass gerade '
-      'Bewegung ansteht.',
+      'Das könnte heißen, dass gerade Bewegung ansteht.',
     ),
     werte: const {'Wachstum'},
     beduerfnisse: const {'Herausforderung'},
@@ -227,10 +226,9 @@ final List<PathArchetype> _archetypes = [
     title: 'Stimmiger Wechsel',
     teaser: 'Veränderung, die nicht alles aufs Spiel setzt.',
     einordnung:
-        'Der Wunsch nach Veränderung und das Bedürfnis nach Sicherheit '
-        'schließen sich nicht aus, auch wenn sie das zunächst scheinen. '
-        'Oft geht es weniger um einen radikalen Schnitt als um einen '
-        'Wechsel, der trägt.',
+        'Veränderung und Sicherheit scheinen sich zunächst auszuschließen. '
+        'Sie können aber beide Platz haben. Oft geht es weniger um einen '
+        'radikalen Schnitt als um einen Wechsel, der trägt.',
     facets: const [
       'Ein neuer Inhalt, kein neues Risiko',
       'Sinn, der im aktuellen Rahmen fehlt',
@@ -240,35 +238,34 @@ final List<PathArchetype> _archetypes = [
       PathExperiment(
         mode: 'sprechen',
         text:
-            'Sprich mit jemandem, der einen Wechsel behutsam angegangen '
-            'ist, statt alles auf einmal umzustellen.',
+            'Mit jemandem sprechen, der einen Wechsel behutsam '
+            'angegangen ist, statt alles auf einmal umzustellen.',
       ),
       PathExperiment(
         mode: 'beobachten',
         text:
-            'Halt eine Woche lang fest, in welchen Momenten deiner '
-            'Arbeit sich Sinn zeigt — und in welchen nicht.',
+            'Eine Woche lang festhalten, in welchen Momenten deiner '
+            'Arbeit sich Sinn zeigt und in welchen nicht.',
       ),
       PathExperiment(
         mode: 'aufschreiben',
         text:
-            'Schreib auf, was an deiner jetzigen Situation bleiben '
-            'dürfte, selbst wenn sich vieles andere ändert.',
+            'Aufschreiben, was an deiner jetzigen Situation bleiben '
+            'dürfte, auch wenn sich vieles ändert.',
       ),
     ],
     moreExperiments: const [
       PathExperiment(
         mode: 'verändern',
         text:
-            'Verändere an deiner jetzigen Situation eine kleine Sache '
-            'in die Richtung, die dir vorschwebt — als Test, nicht als '
-            'Entscheidung.',
+            'Eine kleine Sache in die Richtung verändern, die dir '
+            'vorschwebt. Als Test, nicht als Entscheidung.',
       ),
       PathExperiment(
         mode: 'sprechen',
         text:
-            'Sprich unverbindlich mit jemandem aus dem Bereich, der '
-            'dich reizt, ohne dass daraus etwas werden muss.',
+            'Unverbindlich mit jemandem aus dem Bereich sprechen, der '
+            'dich reizt. Daraus muss nichts werden.',
       ),
     ],
     questions: const [
@@ -287,8 +284,8 @@ final List<PathArchetype> _archetypes = [
       s.value?.phrase ?? 'dir wichtige Dinge',
       s.need?.phrase ?? 'das, was dir gerade fehlt',
       s.wish?.phrase ?? 'ein neuer Anfang',
-      'Du suchst dabei nicht nach Risiko, sondern nach einer Veränderung, '
-      'die zu dem passt, was dir ohnehin schon wichtig ist.',
+      'Vielleicht suchst du kein Risiko, sondern eine Veränderung, die '
+      'zu dem passt, was dir wichtig ist.',
     ),
     werte: const {'Sicherheit'},
     beduerfnisse: const {'Sinn'},
@@ -299,9 +296,9 @@ final List<PathArchetype> _archetypes = [
     title: 'Verwurzelung',
     teaser: 'Ein Fundament, das trägt.',
     einordnung:
-        'Diese Kombination deutet weniger auf Stillstand hin als auf den '
-        'Wunsch nach einem verlässlichen Boden — etwas, von dem aus sich '
-        'der Rest des Lebens leichter gestalten lässt.',
+        'Hier geht es nicht um Stillstand. Es geht um einen verlässlichen '
+        'Boden, von dem aus sich der Rest des Lebens leichter gestalten '
+        'lässt.',
     facets: const [
       'Klarheit über das, worauf du dich verlassen kannst',
       'Weniger offene Baustellen im Hintergrund',
@@ -311,36 +308,35 @@ final List<PathArchetype> _archetypes = [
       PathExperiment(
         mode: 'aufschreiben',
         text:
-            'Schreib auf, was in deinem Leben aktuell tatsächlich '
-            'trägt — nicht, was fehlt.',
+            'Aufschreiben, was in deinem Leben gerade trägt. Nicht, was '
+            'fehlt.',
       ),
       PathExperiment(
         mode: 'verändern',
         text:
-            'Kläre eine einzelne offene Frage, die dir im Kopf '
-            'herumgeht, mit einem konkreten kleinen Schritt.',
+            'Eine offene Frage, die dir im Kopf herumgeht, mit einem '
+            'kleinen konkreten Schritt klären.',
       ),
       PathExperiment(
         mode: 'beobachten',
         text:
-            'Bemerke drei Tage lang, wann sich dein Alltag stabil '
-            'anfühlt — und wann nicht.',
+            'Drei Tage lang bemerken, wann sich dein Alltag stabil '
+            'anfühlt und wann nicht.',
       ),
     ],
     moreExperiments: const [
       PathExperiment(
         mode: 'sprechen',
         text:
-            'Sprich mit jemandem, der für dich verlässlich ist, '
-            'darüber, was diese Verlässlichkeit für ihn oder sie '
-            'bedeutet.',
+            'Mit einem verlässlichen Menschen darüber sprechen, was '
+            'Verlässlichkeit für diese Person bedeutet.',
       ),
       PathExperiment(
         mode: 'Raum schaffen',
         text:
-            'Leg einen kleinen finanziellen oder organisatorischen '
-            'Puffer für genau die eine Sache an, die dir am meisten '
-            'Sorge macht.',
+            'Einen kleinen Puffer anlegen, finanziell oder '
+            'organisatorisch, für die Sache, die dir am meisten Sorge '
+            'macht.',
       ),
     ],
     questions: const [
@@ -351,15 +347,15 @@ final List<PathArchetype> _archetypes = [
     moreQuestions: const [
       'Was würdest du als Erstes absichern, wenn du nur eine Sache '
           'könntest?',
-      'Woran erkennst du, dass etwas wirklich stabil ist, statt nur '
-          'gerade ruhig zu wirken?',
+      'Woran erkennst du, dass etwas wirklich stabil ist und nicht nur '
+          'ruhig wirkt?',
     ],
     connection: (s) => _connection(
       s.value?.phrase ?? 'dir wichtige Dinge',
       s.need?.phrase ?? 'das, was dir gerade fehlt',
       s.wish?.phrase ?? 'ein neuer Anfang',
-      'Das ist derselbe Wunsch aus drei Richtungen: ein Fundament, das '
-      'hält, bevor der Blick weitergeht.',
+      'Vielleicht ist es derselbe Wunsch aus drei Richtungen: ein '
+      'Fundament, das hält.',
     ),
     werte: const {'Sicherheit'},
     beduerfnisse: const {'Sicherheit', 'Freiraum'},
@@ -370,9 +366,9 @@ final List<PathArchetype> _archetypes = [
     title: 'Verbindung',
     teaser: 'Beziehungen als das, was trägt.',
     einordnung:
-        'Wenn Nähe gleich zweimal auftaucht — als das, was dir wichtig '
-        'ist, und als das, was dir gerade fehlt —, ist das ein deutliches '
-        'Signal, das man leicht überliest, weil es so naheliegend klingt.',
+        'Nähe taucht hier zweimal auf: als das, was dir wichtig ist, und '
+        'als das, was dir gerade fehlt. Das überliest man leicht, weil es '
+        'so naheliegend klingt.',
     facets: const [
       'Tiefe statt Häufigkeit an Kontakt',
       'Jemand, der wirklich zuhört',
@@ -382,35 +378,34 @@ final List<PathArchetype> _archetypes = [
       PathExperiment(
         mode: 'sprechen',
         text:
-            'Ruf jemanden an, statt zu schreiben — nur um zu hören, wie '
+            'Jemanden anrufen statt zu schreiben. Nur um zu hören, wie '
             'es wirklich klingt.',
       ),
       PathExperiment(
         mode: 'einladen',
         text:
-            'Verabrede dich zu etwas ohne festes Programm — nur um Zeit '
-            'zu haben.',
+            'Sich zu etwas ohne festes Programm verabreden. Einfach, um '
+            'Zeit miteinander zu haben.',
       ),
       PathExperiment(
         mode: 'beobachten',
         text:
-            'Halt eine Woche lang fest, nach welchem Kontakt du dich '
-            'tatsächlich weniger allein fühlst.',
+            'Eine Woche lang festhalten, nach welchem Kontakt du dich '
+            'weniger allein fühlst.',
       ),
     ],
     moreExperiments: const [
       PathExperiment(
         mode: 'aufschreiben',
         text:
-            'Schreib auf, wer dir in den letzten Monaten gefehlt hat, '
+            'Aufschreiben, wer dir in den letzten Monaten gefehlt hat, '
             'ohne dass du dich gemeldet hast.',
       ),
       PathExperiment(
         mode: 'verändern',
         text:
-            'Ändere eine Gewohnheit, die dich von anderen isoliert — '
-            'und sei es nur eine Mahlzeit, die du diese Woche nicht '
-            'allein isst.',
+            'Eine Gewohnheit ändern, die dich von anderen trennt. Zum '
+            'Beispiel eine Mahlzeit diese Woche nicht allein essen.',
       ),
     ],
     questions: const [
@@ -421,14 +416,13 @@ final List<PathArchetype> _archetypes = [
     moreQuestions: const [
       'Mit wem hast du am längsten keinen echten Kontakt mehr gehabt?',
       'Was hält dich manchmal davon ab, dich zu melden, obwohl du es '
-          'eigentlich möchtest?',
+          'möchtest?',
     ],
     connection: (s) => _connection(
       s.value?.phrase ?? 'dir wichtige Dinge',
       s.need?.phrase ?? 'das, was dir gerade fehlt',
       s.wish?.phrase ?? 'ein neuer Anfang',
-      'Beziehungen tauchen bei dir gerade gleich mehrfach als das auf, '
-      'was zählt.',
+      'Beziehungen tauchen dabei mehrfach als das auf, was zählt.',
     ),
     werte: const {'Nähe zu anderen'},
     beduerfnisse: const {'Nähe'},
@@ -439,10 +433,9 @@ final List<PathArchetype> _archetypes = [
     title: 'Eigene Handschrift',
     teaser: 'Selbst bestimmen, was entsteht.',
     einordnung:
-        'Freiheit, eigener Entscheidungsspielraum und der Wunsch, etwas '
-        'Eigenes zu erschaffen, treffen sich an einem gemeinsamen Kern: '
-        'selbst bestimmen, was entsteht, statt nur auf Vorgaben zu '
-        'reagieren.',
+        'Freiheit, Spielraum und der Wunsch, etwas Eigenes zu erschaffen, '
+        'haben einen gemeinsamen Kern. Du bestimmst selbst, was entsteht. '
+        'Du reagierst nicht nur auf Vorgaben.',
     facets: const [
       'Etwas, das ganz nach deinen eigenen Regeln entsteht',
       'Kontrolle über den Anfang, nicht nur über das Ergebnis',
@@ -451,33 +444,33 @@ final List<PathArchetype> _archetypes = [
     experiments: const [
       PathExperiment(
         mode: 'ausprobieren',
-        text: 'Beginne etwas ganz Kleines, das nie fertig werden muss.',
+        text: 'Etwas ganz Kleines beginnen, das nie fertig werden muss.',
       ),
       PathExperiment(
         mode: 'weglassen',
         text:
-            'Lass für eine Weile den Anspruch weg, dass dabei etwas '
+            'Für eine Weile den Anspruch weglassen, dass etwas '
             'Nützliches herauskommen muss.',
       ),
       PathExperiment(
         mode: 'Raum schaffen',
         text:
-            'Schaff dir ein festes kleines Zeitfenster, das '
-            'ausschließlich für das reserviert ist, was entstehen will.',
+            'Ein festes kleines Zeitfenster nur für das reservieren, '
+            'was entstehen will.',
       ),
     ],
     moreExperiments: const [
       PathExperiment(
         mode: 'sprechen',
         text:
-            'Zeig jemandem etwas Unfertiges, an dem du gerade '
-            'arbeitest, ohne es vorher zu erklären oder zu entschuldigen.',
+            'Jemandem etwas Unfertiges zeigen, ohne es vorher zu '
+            'erklären oder zu entschuldigen.',
       ),
       PathExperiment(
         mode: 'beobachten',
         text:
-            'Bemerke, in welchen Momenten du eher nach fremder '
-            'Bestätigung suchst als nach deiner eigenen Einschätzung.',
+            'Bemerken, wann du eher fremde Bestätigung suchst als deine '
+            'eigene Einschätzung.',
       ),
     ],
     questions: const [
@@ -495,8 +488,8 @@ final List<PathArchetype> _archetypes = [
       s.value?.phrase ?? 'dir wichtige Dinge',
       s.need?.phrase ?? 'das, was dir gerade fehlt',
       s.wish?.phrase ?? 'ein neuer Anfang',
-      'Das ist bei dir kein Zufall, sondern derselbe Impuls aus drei '
-      'Blickwinkeln: selbst gestalten, statt nur zu verwalten.',
+      'Vielleicht ist es derselbe Impuls aus drei Blickwinkeln: selbst '
+      'gestalten, statt nur zu verwalten.',
     ),
     werte: const {'Freiheit'},
     beduerfnisse: const {'Freiraum'},
@@ -507,9 +500,9 @@ final List<PathArchetype> _archetypes = [
     title: 'Wirksamkeit',
     teaser: 'Einen spürbaren Unterschied machen.',
     einordnung:
-        'Wirkung erzielen zu wollen, bleibt oft abstrakt, bis sie auf ein '
-        'konkretes Bedürfnis trifft — hier auf den Wunsch nach Sinn oder '
-        'nach echtem Einsatz. Zusammen ergibt das mehr als jedes einzeln.',
+        'Wirkung bleibt oft abstrakt, bis sie auf ein konkretes '
+        'Bedürfnis trifft. Hier ist es der Wunsch nach Sinn oder echtem '
+        'Einsatz. Zusammen ergibt das mehr als jedes einzeln.',
     facets: const [
       'Wirkung, die sich bei einer konkreten Person zeigt',
       'Einsatz, der sich lohnt, nicht nur beschäftigt',
@@ -519,34 +512,34 @@ final List<PathArchetype> _archetypes = [
       PathExperiment(
         mode: 'sprechen',
         text:
-            'Frag jemanden direkt, wobei eine kleine Unterstützung von '
-            'dir gerade wirklich helfen würde.',
+            'Jemanden direkt fragen, wobei eine kleine Unterstützung von '
+            'dir gerade helfen würde.',
       ),
       PathExperiment(
         mode: 'verändern',
         text:
-            'Übernimm bei etwas, an dem du schon beteiligt bist, für '
-            'eine Weile einen Teil mehr Verantwortung.',
+            'Bei etwas, an dem du schon beteiligt bist, für eine Weile '
+            'etwas mehr Verantwortung übernehmen.',
       ),
       PathExperiment(
         mode: 'beobachten',
         text:
-            'Halt ein paar Tage fest, wann sich eine eigene Handlung '
-            'tatsächlich in einer Reaktion von außen widerspiegelt.',
+            'Ein paar Tage festhalten, wann eine eigene Handlung eine '
+            'Reaktion von außen bewirkt.',
       ),
     ],
     moreExperiments: const [
       PathExperiment(
         mode: 'aufschreiben',
         text:
-            'Schreib auf, welche drei Momente im letzten Monat sich '
-            'am meisten wie ein echter Unterschied angefühlt haben.',
+            'Drei Momente aus dem letzten Monat aufschreiben, die sich '
+            'wie ein echter Unterschied angefühlt haben.',
       ),
       PathExperiment(
         mode: 'ausprobieren',
         text:
-            'Biete jemandem unaufgefordert eine ganz konkrete kleine '
-            'Hilfe an, statt allgemein zu fragen, ob du helfen kannst.',
+            'Jemandem eine ganz konkrete kleine Hilfe anbieten, statt '
+            'allgemein zu fragen, ob du helfen kannst.',
       ),
     ],
     questions: const [
@@ -564,9 +557,8 @@ final List<PathArchetype> _archetypes = [
       s.value?.phrase ?? 'dir wichtige Dinge',
       s.need?.phrase ?? 'das, was dir gerade fehlt',
       s.wish?.phrase ?? 'ein neuer Anfang',
-      'Zusammen ergibt das ein klareres Bild als jede Antwort allein: '
-      'Es geht dir um einen Unterschied, der sich auch tatsächlich '
-      'zeigt.',
+      'Zusammen könnte das heißen: Dir geht es um einen Unterschied, der '
+      'sich wirklich zeigt.',
     ),
     werte: const {'Wirkung'},
     beduerfnisse: const {'Sinn', 'Herausforderung'},
@@ -577,10 +569,9 @@ final List<PathArchetype> _archetypes = [
     title: 'Leichtigkeit',
     teaser: 'Weniger, worauf du reagieren musst.',
     einordnung:
-        'Leichtigkeit entsteht selten durch mehr Planung, sondern eher '
-        'durch weniger, das feststeht. Diese Kombination deutet auf den '
-        'Wunsch hin, spontaner entscheiden zu können, statt alles im '
-        'Voraus zu klären.',
+        'Leichtigkeit entsteht selten durch mehr Planung, eher durch '
+        'weniger, das feststeht. Vielleicht wünschst du dir, spontaner zu '
+        'entscheiden, statt alles im Voraus zu klären.',
     facets: const [
       'Weniger feste Verpflichtungen im Kalender',
       'Spontane Entscheidungen, die noch möglich sind',
@@ -590,19 +581,19 @@ final List<PathArchetype> _archetypes = [
       PathExperiment(
         mode: 'verändern',
         text:
-            'Plane einen Tag in dieser Woche nur zur Hälfte durch — '
-            'der Rest bleibt offen.',
+            'Einen Tag dieser Woche nur zur Hälfte planen. Der Rest '
+            'bleibt offen.',
       ),
       PathExperiment(
         mode: 'weglassen',
         text:
-            'Sag eine feste Verpflichtung ab, die du schon länger '
+            'Eine feste Verpflichtung absagen, die du schon länger '
             'loswerden wolltest.',
       ),
       PathExperiment(
         mode: 'beobachten',
         text:
-            'Bemerke an ein paar Tagen, zu welcher Tageszeit sich dein '
+            'An ein paar Tagen bemerken, zu welcher Tageszeit sich dein '
             'Alltag am wenigsten frei anfühlt.',
       ),
     ],
@@ -610,14 +601,14 @@ final List<PathArchetype> _archetypes = [
       PathExperiment(
         mode: 'sprechen',
         text:
-            'Sag jemandem direkt, dass du diese Woche weniger fest '
-            'planbar sein möchtest, statt es stillschweigend zu tun.',
+            'Jemandem offen sagen, dass du diese Woche weniger fest '
+            'planbar sein möchtest.',
       ),
       PathExperiment(
         mode: 'aufschreiben',
         text:
-            'Schreib eine Liste aller festen Termine der Woche und '
-            'markiere, welche wirklich von dir kommen.',
+            'Alle festen Termine der Woche auflisten und markieren, '
+            'welche wirklich von dir kommen.',
       ),
     ],
     questions: const [
@@ -627,8 +618,8 @@ final List<PathArchetype> _archetypes = [
           'so entschieden?',
     ],
     moreQuestions: const [
-      'Wessen Zeitplan bestimmt deinen Alltag gerade am meisten — '
-          'deiner oder der von anderen?',
+      'Wessen Zeitplan bestimmt deinen Alltag gerade am meisten: deiner '
+          'oder der von anderen?',
       'Wann hast du zuletzt spontan etwas entschieden, ohne es vorher '
           'abzuwägen?',
     ],
@@ -636,8 +627,8 @@ final List<PathArchetype> _archetypes = [
       s.value?.phrase ?? 'dir wichtige Dinge',
       s.need?.phrase ?? 'das, was dir gerade fehlt',
       s.wish?.phrase ?? 'ein neuer Anfang',
-      'Das läuft bei dir auf dasselbe hinaus: weniger, worauf du '
-      'reagieren musst, mehr, worüber du frei entscheidest.',
+      'Vielleicht läuft es auf dasselbe hinaus: weniger reagieren, mehr '
+      'frei entscheiden.',
     ),
     werte: const {'Freiheit', 'Ruhe'},
     beduerfnisse: const {'Freiraum'},
@@ -648,10 +639,10 @@ final List<PathArchetype> _archetypes = [
     title: 'Neuausrichtung',
     teaser: 'Eine Richtung, die sich erst noch zeigt.',
     einordnung:
-        'Anders als bei einem klaren Aufbruch geht es hier eher um eine '
-        'Suchbewegung — die Ahnung, dass sich etwas verschieben sollte, '
-        'ohne dass die neue Richtung schon feststeht. Das ist kein '
-        'Mangel an Klarheit, sondern ein eigener Zustand.',
+        'Hier geht es eher um eine Suchbewegung als um einen klaren '
+        'Aufbruch. Du ahnst, dass sich etwas verschieben sollte. Die neue '
+        'Richtung steht noch nicht fest. Das ist kein Mangel an Klarheit, '
+        'sondern ein eigener Zustand.',
     facets: const [
       'Eine Frage, die noch offen ist, statt einer fertigen Antwort',
       'Das Gefühl, dass die aktuelle Richtung nicht mehr ganz passt',
@@ -661,46 +652,45 @@ final List<PathArchetype> _archetypes = [
       PathExperiment(
         mode: 'aufschreiben',
         text:
-            'Schreib drei Dinge auf, die sich für dich gerade nicht '
-            'mehr stimmig anfühlen — ohne schon eine Lösung zu suchen.',
+            'Drei Dinge aufschreiben, die sich gerade nicht mehr stimmig '
+            'anfühlen. Ohne schon eine Lösung zu suchen.',
       ),
       PathExperiment(
         mode: 'sprechen',
         text:
-            'Frag jemanden, der dich gut kennt, wo er eine Verschiebung '
-            'bei dir bemerkt hat.',
+            'Jemanden, der dich gut kennt, fragen, wo er oder sie eine '
+            'Veränderung bei dir bemerkt hat.',
       ),
       PathExperiment(
         mode: 'beobachten',
         text:
-            'Schau zurück auf das letzte Jahr und such nach einer '
-            'Stelle, an der sich leise etwas verändert hat.',
+            'Auf das letzte Jahr zurückschauen und eine Stelle suchen, '
+            'an der sich leise etwas verändert hat.',
       ),
     ],
     moreExperiments: const [
       PathExperiment(
         mode: 'weglassen',
         text:
-            'Lass für eine Weile die Frage weg, wohin es gehen soll — '
-            'und bleib stattdessen bei der Frage, was gerade nicht mehr '
-            'passt.',
+            'Für eine Weile die Frage weglassen, wohin es gehen soll. '
+            'Und bei der Frage bleiben, was nicht mehr passt.',
       ),
       PathExperiment(
         mode: 'verändern',
         text:
-            'Verändere an deinem Alltag eine kleine Sache probeweise, '
-            'ohne zu wissen, ob sie zur neuen Richtung gehört.',
+            'Probeweise eine kleine Sache im Alltag verändern, ohne zu '
+            'wissen, ob sie zur neuen Richtung gehört.',
       ),
     ],
     questions: const [
       'Was fühlt sich gerade nicht mehr stimmig an, auch wenn du noch '
           'nicht weißt, warum?',
-      'Wonach suchst du gerade eher — nach einer Antwort oder nach der '
+      'Wonach suchst du gerade eher: nach einer Antwort oder nach der '
           'richtigen Frage?',
     ],
     moreQuestions: const [
-      'Wenn du niemandem Rechenschaft ablegen müsstest — was würdest '
-          'du zuerst infrage stellen?',
+      'Wenn du niemandem Rechenschaft schuldig wärst: Was würdest du '
+          'zuerst infrage stellen?',
       'Was hast du in letzter Zeit öfter gedacht, ohne es laut '
           'auszusprechen?',
     ],
@@ -708,8 +698,7 @@ final List<PathArchetype> _archetypes = [
       s.value?.phrase ?? 'dir wichtige Dinge',
       s.need?.phrase ?? 'das, was dir gerade fehlt',
       s.wish?.phrase ?? 'ein neuer Anfang',
-      'Alle drei Antworten passen zu einem Zustand des Suchens, nicht '
-      'des Wissens.',
+      'Das könnte zu einer Zeit des Suchens passen, nicht des Wissens.',
     ),
     werte: const {'Wachstum'},
     beduerfnisse: const {'Sinn'},
@@ -720,10 +709,9 @@ final List<PathArchetype> _archetypes = [
     title: 'Bilanz',
     teaser: 'Ein Blick auf das große Ganze.',
     einordnung:
-        'Manche Antwortkombinationen deuten weniger auf eine akute '
-        'Veränderung hin als auf den Wunsch, innezuhalten und den '
-        'bisherigen Weg im Ganzen zu betrachten — nicht rückwärtsgewandt, '
-        'sondern als Standortbestimmung.',
+        'Manchmal steht keine akute Veränderung an. Eher der Wunsch, '
+        'innezuhalten und den bisherigen Weg im Ganzen anzuschauen. Nicht '
+        'rückwärtsgewandt, sondern als Standortbestimmung.',
     facets: const [
       'Zufriedenheit mit dem, was schon erreicht wurde',
       'Ein Gefühl für das, was langfristig trägt',
@@ -733,35 +721,34 @@ final List<PathArchetype> _archetypes = [
       PathExperiment(
         mode: 'aufschreiben',
         text:
-            'Schreib drei Dinge auf, auf die du zurückblicken kannst '
-            'und die sich stimmig anfühlen — unabhängig von ihrer Größe.',
+            'Drei Dinge aufschreiben, auf die du stimmig zurückblickst. '
+            'Egal, wie groß sie sind.',
       ),
       PathExperiment(
         mode: 'sprechen',
         text:
-            'Frag eine Person, die dich schon lange kennt, was sich '
-            'aus ihrer Sicht bei dir am meisten gefestigt hat.',
+            'Eine Person, die dich lange kennt, fragen, was sich bei dir '
+            'am meisten gefestigt hat.',
       ),
       PathExperiment(
         mode: 'beobachten',
         text:
-            'Bemerke eine Woche lang, welche der bestehenden Dinge in '
-            'deinem Leben sich tatsächlich noch richtig anfühlen.',
+            'Eine Woche lang bemerken, welche bestehenden Dinge sich '
+            'noch richtig anfühlen.',
       ),
     ],
     moreExperiments: const [
       PathExperiment(
         mode: 'verändern',
         text:
-            'Ändere die Art, wie du über eine vergangene Entscheidung '
-            'sprichst — von „das war ein Fehler" zu „das war eine '
-            'Erfahrung".',
+            'Anders über eine vergangene Entscheidung sprechen: statt '
+            '„das war ein Fehler“ lieber „das war eine Erfahrung“.',
       ),
       PathExperiment(
         mode: 'Raum schaffen',
         text:
-            'Nimm dir am Ende dieser Woche zehn Minuten, um '
-            'zurückzuschauen, ohne dabei etwas planen zu müssen.',
+            'Am Ende dieser Woche zehn Minuten zurückschauen, ohne etwas '
+            'planen zu müssen.',
       ),
     ],
     questions: const [
@@ -779,9 +766,8 @@ final List<PathArchetype> _archetypes = [
       s.value?.phrase ?? 'dir wichtige Dinge',
       s.need?.phrase ?? 'das, was dir gerade fehlt',
       s.wish?.phrase ?? 'ein neuer Anfang',
-      'Das zeigt zusammen weniger einen Aufbruch als einen Moment des '
-      'Innehaltens — als würde gerade eher Bilanz gezogen als ein '
-      'neuer Weg gesucht.',
+      'Vielleicht ist gerade eher ein Moment des Innehaltens als des '
+      'Aufbruchs.',
     ),
     werte: const {'Sicherheit', 'Nähe zu anderen'},
     beduerfnisse: const {'Sinn', 'Ruhe'},

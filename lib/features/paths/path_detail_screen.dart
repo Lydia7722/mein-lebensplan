@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../development/development_state.dart';
+import '../help/test_version_note.dart';
 import '../onboarding/onboarding_state.dart';
 import 'paths_state.dart';
 
@@ -184,13 +185,19 @@ class _PathDetailScreenState extends ConsumerState<PathDetailScreen> {
                     child: const Text('Weitere Fragen zeigen'),
                   ),
                 ),
-              const SizedBox(height: 24),
-              Text(
-                resolvedPath.connection(onboarding),
-                style: textTheme.bodyMedium?.copyWith(
-                  fontStyle: FontStyle.italic,
+              // Herleitung nur aus vorhandenen früheren Antworten (P4);
+              // ohne sie entstünden Platzhaltersätze.
+              if (onboarding.value != null &&
+                  onboarding.need != null &&
+                  onboarding.wish != null) ...[
+                const SizedBox(height: 24),
+                Text(
+                  resolvedPath.connection(onboarding),
+                  style: textTheme.bodyMedium?.copyWith(
+                    fontStyle: FontStyle.italic,
+                  ),
                 ),
-              ),
+              ],
               const SizedBox(height: 32),
               OutlinedButton.icon(
                 onPressed: () => ref
@@ -203,6 +210,8 @@ class _PathDetailScreenState extends ConsumerState<PathDetailScreen> {
                       : 'Als interessant markieren',
                 ),
               ),
+              const SizedBox(height: 24),
+              const TestVersionNote(),
               const SizedBox(height: 24),
             ],
           ),
