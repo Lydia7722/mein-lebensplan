@@ -63,3 +63,20 @@ Screenshots: `docs/test/screenshots/`, Präfix je Beispiel.
 - Du-Form durchgehend; keine Fachbegriffe „Ressource“ oder „Perspektive“ in Oberflächentexten. Im Katalog kommt nur das Alltagswort „Zukunftsperspektive“ (Recherche) vor.
 - Alle neu geschriebenen Oberflächentexte haben Sätze unter 20 Wörtern. Längere Sätze stehen noch in den bisherigen Wege-Texten (`lib/features/paths/paths_state.dart`, 16 Sätze, teils im Imperativ). Sie wurden nicht umgeschrieben, weil es psychologisch relevante Inhalte sind (offener Punkt).
 - Test-Hinweis „Test-Version: Inhalte vorläufig, keine psychologische Beratung.“ steht auf Willkommen, Heute und Profil. Der Hilfezugang ist auf allen Hauptscreens, im Willkommen und in jeder Reflexion erreichbar.
+
+---
+
+## Nachtrag 2026-12-01: Build 1.0.0+4
+
+APK: `mein-lebensplan_1.0.0+4_Nutzertest_2026-12-01_30a907d.apk`. Screenshots unter `docs/test/screenshots/build4/`.
+
+| Prüfung | Ergebnis |
+|---|---|
+| Update über Build 3 (gleiche Paket-ID, gleicher Schlüssel) | ok, `versionCode` 3 → 4, Sitzung und Lebenssituation erhalten |
+| „Was ich mitbringe“ im Kompass | sichtbar; Ergänzen mit Gruppe und Löschen funktionieren |
+| Beispiel 16.4 / Hilfeführung 13.3 | Endpunkt mit „Als Interesse zu ‚Was ich mitbringe‘ hinzufügen“; Versuch festgehalten, danach zurück am Endpunkt; Eintrag erscheint im Kompass |
+| „Zurück zu Heute“ | führt auch nach einem Start im Kompass zu „Heute“ |
+| Ruhestand | Möglichkeitenraum zeigt die Ruhestand-Ideen zuerst, keine Jobwechsel-Ideen |
+| Nach festgehaltenem Versuch | im selben Faden keine erneute Option „Möglichkeiten anschauen“ |
+| Hilfeführung 13.2 | Antwort erscheint als Antwort auf die Situationsfrage („Du hast geschrieben: …“) |
+| Neu gefunden und behoben | „Andere Richtung wählen“ zeigte Perspektivnamen wie „Ressourcen & Möglichkeiten“; jetzt Alltagsformulierungen („Was dir schon geholfen hat“) |
