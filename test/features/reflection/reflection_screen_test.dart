@@ -264,7 +264,7 @@ void main() {
       await tester.pump();
       await tapText(tester, ReflectionTexts.next);
       await tapText(tester, ReflectionTexts.otherDirection);
-      await tapText(tester, Perspective.direction.label);
+      await tapText(tester, ReflectionTexts.transition(Perspective.direction));
       await tapText(tester, ReflectionTexts.dontKnow);
       await tapText(tester, ReflectionTexts.helpOrientation);
 

@@ -371,7 +371,7 @@ Future<void> showOtherDirection(
           const ListTile(title: Text(ReflectionTexts.otherPerspective)),
           for (final p in Perspective.values)
             ListTile(
-              title: Text(p.label),
+              title: Text(ReflectionTexts.transition(p)),
               onTap: () =>
                   Navigator.pop(context, OtherDirection.perspective(p)),
             ),
