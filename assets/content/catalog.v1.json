@@ -19326,7 +19326,6 @@
       "label": "Ich erlebe Zweifel oder Verlust an Orientierung.",
       "burden": "none",
       "protection": "sensitive",
-      "life_situation": "grief",
       "source": "TXT 11.2",
       "review": "provisional",
       "editorial": "edited"
@@ -22755,7 +22754,7 @@
       "id": "o.safety.love.mostly",
       "label": "Meistens",
       "burden": "none",
-      "protection": "none",
+      "protection": "sensitive",
       "source": "RM 7.2",
       "review": "provisional",
       "editorial": "edited"

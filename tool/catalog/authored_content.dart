@@ -203,6 +203,8 @@ EntryMeta meta(String source) => EntryMeta(source: source, editorial: _edited);
     AnswerOption(
       id: 'o.safety.love.mostly',
       label: 'Meistens',
+      // PO-Entscheidung 2026-12-01: vorsichtiger eingestuft [FP].
+      protection: ProtectionTag.sensitive,
       meta: meta('RM 7.2'),
     ),
     AnswerOption(

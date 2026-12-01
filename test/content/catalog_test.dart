@@ -112,6 +112,15 @@ void main() {
     expect(checkContentMinimums(catalog), isEmpty);
   });
 
+  test('Metadaten-Korrekturen 2026-12-01 (FP)', () {
+    final loss = catalog.option('o.meaning.situation.04')!;
+    expect(loss.lifeSituation, isNull);
+    expect(loss.protection, ProtectionTag.sensitive);
+    final mostly = catalog.option('o.safety.love.mostly')!;
+    expect(mostly.protection, ProtectionTag.sensitive);
+    expect(mostly.meta.reviewStatus, ReviewStatus.provisional);
+  });
+
   test('K7: „Gewalt und Bedrohung“ nennt beide Hilfetelefone', () {
     final h = catalog.helpResources.firstWhere((h) => h.id == 'h.violence');
     expect(h.title, 'Gewalt und Bedrohung');

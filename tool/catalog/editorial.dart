@@ -237,6 +237,9 @@ const Map<String, Map<String, Object?>> optionOverrides = {
   // nach Inhalt: Ressourcen (Halt, Verbundenheit, Engagement) und
   // Querverbindungen zu den Bereichen, auf die die Angabe sich bezieht.
   // Regeln unverändert; Schutzmerkmale unverändert.
+  // PO-Entscheidung 2026-12-01: „Verlust an Orientierung“ ist keine Trauer;
+  // Fehlzuordnung über das Schlagwort „Verlust“. Schutz bleibt sensibel [FP].
+  'o.meaning.situation.04': {'life_situation': null},
   'o.meaning.situation.05': {'resource': true},
   'o.meaning.situation.07': {
     'cross_links': ['leisure'],
