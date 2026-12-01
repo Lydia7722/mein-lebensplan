@@ -537,6 +537,8 @@ Catalog buildCatalog(List<ResearchCell> cells) {
               enrichment.ideaDirections[ideaId] ??
               rules.ideaDirection(label),
           lowThreshold: enrichment.lowThresholdExisting.contains(ideaId),
+          excludedSituations:
+              enrichment.ideaExcludedSituations[ideaId] ?? const [],
           meta: metaFor('TXT ${cell.reference}'),
         ),
       );
@@ -555,8 +557,34 @@ Catalog buildCatalog(List<ResearchCell> cells) {
           text: spec.text,
           direction: spec.direction,
           lowThreshold: spec.lowThreshold,
+          excludedSituations:
+              enrichment
+                  .ideaExcludedSituations['i.${area.code}.${count.toString().padLeft(2, '0')}'] ??
+              const [],
           meta: EntryMeta(
             source: '$_enrichSource, K5',
+            editorial: EditorialStatus.edited,
+          ),
+        ),
+      );
+    }
+  }
+
+  // Ideen nur für eine aktive Lebenssituation (2026-12-01).
+  for (final MapEntry(key: area, value: entries)
+      in enrichment.situationIdeas.entries) {
+    var count = ideas.where((i) => i.area == area).length;
+    for (final e in entries) {
+      ideas.add(
+        Idea(
+          id: 'i.${area.code}.${(++count).toString().padLeft(2, '0')}',
+          area: area,
+          text: e.spec.text,
+          direction: e.spec.direction,
+          lowThreshold: e.spec.lowThreshold,
+          situations: e.only,
+          meta: EntryMeta(
+            source: '$_enrichSource (2026-12-01, Lebenssituation)',
             editorial: EditorialStatus.edited,
           ),
         ),

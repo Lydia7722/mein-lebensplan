@@ -441,6 +441,8 @@ final class Idea {
     required this.meta,
     this.direction,
     this.lowThreshold = false,
+    this.situations = const [],
+    this.excludedSituations = const [],
   });
 
   final String id;
@@ -452,6 +454,19 @@ final class Idea {
   /// Kostenlos oder niedrigschwellig (PO-Auftrag 2026-11-29, K5).
   final bool lowThreshold;
 
+  /// Nur bei aktiver Lebenssituation zeigen (dann bevorzugt), z. B.
+  /// Ruhestand (PO-Entscheidung 2026-12-01).
+  final List<LifeSituationType> situations;
+
+  /// Bei aktiver Lebenssituation nicht zeigen (z. B. Jobwechsel im
+  /// Ruhestand).
+  final List<LifeSituationType> excludedSituations;
+
+  /// Passt die Idee zu den aktiven Lebenssituationen?
+  bool fits(Set<LifeSituationType> active) =>
+      !excludedSituations.any(active.contains) &&
+      (situations.isEmpty || situations.any(active.contains));
+
   factory Idea.fromJson(Map<String, dynamic> json) => Idea(
     id: json['id'] as String,
     area: LifeArea.fromCode(json['area'] as String),
@@ -460,6 +475,11 @@ final class Idea {
         ? null
         : PossibilityDirection.fromCode(json['direction'] as String),
     lowThreshold: json['low_threshold'] as bool? ?? false,
+    situations: _codes(json['situations'], LifeSituationType.fromCode),
+    excludedSituations: _codes(
+      json['excluded_situations'],
+      LifeSituationType.fromCode,
+    ),
     meta: EntryMeta.fromJson(json),
   );
 
@@ -469,6 +489,10 @@ final class Idea {
     'text': text,
     if (direction != null) 'direction': direction!.code,
     if (lowThreshold) 'low_threshold': true,
+    if (situations.isNotEmpty)
+      'situations': situations.map((e) => e.code).toList(),
+    if (excludedSituations.isNotEmpty)
+      'excluded_situations': excludedSituations.map((e) => e.code).toList(),
     ...meta.toJson(),
   };
 }

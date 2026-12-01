@@ -82,6 +82,49 @@ void main() {
       expect(relief, contains(space.first.direction));
     });
 
+    test('Ruhestand: keine Jobwechsel-Ideen, passende Ideen zuerst '
+        '(2026-12-01)', () {
+      final retirement = catalog
+          .question('q.work.situation.1')!
+          .optionIds
+          .firstWhere(
+            (id) =>
+                catalog.option(id)!.lifeSituation ==
+                LifeSituationType.retirement,
+          );
+      final state = workSession([retirement]);
+      final ideaIds = {
+        for (final o in possibilitySpace(catalog, state)) ?o.ideaId,
+      };
+      for (final id in ideaIds) {
+        final idea = catalog.ideas.firstWhere((i) => i.id == id);
+        expect(
+          idea.excludedSituations,
+          isNot(contains(LifeSituationType.retirement)),
+          reason: idea.text,
+        );
+      }
+      expect(
+        ideaIds.any(
+          (id) => catalog.ideas
+              .firstWhere((i) => i.id == id)
+              .situations
+              .contains(LifeSituationType.retirement),
+        ),
+        isTrue,
+      );
+
+      // Ohne Ruhestand erscheinen die Ruhestand-Ideen nicht.
+      final other = possibilitySpace(
+        catalog,
+        workSession(['o.work.situation.01']),
+      );
+      for (final o in other) {
+        final idea = catalog.ideas.where((i) => i.id == o.ideaId).firstOrNull;
+        expect(idea?.situations ?? const [], isEmpty);
+      }
+    });
+
     test(
       'eine Einstiegsfrage je Gesprächsstand (MÖ §2.3), ohne Fachbegriff',
       () {

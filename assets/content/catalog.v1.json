@@ -23373,6 +23373,9 @@
       "area": "work",
       "text": "Eine Aufgabe priorisieren oder delegieren",
       "direction": "m3",
+      "excluded_situations": [
+        "retirement"
+      ],
       "source": "TXT 3.8",
       "review": "provisional",
       "editorial": "edited"
@@ -23382,6 +23385,9 @@
       "area": "work",
       "text": "Eine kleine Änderung im Arbeitsalltag erproben",
       "direction": "m1",
+      "excluded_situations": [
+        "retirement"
+      ],
       "source": "TXT 3.8",
       "review": "provisional",
       "editorial": "edited"
@@ -23391,6 +23397,9 @@
       "area": "work",
       "text": "Informationen zu einer Weiterbildung sammeln",
       "direction": "m5",
+      "excluded_situations": [
+        "retirement"
+      ],
       "source": "TXT 3.8",
       "review": "provisional",
       "editorial": "edited"
@@ -23400,6 +23409,9 @@
       "area": "work",
       "text": "Einen Termin für Berufsberatung oder Coaching prüfen",
       "direction": "m4",
+      "excluded_situations": [
+        "retirement"
+      ],
       "source": "TXT 3.8",
       "review": "provisional",
       "editorial": "edited"
@@ -23848,6 +23860,9 @@
       "area": "work",
       "text": "Ein Gespräch über Arbeitszeiten vorbereiten",
       "direction": "m2",
+      "excluded_situations": [
+        "retirement"
+      ],
       "source": "NEU (PO-Auftrag 2026-11-29), K5",
       "review": "provisional",
       "editorial": "edited"
@@ -23868,6 +23883,9 @@
       "text": "Notieren, was an der Arbeit bleiben soll",
       "direction": "m7",
       "low_threshold": true,
+      "excluded_situations": [
+        "retirement"
+      ],
       "source": "NEU (PO-Auftrag 2026-11-29), K5",
       "review": "provisional",
       "editorial": "edited"
@@ -23887,6 +23905,9 @@
       "area": "work",
       "text": "Einen Tag in einem anderen Berufsfeld begleiten",
       "direction": "m5",
+      "excluded_situations": [
+        "retirement"
+      ],
       "source": "NEU (PO-Auftrag 2026-11-29), K5",
       "review": "provisional",
       "editorial": "edited"
@@ -23896,6 +23917,9 @@
       "area": "work",
       "text": "Einen Plan für einen möglichen Wechsel skizzieren",
       "direction": "m6",
+      "excluded_situations": [
+        "retirement"
+      ],
       "source": "NEU (PO-Auftrag 2026-11-29), K5",
       "review": "provisional",
       "editorial": "edited"
@@ -24548,6 +24572,57 @@
       "text": "Einen größeren Umbau des Alltags vorbereiten",
       "direction": "m6",
       "source": "NEU (PO-Auftrag 2026-11-29), K5",
+      "review": "provisional",
+      "editorial": "edited"
+    },
+    {
+      "id": "i.work.15",
+      "area": "work",
+      "text": "Eine feste Aufgabe für die Vormittage ausprobieren",
+      "direction": "m2",
+      "low_threshold": true,
+      "situations": [
+        "retirement"
+      ],
+      "source": "NEU (PO-Auftrag 2026-11-29) (2026-12-01, Lebenssituation)",
+      "review": "provisional",
+      "editorial": "edited"
+    },
+    {
+      "id": "i.work.16",
+      "area": "work",
+      "text": "Ein Ehrenamt oder eine Aufgabe auf Probe ansehen",
+      "direction": "m5",
+      "situations": [
+        "retirement"
+      ],
+      "source": "NEU (PO-Auftrag 2026-11-29) (2026-12-01, Lebenssituation)",
+      "review": "provisional",
+      "editorial": "edited"
+    },
+    {
+      "id": "i.work.17",
+      "area": "work",
+      "text": "Erfahrung aus dem Berufsleben an jemanden weitergeben",
+      "direction": "m1",
+      "low_threshold": true,
+      "situations": [
+        "retirement"
+      ],
+      "source": "NEU (PO-Auftrag 2026-11-29) (2026-12-01, Lebenssituation)",
+      "review": "provisional",
+      "editorial": "edited"
+    },
+    {
+      "id": "i.work.18",
+      "area": "work",
+      "text": "Festhalten, was aus dem Berufsleben bleiben soll",
+      "direction": "m7",
+      "low_threshold": true,
+      "situations": [
+        "retirement"
+      ],
+      "source": "NEU (PO-Auftrag 2026-11-29) (2026-12-01, Lebenssituation)",
       "review": "provisional",
       "editorial": "edited"
     }

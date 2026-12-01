@@ -985,3 +985,45 @@ const ideaDirections = {
   'i.everyday.03': PossibilityDirection.m2Frame,
   'i.everyday.04': PossibilityDirection.m1Adjust,
 };
+
+// Ideen und Lebenssituationen (PO-Entscheidung 2026-12-01) ------------------
+
+/// Bestehende Ideen, die bei einer aktiven Lebenssituation nicht passen
+/// (z. B. Jobwechsel im Ruhestand).
+const ideaExcludedSituations = <String, List<LifeSituationType>>{
+  'i.work.03': [LifeSituationType.retirement],
+  'i.work.04': [LifeSituationType.retirement],
+  'i.work.05': [LifeSituationType.retirement],
+  'i.work.06': [LifeSituationType.retirement],
+  'i.work.09': [LifeSituationType.retirement],
+  'i.work.11': [LifeSituationType.retirement],
+  'i.work.13': [LifeSituationType.retirement],
+  'i.work.14': [LifeSituationType.retirement],
+};
+
+/// Ideen nur für eine aktive Lebenssituation (am Ende des Bereichs
+/// angehängt, damit bestehende IDs stabil bleiben).
+final Map<LifeArea, List<({IdeaSpec spec, List<LifeSituationType> only})>>
+situationIdeas = {
+  _work: [
+    (
+      spec: low('Eine feste Aufgabe für die Vormittage ausprobieren', _m2),
+      only: [LifeSituationType.retirement],
+    ),
+    (
+      spec: const IdeaSpec(
+        'Ein Ehrenamt oder eine Aufgabe auf Probe ansehen',
+        _m5,
+      ),
+      only: [LifeSituationType.retirement],
+    ),
+    (
+      spec: low('Erfahrung aus dem Berufsleben an jemanden weitergeben', _m1),
+      only: [LifeSituationType.retirement],
+    ),
+    (
+      spec: low('Festhalten, was aus dem Berufsleben bleiben soll', _m7),
+      only: [LifeSituationType.retirement],
+    ),
+  ],
+};

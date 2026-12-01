@@ -61,9 +61,22 @@ List<PossibilityOption> possibilitySpace(
   final t = s.thread;
   if (t == null) return const [];
   final relation = _relation(catalog, s);
+  // Aktive Lebenssituationen plus ausdrücklich gewählte Situations-Optionen
+  // dieses Fadens (RM §4 Nr. 1); nur für die Auswahl der Ideen.
+  final situations = {
+    ...s.lifeSituations,
+    for (final a in s.answers)
+      if (a.threadIndex == s.current && a.isCurrent && a.isNamed)
+        for (final id in a.optionIds) ?catalog.option(id)?.lifeSituation,
+  };
   final ideas = catalog.ideas
       .where(
-        (i) => i.area == t.area && !i.meta.deprecated && i.direction != null,
+        (i) =>
+            i.area == t.area &&
+            !i.meta.deprecated &&
+            i.direction != null &&
+            // Passend zur aktiven Lebenssituation (2026-12-01).
+            i.fits(situations),
       )
       .toList();
 
@@ -75,8 +88,11 @@ List<PossibilityOption> possibilitySpace(
   ];
   int rank(Idea i) {
     final d = i.direction!;
-    if (relief && reliefOrder.contains(d)) return reliefOrder.indexOf(d);
-    return 10 + d.index;
+    final base = relief && reliefOrder.contains(d)
+        ? reliefOrder.indexOf(d)
+        : 10 + d.index;
+    // Ideen für die aktive Lebenssituation zuerst innerhalb der Richtung.
+    return base * 2 - (i.situations.isEmpty ? 0 : 1);
   }
 
   ideas.sort((a, b) => rank(a).compareTo(rank(b)));
