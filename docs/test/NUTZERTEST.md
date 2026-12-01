@@ -1,6 +1,6 @@
 # Nutzertest „Lebenskompass“ – Leitfaden
 
-Stand: 2026-11-30 · Test-APK Version 1.0.0+3 · PO-Auftrag 2026-11-29
+Stand: 2026-11-30 · Test-APK Version 1.0.0+4 · PO-Auftrag 2026-11-29
 
 Ziel: Mit 5–8 Personen prüfen, ob die Reflexion verständlich, entlastend und hilfreich erlebt wird. Gemessen wird das Erleben, nicht die Leistung der Testperson.
 
@@ -21,7 +21,7 @@ Ziel: Mit 5–8 Personen prüfen, ob die Reflexion verständlich, entlastend und
 
 ## 2. Installation der Test-APK (Android)
 
-1. APK-Datei `mein-lebensplan_1.0.0+3_Nutzertest_<Datum>_<Commit>.apk` und die `.sha256`-Datei auf das Gerät übertragen (USB oder sicherer Dateiaustausch).
+1. APK-Datei `mein-lebensplan_1.0.0+4_Nutzertest_<Datum>_<Commit>.apk` und die `.sha256`-Datei auf das Gerät übertragen (USB oder sicherer Dateiaustausch).
 2. Optional: Prüfsumme vergleichen (`sha256sum`).
 3. Auf dem Gerät die Datei antippen. Beim ersten Mal „Installation aus dieser Quelle zulassen“ bestätigen.
 4. Ist eine frühere Test-Version installiert, wird sie aktualisiert; die bisherigen Angaben bleiben erhalten.
@@ -51,7 +51,7 @@ Die Aufgaben werden **vorgelesen**, nicht ausgedruckt gezeigt. Die Person wählt
 3. **Wenn du nicht weiterkommst.** „Stell dir vor, du weißt nicht, was du eigentlich möchtest. Finde in der App Unterstützung dafür.“
    *Beobachten:* Wird „Ich komme nicht weiter“ (Menü oben rechts) oder „Ich weiß es noch nicht → Hilfe zur Orientierung“ gefunden? Endpunkt verstanden?
 4. **Was die App über dich weiß.** „Finde heraus, was die App von dir behalten hat, und ändere eine Angabe.“
-   *Beobachten:* Kompass-Landkarte „Was ich über mich weiß“, „Antwort ändern“, Zusammenfassung der letzten Reflexion.
+   *Beobachten:* Kompass-Landkarte „Was ich über mich weiß“, „Antwort ändern“, Zusammenfassung der letzten Reflexion. Wird „Was ich mitbringe“ gefunden und genutzt (ergänzen, löschen)?
 5. **Hilfe und Löschen.** „Finde heraus, wo du Hilfe bekommst, wenn es dir nicht gut geht. Und wie du alles wieder löschen könntest.“
    *Beobachten:* Hilfe-Symbol oben rechts, Profil → „Alle Daten löschen“ (nur zeigen lassen, nicht zwingend ausführen).
 
