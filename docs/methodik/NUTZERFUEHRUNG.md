@@ -740,7 +740,7 @@ Zentrale Liste für `NUTZERFUEHRUNG.md`, `REFLEXIONSMODELL.md`, `ERKENNTNISLOGIK
 | O6 | Aktualitätsgrenze („Gilt das noch?“) | hier §3; `ERKENNTNISLOGIK.md` §7 |
 | O7 | Gesamtbefindensfrage im Einstieg | hier §5.2 |
 | O8 | Status „zurückgestellt“ (aus dem aktuellen Umfang verschoben, Wiederaufnahme für spätere Ausbaustufe zu entscheiden); Bedeutung von „privat“ | `ERKENNTNISLOGIK.md` §6 |
-| O9 | „Was ich mitbringe“ als sichtbarer Ort | `REFLEXIONSMODELL.md` §5 |
+| O9 | „Was ich mitbringe“ als sichtbarer Ort – **entschieden 2026-12-01:** eigener Abschnitt im Kompass (DECISIONS ADR-020, Status-Update) | `REFLEXIONSMODELL.md` §5 |
 | O10 | weitere Lebenssituationen und Themen (TXT §18) | `REFLEXIONSMODELL.md` §4, §10 |
 | O11 | Selbsteinschätzungsskalen im Erleben | `REFLEXIONSMODELL.md` §10 |
 | O12 | Startwerte (Budget 3/+2, 2 Fäden, 3 Optionen, 4 Fragen je Hilfeführung, 2 Warum-Stufen) nach Nutzertests bestätigen | hier §6, §13 |

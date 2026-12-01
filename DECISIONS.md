@@ -475,6 +475,16 @@ JTBD Engine, erweiterte Personalisierung, Recommendation Engine, Push Engine und
 
 **Offene Punkte:** fachliche Prüfung aller neuen Inhalte (FP1) und der Hilfetexte inkl. Erreichbarkeitszeiten (FP7); Bestätigung der Auslegung zu „Ich weiß es noch nicht“.
 
+**Status-Update 2026-12-01 (Product Owner, nach Prüfung des Berichts):**
+- „Ich weiß es noch nicht“ als ständiges Bedienelement statt Antwortoption: **bestätigt**.
+- „Was ich mitbringe“ (O9) wird als eigener Abschnitt im Kompass sichtbar (ansehen, ergänzen, löschen); Hilfeführung 13.3 bietet „Als Interesse hinzufügen“ an (NF 16.4).
+- Wege-Texte: Du-Form, kein Imperativ, Sätze möglichst unter 20 Wörtern, Bedeutung unverändert, weiterhin vorläufig.
+- Behoben: „Zurück zu Heute“ führt immer zu „Heute“; nach einem festgehaltenen Versuch im selben Faden keine erneute Möglichkeiten-Option; Ideen nach Lebenssituation gefiltert (Merkmale `situations`, `excluded_situations`); 13.2 zählt die Antwort für die ursprüngliche Frage (NF §13.2).
+- Bereich Sinn: Metadaten ergänzt, Erkenntnisangebote 31,7 % → 71,0 % (`docs/test/KATALOG_MESSUNG_S8.md`, Nachtrag).
+- Typ D vor Typ C (ein neuer Musterkandidat je Sitzung): **bleibt so**.
+- Maps-Link („Möglichkeiten im Alltag“): erst nach dem Nutzertest.
+- R0–R12, Budgets und Schutzlogik unverändert.
+
 ---
 
 ## Bewusst nicht getroffene Entscheidungen

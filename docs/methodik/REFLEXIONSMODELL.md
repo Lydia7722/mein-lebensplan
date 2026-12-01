@@ -198,7 +198,7 @@ Wie die Führung den Kern nutzt: `NUTZERFUEHRUNG.md` §7.
 | Selbstbild | Aussagen über sich selbst (z. B. aus 10.2/10.3) werden **nicht** automatisch aufgenommen; Selbstbild bleibt Reflexionsgegenstand in Bereich 8 |
 | Veränderung | jeder Eintrag datiert, jederzeit änder- und löschbar |
 
-Damit ist die frühere Ebene „Was macht mich aus?“ (`MASTER_SPEC.md` §6.7, dort als offen markiert) **inhaltlich** abgedeckt, ohne Persönlichkeitsprofil. Ob das als eigener Ort in der App sichtbar wird, ist eine Produktentscheidung [O].
+Damit ist die frühere Ebene „Was macht mich aus?“ (`MASTER_SPEC.md` §6.7, dort als offen markiert) **inhaltlich** abgedeckt, ohne Persönlichkeitsprofil. Als eigener Ort in der App sichtbar: **[F] 2026-12-01** – Abschnitt „Was ich mitbringe“ im Kompass, ansehen, ergänzen, löschen (`DECISIONS.md` ADR-020, Status-Update).
 
 ---
 
@@ -440,7 +440,7 @@ Die konsolidierte Liste aller offenen Entscheidungen und fachlichen Prüfpunkte 
 |---|---|---|
 | 1 | Freigabe der Antwort-Metadaten (§6) als Grundprinzip der Free-Führung | Produkt-/Methodikentscheidung |
 | 2 | Freigabe der ergänzten Vertiefungspfade (§7) und Schutzlogik (§8) | fachliche Prüfung + Freigabe |
-| 3 | „Was ich mitbringe“ als sichtbarer Ort in der App (§5) | Produktentscheidung |
+| 3 | „Was ich mitbringe“ als sichtbarer Ort in der App (§5) | **entschieden 2026-12-01** (Abschnitt im Kompass) |
 | 4 | weitere Lebenssituationen (§4) | Produktentscheidung |
 | 5 | Selbsteinschätzungsskalen im Erleben (`BESTANDSAUFNAHME.md` §4.4) | Methodikentscheidung |
 | 6 | weitere Themen aus TXT §18 (Bildung, Politik, Kultur, Digitalität, Sexualität, Migration) als Querschnittsthemen oder Unterthemen | Methodikentscheidung |
