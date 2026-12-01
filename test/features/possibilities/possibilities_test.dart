@@ -191,6 +191,9 @@ void main() {
           c.read(reflectionControllerProvider).sessionId,
         );
         expect(c.read(reflectionControllerProvider).reaction, isA<ShowOffer>());
+        // Im selben Faden keine erneute Möglichkeiten-Option (2026-12-01).
+        final view = c.read(reflectionControllerProvider);
+        expect(view.experimentThreads, contains(view.session!.current));
       },
     );
 

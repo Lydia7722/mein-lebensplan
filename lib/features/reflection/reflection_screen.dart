@@ -409,6 +409,16 @@ class _OfferView extends ConsumerWidget {
     final controller = ref.read(reflectionControllerProvider.notifier);
     final textTheme = Theme.of(context).textTheme;
     final hasClose = reaction.options.any((o) => o.kind == OfferKind.close);
+    // Nach einem festgehaltenen Versuch in diesem Faden keine erneute
+    // Möglichkeiten-Option (PO-Entscheidung 2026-12-01).
+    final tried = ref
+        .watch(reflectionControllerProvider)
+        .experimentThreads
+        .contains(session.current ?? -1);
+    final options = [
+      for (final o in reaction.options)
+        if (!(tried && o.kind == OfferKind.possibilities)) o,
+    ];
 
     return ListView(
       padding: const EdgeInsets.symmetric(vertical: 16),
@@ -417,7 +427,7 @@ class _OfferView extends ConsumerWidget {
         SaidSoFar(catalog: catalog, session: session),
         Text('Wie möchtest du weitermachen?', style: textTheme.headlineSmall),
         const SizedBox(height: 16),
-        for (final o in reaction.options) _offerTile(context, controller, o),
+        for (final o in options) _offerTile(context, controller, o),
         if (reaction.continueLookingAvailable)
           _tile(
             context,

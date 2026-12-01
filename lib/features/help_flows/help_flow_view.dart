@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../data/reflection/stored_models.dart';
 import '../../reflection/engine/inputs.dart';
 import '../../reflection/engine/state.dart';
 import '../../reflection/model/catalog.dart';
@@ -30,6 +31,10 @@ abstract final class HelpFlowTexts {
   static const tryLittle = 'Etwas Kleines ausprobieren';
   static const tryLittleHint = 'um mehr herauszufinden';
   static const withoutKeeping = 'Ohne Festhalten weiter';
+  // NF 16.4, RM §5
+  static const addInterest = 'Als Interesse zu „Was ich mitbringe“ hinzufügen';
+  static const interestAdded = 'Zu „Was ich mitbringe“ hinzugefügt.';
+  static const experimentSaved = 'Dein Versuch ist festgehalten.';
   static const help = 'Hilfe und Unterstützung';
 }
 
@@ -70,6 +75,8 @@ class _HelpFlowViewState extends ConsumerState<HelpFlowView> {
   final _input = TextEditingController();
   late final _keep = TextEditingController();
   _Phase _phase = _Phase.steps;
+  bool _interestAdded = false;
+  bool _experimentSaved = false;
 
   ReflectionController get _controller =>
       ref.read(reflectionControllerProvider.notifier);
@@ -116,7 +123,13 @@ class _HelpFlowViewState extends ConsumerState<HelpFlowView> {
       case HelpEndpoint.smallTrial:
         _phase = _Phase.endpoint;
       case HelpEndpoint.areaOrRest || HelpEndpoint.offer:
-        if (flow.closingText != null) {
+        // NF §13.2: Die Antwort zählt für die ursprüngliche Frage.
+        final answer = _answers.nonNulls.lastOrNull;
+        if (flow.id == '13.2' &&
+            answer != null &&
+            widget.session.helpOrigin != null) {
+          _controller.finishHelp(answerText: answer);
+        } else if (flow.closingText != null) {
           _phase = _Phase.closing;
         } else {
           _controller.finishHelp();
@@ -134,6 +147,10 @@ class _HelpFlowViewState extends ConsumerState<HelpFlowView> {
         catalog: widget.catalog,
         session: widget.session,
         startWithExperiment: true,
+        onExperimentDone: (saved) => setState(() {
+          _experimentSaved = _experimentSaved || saved;
+          _phase = _Phase.endpoint;
+        }),
         suggestedWhat: flow.endpoint == HelpEndpoint.smallTrial
             ? (_answers.length >= 3 ? _answers[2] : null)
             : null,
@@ -300,13 +317,35 @@ class _HelpFlowViewState extends ConsumerState<HelpFlowView> {
         child: const Text(HelpFlowTexts.keepWords),
       ),
       const SizedBox(height: 8),
+      if (_interestAdded)
+        const Padding(
+          padding: EdgeInsets.only(bottom: 8),
+          child: Text(HelpFlowTexts.interestAdded),
+        )
+      else
+        OutlinedButton(
+          onPressed: _keep.text.trim().isEmpty
+              ? null
+              : () async {
+                  await _controller.addBringAlong(
+                    _keep.text.trim(),
+                    BringAlongGroup.interests,
+                  );
+                  setState(() => _interestAdded = true);
+                },
+          child: const Text(HelpFlowTexts.addInterest),
+        ),
+      const SizedBox(height: 8),
     ],
-    OutlinedButton(
-      onPressed: () => setState(() => _phase = _Phase.experiment),
-      child: const Text(
-        '${HelpFlowTexts.tryLittle} – ${HelpFlowTexts.tryLittleHint}',
+    if (_experimentSaved)
+      const Text(HelpFlowTexts.experimentSaved)
+    else
+      OutlinedButton(
+        onPressed: () => setState(() => _phase = _Phase.experiment),
+        child: const Text(
+          '${HelpFlowTexts.tryLittle} – ${HelpFlowTexts.tryLittleHint}',
+        ),
       ),
-    ),
     const SizedBox(height: 8),
     TextButton(
       onPressed: () => _controller.finishHelp(),

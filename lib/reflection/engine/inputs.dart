@@ -132,9 +132,12 @@ final class FlowStepAnswered extends ReflectionInput {
 
 /// Ende des laufenden Ablaufs (→ W4, W5, W9).
 final class FlowFinished extends ReflectionInput {
-  const FlowFinished(this.outcome, {this.selectedArea});
+  const FlowFinished(this.outcome, {this.selectedArea, this.answerText});
 
   final FlowOutcome outcome;
+
+  /// Hilfeführung 13.2: Antwort für die ursprüngliche Frage.
+  final FreeText? answerText;
 
   /// Hilfeführung 13.1: Ein Bereich wurde gewählt.
   final LifeArea? selectedArea;

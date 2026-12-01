@@ -66,6 +66,17 @@ final class _MemoryRepository implements ReflectionRepository {
   Future<void> saveInsight(StoredInsight insight) async =>
       savedInsights.add(insight);
 
+  final bringAlongItems = <BringAlongItem>[];
+  final experimentsSaved = <StoredExperiment>[];
+
+  @override
+  Future<void> addBringAlong(BringAlongItem item) async =>
+      bringAlongItems.add(item);
+
+  @override
+  Future<void> saveExperiment(StoredExperiment e) async =>
+      experimentsSaved.add(e);
+
   @override
   dynamic noSuchMethod(Invocation invocation) =>
       throw UnimplementedError(invocation.memberName.toString());
@@ -288,6 +299,41 @@ void main() {
       );
       expect(find.text('Ein kleiner Versuch'), findsOneWidget);
       expect(find.text('Abends 10 Minuten lesen'), findsOneWidget);
+    });
+
+    testWidgets('16.4: Interesse zu „Was ich mitbringe“, Versuch, danach '
+        'erneut am Endpunkt (NF 16.4 Schritt 4–6)', (tester) async {
+      final repo = await pumpApp(tester, '/reflection?entry=open');
+      await tester.tap(find.byTooltip('Weitere Möglichkeiten'));
+      await tester.pumpAndSettle();
+      await tapText(tester, ReflectionTexts.stuck);
+      await tapText(tester, helpFlows['13.3']!.title);
+      await tapText(tester, HelpFlowTexts.next);
+      await tapText(tester, 'über Energie');
+      await tester.enterText(find.byType(TextField), 'Beim Malen im Urlaub');
+      await tapText(tester, HelpFlowTexts.next);
+      await tapText(tester, HelpFlowTexts.addInterest);
+      expect(find.text(HelpFlowTexts.interestAdded), findsOneWidget);
+      expect(repo.bringAlongItems.single.text, 'Beim Malen im Urlaub');
+      expect(repo.bringAlongItems.single.group, 'interests');
+
+      await tapText(
+        tester,
+        '${HelpFlowTexts.tryLittle} – ${HelpFlowTexts.tryLittleHint}',
+      );
+      await tester.enterText(
+        find.byType(TextField).first,
+        '30 Minuten zeichnen am Wochenende',
+      );
+      await tester.pump();
+      await tapText(tester, 'Versuch festhalten');
+      expect(repo.experimentsSaved, hasLength(1));
+      // Zurück am Endpunkt der Hilfeführung, Ablauf läuft weiter.
+      expect(find.text(HelpFlowTexts.experimentSaved), findsOneWidget);
+      expect(find.text(HelpFlowTexts.interestAdded), findsOneWidget);
+      expect(find.byType(HelpFlowView), findsOneWidget);
+      await tapText(tester, ReflectionTexts.close);
+      expect(find.textContaining('30 Minuten zeichnen'), findsWidgets);
     });
 
     testWidgets('13.1: ohne Bereichswahl ruhiger Satz, dann Angebot', (

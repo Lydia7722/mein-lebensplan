@@ -52,6 +52,7 @@ Map<String, Object?> encodeInput(ReflectionInput input) {
       't': 'flow_end',
       'outcome': input.outcome.name,
       if (input.selectedArea != null) 'area': input.selectedArea!.code,
+      if (input.answerText != null) 'text': input.answerText!.reveal(),
     },
     ResumeSession() => {'t': 'resume'},
   };
@@ -112,6 +113,7 @@ ReflectionInput decodeInput(Map<String, Object?> json) {
       'flow_end' => FlowFinished(
         FlowOutcome.values.byName(json['outcome']! as String),
         selectedArea: area(),
+        answerText: text(),
       ),
       'resume' => const ResumeSession(),
       _ => throw InputDecodeException('Unbekannter Typ ${json['t']}'),

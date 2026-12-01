@@ -59,6 +59,7 @@ class PossibilitiesFlowView extends ConsumerStatefulWidget {
     required this.session,
     this.startWithExperiment = false,
     this.suggestedWhat,
+    this.onExperimentDone,
   });
 
   final Catalog catalog;
@@ -69,6 +70,10 @@ class PossibilitiesFlowView extends ConsumerStatefulWidget {
 
   /// Vorbelegung „Was möchtest du ausprobieren?“ mit eigenen Worten.
   final String? suggestedWhat;
+
+  /// Innerhalb einer Hilfeführung: Der Versuch wird gespeichert, ohne den
+  /// Ablauf zu beenden; `true` = Versuch festgehalten (NF 16.4 Schritt 6).
+  final void Function(bool saved)? onExperimentDone;
 
   @override
   ConsumerState<PossibilitiesFlowView> createState() =>
@@ -244,7 +249,9 @@ class _PossibilitiesFlowViewState extends ConsumerState<PossibilitiesFlowView> {
         child: const Text(ReflectionTexts.next),
       ),
       TextButton(
-        onPressed: () => _controller.finishPossibilities(),
+        onPressed: widget.onExperimentDone != null
+            ? () => widget.onExperimentDone!(false)
+            : () => _controller.finishPossibilities(),
         child: const Text(PossibilityTexts.withoutExperiment),
       ),
     ];
@@ -360,19 +367,24 @@ class _PossibilitiesFlowViewState extends ConsumerState<PossibilitiesFlowView> {
     String? opt(TextEditingController c) =>
         c.text.trim().isEmpty ? null : c.text.trim();
     final now = DateTime.now();
-    await _controller.finishPossibilities(
-      experiment: Experiment(
-        id: 'x${now.microsecondsSinceEpoch}',
-        what: _what.text.trim(),
-        start: now,
-        end: now.add(Duration(days: _days)),
-        direction: _chosen?.direction ?? PossibilityDirection.m5Explore,
-        ideaId: _chosen?.ideaId,
-        ifThen: opt(_ifThen),
-        watchFor: opt(_watch),
-        success: opt(_success),
-        obstaclePlan: opt(_obstaclePlan),
-      ),
+    final experiment = Experiment(
+      id: 'x${now.microsecondsSinceEpoch}',
+      what: _what.text.trim(),
+      start: now,
+      end: now.add(Duration(days: _days)),
+      direction: _chosen?.direction ?? PossibilityDirection.m5Explore,
+      ideaId: _chosen?.ideaId,
+      ifThen: opt(_ifThen),
+      watchFor: opt(_watch),
+      success: opt(_success),
+      obstaclePlan: opt(_obstaclePlan),
     );
+    final done = widget.onExperimentDone;
+    if (done != null) {
+      await _controller.saveExperiment(experiment);
+      done(true);
+    } else {
+      await _controller.finishPossibilities(experiment: experiment);
+    }
   }
 }

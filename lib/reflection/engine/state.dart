@@ -284,6 +284,10 @@ final class SessionState {
   Pending? beforePause;
   FlowKind? activeFlow;
   String? activeHelpFlowId;
+
+  /// Frage, von der aus „Hilfe zur Orientierung“ gewählt wurde (NF §13.2:
+  /// die Antwort zählt für die ursprüngliche Perspektive).
+  PendingQuestion? helpOrigin;
   String? activeInsightKey;
   int helpFlowsCompleted = 0;
   final List<AnswerRecord> answers = [];
@@ -316,6 +320,7 @@ final class SessionState {
       ..beforePause = beforePause
       ..activeFlow = activeFlow
       ..activeHelpFlowId = activeHelpFlowId
+      ..helpOrigin = helpOrigin
       ..activeInsightKey = activeInsightKey
       ..helpFlowsCompleted = helpFlowsCompleted
       ..answerCounter = answerCounter;

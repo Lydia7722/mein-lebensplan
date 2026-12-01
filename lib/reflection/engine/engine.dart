@@ -526,7 +526,9 @@ final class _Run {
             pending is PendingQuestion && pending.role != QuestionRole.entry
             ? helpFlowFor(pending.perspective)
             : '13.1';
-        return _startFlow(FlowKind.help, helpFlowId: flow);
+        final reaction = _startFlow(FlowKind.help, helpFlowId: flow);
+        s.helpOrigin = pending is PendingQuestion ? pending : null;
+        return reaction;
       case ControlKind.stuck:
         _markNotChosen();
         return _startFlow(FlowKind.help);
@@ -717,6 +719,7 @@ final class _Run {
 
   Reaction _startFlow(FlowKind kind, {String? helpFlowId, String? insightKey}) {
     s.activeFlow = kind;
+    s.helpOrigin = null;
     s.activeHelpFlowId = helpFlowId;
     s.pending = const PendingFlow();
     return FlowStep(
@@ -763,6 +766,16 @@ final class _Run {
         s.activeHelpFlowId = null;
         s.helpFlowsCompleted++;
         events.add(Waypoint.w9);
+        final origin = s.helpOrigin;
+        s.helpOrigin = null;
+        // NF §13.2: Die Antwort zählt für die ursprüngliche Frage.
+        final text = input.answerText;
+        if (text != null &&
+            origin != null &&
+            catalog.question(origin.questionId)!.allowsFreeText) {
+          s.pending = origin;
+          return _answer(AnswerGiven(origin.questionId, freeText: text));
+        }
         if (input.selectedArea != null) {
           return _startThread(input.selectedArea!, ThreadOrigin.helpFlow);
         }

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/router/main_bottom_navigation.dart';
 import '../help/help_screen.dart';
+import 'bring_along_section.dart';
 import 'compass_map.dart';
 import '../../data/repositories/local_state_repository.dart';
 import '../onboarding/onboarding_state.dart';
@@ -33,6 +34,17 @@ class LifeCompassScreen extends ConsumerStatefulWidget {
 class _LifeCompassScreenState extends ConsumerState<LifeCompassScreen> {
   int? _expandedStep;
 
+  // Stand nach Reflexionen, die woanders begonnen wurden (z. B. Heute).
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.invalidate(compassDataProvider);
+      ref.invalidate(bringAlongProvider);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(onboardingProvider);
@@ -61,6 +73,7 @@ class _LifeCompassScreenState extends ConsumerState<LifeCompassScreen> {
                 onPressed: () async {
                   await context.push('/reflection?entry=direct');
                   ref.invalidate(compassDataProvider);
+                  ref.invalidate(bringAlongProvider);
                 },
                 child: const Text('Einen Bereich näher betrachten'),
               ),

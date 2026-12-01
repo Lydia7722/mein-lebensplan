@@ -10,6 +10,7 @@ import 'package:mein_lebensplan/reflection/engine/engine.dart';
 import 'package:mein_lebensplan/reflection/engine/inputs.dart';
 import 'package:mein_lebensplan/reflection/engine/reactions.dart';
 import 'package:mein_lebensplan/reflection/engine/state.dart';
+import 'package:mein_lebensplan/reflection/model/free_text.dart';
 import 'package:mein_lebensplan/reflection/model/vocabulary.dart';
 
 void main() {
@@ -96,5 +97,45 @@ void main() {
 
       check(f.steps);
     }
+  });
+
+  test('13.2: Die Antwort zählt für die ursprüngliche Frage (NF §13.2)', () {
+    final engine = ReflectionEngine(catalog);
+    var step = engine.step(
+      SessionState(),
+      const StartSession.direct(LifeArea.work),
+    );
+    final q = (step.reaction as AskQuestion).questionId;
+    expect(q, 'q.work.situation.1');
+    step = engine.step(step.state, const Control(ControlKind.helpOrientation));
+    expect((step.reaction as FlowStep).helpFlowId, '13.2');
+    expect(step.state.helpOrigin?.questionId, q);
+    step = engine.step(
+      step.state,
+      FlowFinished(
+        FlowOutcome.completed,
+        answerText: FreeText.fromUser('Ich arbeite viel nachts.'),
+      ),
+    );
+    final answer = step.state.answers.last;
+    expect(answer.questionId, q);
+    expect(answer.isNamed, isTrue);
+    expect(answer.freeText!.reveal(), 'Ich arbeite viel nachts.');
+    expect(step.state.helpOrigin, isNull);
+    expect(step.state.activeFlow, isNull);
+    expect(step.reaction, isNot(isA<FlowStep>()));
+  });
+
+  test('ohne Antwort endet 13.2 normal im Angebot', () {
+    final engine = ReflectionEngine(catalog);
+    var step = engine.step(
+      SessionState(),
+      const StartSession.direct(LifeArea.work),
+    );
+    final before = step.state.answers.length;
+    step = engine.step(step.state, const Control(ControlKind.helpOrientation));
+    step = engine.step(step.state, const FlowFinished(FlowOutcome.completed));
+    expect(step.state.answers.length, before);
+    expect(step.reaction, isA<ShowOffer>());
   });
 }

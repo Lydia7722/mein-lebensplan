@@ -16,6 +16,7 @@ import '../../data/repositories/reflection_repository.dart';
 import '../../reflection/model/catalog.dart';
 import '../../reflection/model/vocabulary.dart';
 import '../reflection/reflection_providers.dart';
+import 'bring_along_section.dart';
 import '../reflection/session_summary.dart';
 
 final class CompassData {
@@ -126,6 +127,7 @@ class CompassMap extends ConsumerWidget {
         if (data.lifeSituations.isNotEmpty)
           _LifeSituations(entries: data.lifeSituations),
         for (final area in LifeArea.values) _AreaCard(area: area, data: data),
+        const BringAlongSection(),
         if (themes.isNotEmpty)
           _InsightList(title: CompassTexts.themes, insights: themes),
         if (others.isNotEmpty)

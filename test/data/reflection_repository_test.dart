@@ -277,12 +277,18 @@ void main() {
     await repo.syncLegacy(const LegacySnapshot(valueLabel: 'Freiheit'));
 
     final export = await repo.exportAll();
-    final data = (parseExport(export, maxSchemaVersion: reflectionSchemaVersion)).tables;
+    final data = (parseExport(
+      export,
+      maxSchemaVersion: reflectionSchemaVersion,
+    )).tables;
     await repo.deleteAll();
     expect(await repo.answers(), isEmpty);
 
     await repo.importAll(export);
-    final reimported = parseExport(await repo.exportAll(), maxSchemaVersion: reflectionSchemaVersion);
+    final reimported = parseExport(
+      await repo.exportAll(),
+      maxSchemaVersion: reflectionSchemaVersion,
+    );
     expect(reimported.tables, data);
 
     final broken = export.replaceFirst('Geduld', 'Ungeduld');
@@ -417,6 +423,10 @@ void main() {
       const RejectOffer('link:family', later: true),
       FlowStepAnswered(freeText: FreeText.fromUser('x')),
       const FlowFinished(FlowOutcome.rejected, selectedArea: LifeArea.home),
+      FlowFinished(
+        FlowOutcome.completed,
+        answerText: FreeText.fromUser('Antwort 13.2'),
+      ),
       const ResumeSession(),
     ];
     for (final input in inputs) {

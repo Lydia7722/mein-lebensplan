@@ -19,6 +19,7 @@ import '../../reflection/engine/reactions.dart';
 import '../../reflection/engine/state.dart';
 import '../../reflection/insights/candidates.dart';
 import '../../reflection/model/catalog.dart';
+import '../../reflection/model/free_text.dart';
 import '../../reflection/model/vocabulary.dart';
 import '../possibilities/experiment.dart';
 import 'insight_presentation.dart';
@@ -36,6 +37,7 @@ final class ReflectionViewState {
     this.ownInsightSaved = false,
     this.savedInsights = const [],
     this.nextStep,
+    this.experimentThreads = const {},
   });
 
   final bool loading;
@@ -57,6 +59,11 @@ final class ReflectionViewState {
   /// In dieser Sitzung geplantes Experiment (kleiner nächster Schritt, U2).
   final String? nextStep;
 
+  /// Fäden (Index, -1 ohne Faden), in denen ein Versuch festgehalten wurde:
+  /// Dort wird „Möglichkeiten anschauen“ nicht erneut angeboten
+  /// (PO-Entscheidung 2026-12-01).
+  final Set<int> experimentThreads;
+
   bool get isIdle => session == null && !loading;
 
   /// Schutzmodus aktiv; der Nutzer entscheidet über das Speichern.
@@ -74,6 +81,7 @@ final class ReflectionViewState {
     bool? ownInsightSaved,
     List<String>? savedInsights,
     String? nextStep,
+    Set<int>? experimentThreads,
   }) => ReflectionViewState(
     loading: loading ?? this.loading,
     sessionId: sessionId ?? this.sessionId,
@@ -84,6 +92,7 @@ final class ReflectionViewState {
     ownInsightSaved: ownInsightSaved ?? this.ownInsightSaved,
     savedInsights: savedInsights ?? this.savedInsights,
     nextStep: nextStep ?? this.nextStep,
+    experimentThreads: experimentThreads ?? this.experimentThreads,
   );
 }
 
@@ -315,30 +324,7 @@ final class ReflectionController extends Notifier<ReflectionViewState> {
     Experiment? experiment,
     bool enough = false,
   }) async {
-    if (experiment != null) {
-      final withSession = Experiment(
-        id: experiment.id,
-        what: experiment.what,
-        start: experiment.start,
-        end: experiment.end,
-        area: experiment.area ?? state.session?.thread?.area,
-        direction: experiment.direction,
-        ifThen: experiment.ifThen,
-        watchFor: experiment.watchFor,
-        success: experiment.success,
-        obstaclePlan: experiment.obstaclePlan,
-        sessionId: state.sessionId,
-        ideaId: experiment.ideaId,
-      );
-      state = state.copyWith(nextStep: experiment.what);
-      if (state.persistenceAvailable) {
-        try {
-          await _repo.saveExperiment(withSession.toStored(DateTime.now()));
-        } catch (_) {
-          state = state.copyWith(persistenceAvailable: false);
-        }
-      }
-    }
+    if (experiment != null) await saveExperiment(experiment);
     await send(
       FlowFinished(enough ? FlowOutcome.rejected : FlowOutcome.completed),
     );
@@ -347,8 +333,13 @@ final class ReflectionController extends Notifier<ReflectionViewState> {
   /// Beendet eine Hilfeführung (NF §13, Endpunkt → W9). Antworten aus der
   /// Führung werden nicht gespeichert; nur [keepText] („eigene Worte
   /// festhalten“, 13.3) wird auf ausdrücklichen Wunsch als eigene
-  /// Erkenntnis abgelegt. [area] beginnt einen Faden (13.1).
-  Future<void> finishHelp({LifeArea? area, String? keepText}) async {
+  /// Erkenntnis abgelegt. [area] beginnt einen Faden (13.1). [answerText]
+  /// zählt für die ursprüngliche Frage (13.2).
+  Future<void> finishHelp({
+    LifeArea? area,
+    String? keepText,
+    String? answerText,
+  }) async {
     final session = state.session;
     if (keepText != null && session != null) {
       state = state.copyWith(savedInsights: [...state.savedInsights, keepText]);
@@ -373,7 +364,52 @@ final class ReflectionController extends Notifier<ReflectionViewState> {
         }
       }
     }
-    await send(FlowFinished(FlowOutcome.completed, selectedArea: area));
+    await send(
+      FlowFinished(
+        FlowOutcome.completed,
+        selectedArea: area,
+        answerText: answerText == null ? null : FreeText.fromUser(answerText),
+      ),
+    );
+  }
+
+  /// Ein kleiner Versuch innerhalb einer Hilfeführung (13.3, 13.6), ohne
+  /// den Ablauf zu beenden (NF 16.4 Schritt 6).
+  Future<void> saveExperiment(Experiment experiment) async {
+    final withSession = experiment.copyWith(
+      area: experiment.area ?? state.session?.thread?.area,
+      sessionId: state.sessionId,
+    );
+    state = state.copyWith(
+      nextStep: experiment.what,
+      experimentThreads: {
+        ...state.experimentThreads,
+        state.session?.current ?? -1,
+      },
+    );
+    if (!state.persistenceAvailable) return;
+    try {
+      await _repo.saveExperiment(withSession.toStored(DateTime.now()));
+    } catch (_) {
+      state = state.copyWith(persistenceAvailable: false);
+    }
+  }
+
+  /// „Was ich mitbringe“ (RM §5): nur auf ausdrücklichen Wunsch.
+  Future<void> addBringAlong(String text, BringAlongGroup group) async {
+    final id = state.sessionId ?? 'x';
+    try {
+      await _repo.addBringAlong(
+        BringAlongItem(
+          id: '$id/M${DateTime.now().microsecondsSinceEpoch}',
+          text: text,
+          group: group.code,
+          createdAt: DateTime.now(),
+        ),
+      );
+    } catch (_) {
+      state = state.copyWith(persistenceAvailable: false);
+    }
   }
 
   /// Beendet einen Erkenntnisablauf ohne Speichern, wenn die Grundlage nicht

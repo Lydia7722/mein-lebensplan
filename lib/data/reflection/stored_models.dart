@@ -153,6 +153,24 @@ final class BringAlongItem {
   final DateTime createdAt;
 }
 
+/// Gruppen von „Was ich mitbringe“ (RM §5).
+enum BringAlongGroup {
+  interests('interests', 'Interessen'),
+  strengths('strengths', 'Fähigkeiten und Stärken'),
+  experiences('experiences', 'Erfahrungen'),
+  support('support', 'Unterstützung durch andere');
+
+  const BringAlongGroup(this.code, this.label);
+
+  final String code;
+  final String label;
+
+  static BringAlongGroup fromCode(String code) => values.firstWhere(
+    (g) => g.code == code,
+    orElse: () => BringAlongGroup.strengths,
+  );
+}
+
 /// Experiment (MOEGLICHKEITEN §5). Der Inhalt wird mit S6 festgelegt und
 /// bis dahin als strukturierte Daten gespeichert.
 final class StoredExperiment {
