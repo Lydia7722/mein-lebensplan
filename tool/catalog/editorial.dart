@@ -231,6 +231,30 @@ const Map<String, Map<String, Object?>> optionOverrides = {
   'o.everyday.values.06': {
     'values': ['security'],
   },
+
+  // Sinn-Analyse (PO-Auftrag 2026-12-01, Punkt 5): Im Bereich Sinn trugen
+  // die früh gestellten Optionen kaum Merkmale für Erkenntnisse. Ergänzt
+  // nach Inhalt: Ressourcen (Halt, Verbundenheit, Engagement) und
+  // Querverbindungen zu den Bereichen, auf die die Angabe sich bezieht.
+  // Regeln unverändert; Schutzmerkmale unverändert.
+  'o.meaning.situation.05': {'resource': true},
+  'o.meaning.situation.07': {
+    'cross_links': ['leisure'],
+  },
+  'o.meaning.situation.08': {
+    'resource': true,
+    'cross_links': ['family'],
+  },
+  'o.meaning.tensions.01': {
+    'cross_links': ['everyday'],
+  },
+  'o.meaning.tensions.02': {
+    'cross_links': ['work'],
+  },
+  'o.meaning.tensions.04': {
+    'cross_links': ['growth'],
+  },
+  'o.meaning.tensions.06': {'resource': true},
 };
 
 AnswerOption override(String reference, AnswerOption option) {

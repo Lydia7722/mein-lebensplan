@@ -82,3 +82,50 @@ Nachher je Bereich (Kern · Leerlauf · Ø Fragen · Erkenntnis · Möglichkeite
 - Die Anreicherung verändert die ersten Schritte kaum: Die ergänzten Optionen liegen bei Fragen, die meist erst nach dem ersten Angebot gestellt werden. Ihre Wirkung (weniger Freitext, mehr Bedürfnis- und Wertekategorien für spätere Muster) zeigt diese Simulation nur begrenzt. Der Nutzertest soll das prüfen (`docs/test/NUTZERTEST.md`).
 - Auffällig bleibt **Bereich 9 Sinn**: Erkenntnisangebote in 31,7 % und Muster in 16,3 % der Läufe, deutlich weniger als in anderen Bereichen. Regeln wurden dafür nicht verändert (Vorgabe des Auftrags); offener Punkt für den Product Owner.
 - Die Simulation ersetzt keinen Nutzertest. Sie misst die Entscheidungslogik, nicht das Erleben.
+
+---
+
+## Nachtrag 2026-12-01: Bereich „Sinn & innere Ausrichtung“
+
+PO-Auftrag 2026-12-01, Punkt 5. Behebung nur über Inhalte und Metadaten; Regeln und Schutzmerkmale unverändert. Werkzeug: `dart run tool/measure/insight_diagnosis.dart`.
+
+**Ursache.** Im Bereich Sinn führt die Ausgangsfrage nach der Situation zur **Werte-Frage**; in den anderen Bereichen ist es die Bedürfnis-Frage. Danach folgen meist der Pfad „Warum ist dir das wichtig?“ (Freitext, ohne Merkmale) und die erste Spannungsfrage. Die Optionen dieser Fragen trugen kaum Merkmale, aus denen Erkenntnisse entstehen:
+
+- keine Ressourcen (Typ A),
+- fast keine Querverbindungen (Typ D),
+- keine Richtungen (Typ E).
+
+Typ B entsteht erst über mehrere Bereiche oder Sitzungen und ist in dieser Einzelsitzungs-Simulation überall 0.
+
+| Kandidaten reif (% der Läufe), vorher | A | C | D | E |
+|---|---|---|---|---|
+| andere Bereiche (Spanne) | 52–65 | 0–5 | 0–13 | 27–58 |
+| Sinn | 21 | 5 | 4 | 8 |
+
+**Änderung** (`tool/catalog/editorial.dart`, Abschnitt „Sinn-Analyse“):
+
+- *Ressource* bei „Ich bin religiös oder spirituell verbunden.“, „Ich fühle mich mit Natur oder Gemeinschaft verbunden.“ und „Mein Leben gibt mir Sinn und Halt.“
+- *Querverbindungen* bei:
+  - „Ich engagiere mich …“ → Freizeit
+  - „… Natur oder Gemeinschaft …“ → Familie & Freundschaften
+  - „Ich habe wenig Zeit für das, was mir wichtig ist.“ → Alltag
+  - „Meine Werte kollidieren mit äußeren Anforderungen.“ → Arbeit
+  - „Ich suche nach neuer Richtung.“ → Persönliche Entwicklung
+
+Verworfen nach Messung:
+
+- Querverbindungen an den Werte-Optionen: Sinn wäre auf 90 % gestiegen, und schon das erste Angebot hätte in 73 % der Läufe eine Erkenntnis enthalten.
+- Ressource an „Ich habe ein klares Gefühl für meine Richtung.“
+
+| Sinn | vorher | nachher | andere Bereiche |
+|---|---|---|---|
+| mit Erkenntnisangebot | 31,7 % | **71,0 %** | 68,0–80,7 % |
+| Muster-Erkenntnis (B–E) | 16,3 % | 44,0 % | 32,3–63,7 % |
+| Leerlauf | 1,3 % | 1,0 % | 1,0–3,0 % |
+| erstes Angebot mit Erkenntnis/Möglichkeiten | 5,0 % | 37,7 % | 2,0–8,3 % |
+| Gesamt: mit Erkenntnisangebot | 70,6 % | 74,5 % | – |
+
+**Offen:**
+
+- Im Bereich Sinn enthält das erste Angebot häufiger eine Erkenntnis (meist „Zu ‚Was ich mitbringe‘ hinzufügen“ nach einer Halt gebenden Situation). Das ist regelkonform, aber anders als in den übrigen Bereichen.
+- „Ich erlebe Zweifel oder Verlust an Orientierung.“ ist über das Schlüsselwort „Verlust“ als *sensibel* und *Trauer* markiert. Fachlich zu prüfen (FP); nicht geändert, weil das die Schutzmerkmale beträfe.

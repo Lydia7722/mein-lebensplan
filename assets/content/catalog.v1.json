@@ -19336,6 +19336,7 @@
       "label": "Ich bin religiös oder spirituell verbunden.",
       "burden": "none",
       "protection": "none",
+      "resource": true,
       "source": "TXT 11.2",
       "review": "provisional",
       "editorial": "edited"
@@ -19352,6 +19353,9 @@
     {
       "id": "o.meaning.situation.07",
       "label": "Ich engagiere mich für etwas, das mir wichtig ist.",
+      "cross_links": [
+        "leisure"
+      ],
       "burden": "none",
       "protection": "none",
       "source": "TXT 11.2",
@@ -19361,8 +19365,12 @@
     {
       "id": "o.meaning.situation.08",
       "label": "Ich fühle mich mit Natur oder Gemeinschaft verbunden.",
+      "cross_links": [
+        "family"
+      ],
       "burden": "none",
       "protection": "none",
+      "resource": true,
       "cross_cutting": [
         "community"
       ],
@@ -20451,6 +20459,9 @@
     {
       "id": "o.meaning.tensions.01",
       "label": "Ich habe wenig Zeit für das, was mir wichtig ist.",
+      "cross_links": [
+        "everyday"
+      ],
       "burden": "none",
       "protection": "none",
       "cross_cutting": [
@@ -20465,6 +20476,9 @@
       "label": "Meine Werte kollidieren mit äußeren Anforderungen.",
       "tensions": [
         "values_demands/both"
+      ],
+      "cross_links": [
+        "work"
       ],
       "burden": "none",
       "protection": "none",
@@ -20488,6 +20502,9 @@
     {
       "id": "o.meaning.tensions.04",
       "label": "Ich suche nach neuer Richtung.",
+      "cross_links": [
+        "growth"
+      ],
       "burden": "none",
       "protection": "none",
       "source": "TXT 11.7",
@@ -20508,6 +20525,7 @@
       "label": "Mein Leben gibt mir Sinn und Halt.",
       "burden": "none",
       "protection": "none",
+      "resource": true,
       "source": "TXT 11.7",
       "review": "provisional",
       "editorial": "edited"
